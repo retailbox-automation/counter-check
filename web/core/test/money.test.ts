@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import { formatCents, parsePrice } from "../src/price";
+import { sheetLine } from "../src/sheet";
+import { printedTotalCents, sheetTotals } from "../src/totals";
+import { fixture } from "./fixtures";
+
+interface PriceCase { in: string; cents: number | null; flag: string; min?: number; max?: number }
+
+describe("price tokens -> integer cents (shared/fixtures/prices.json)", () => {
+  const cases = fixture<{ cases: PriceCase[] }>("prices.json").cases;
+  it.each(cases.map((c) => [c.in, c] as const))("%j", (_in, c) => {
+    const p = parsePrice(c.in);
+    expect(p.flag).toBe(c.flag);
+    expect(p.cents).toBe(c.cents);
+    if (c.min !== undefined) expect([p.min, p.max]).toEqual([c.min, c.max]);
+  });
+
+  it("$19.95 printed without its point is never taken as $19.95 or silently as $1,995", () => {
+    const p = parsePrice("1995");
+    expect(p).toEqual({ cents: 199500, flag: "no_decimal" });
+  });
+
+  it("formats cents", () => {
+    expect(formatCents(123450)).toBe("$1,234.50");
+    expect(formatCents(-1000)).toBe("-$10.00");
+    expect(formatCents(5)).toBe("$0.05");
+  });
+});
+
+interface TLine { id: string; text: string; price_token: string; label: "ON_SCHEDULE" | "ADD_ON" | "REPAIR_OR_FEE" | "UNKNOWN" }
+interface TSheet {
+  name: string;
+  printed_total: string | null;
+  lines: TLine[];
+  expect: { menu_cents: number; by_label_cents: Record<string, number>; check: string; fixes: unknown[]; diff_cents?: number; unpriced?: string[] };
+}
+
+const totals = fixture<{ sheets: TSheet[]; tampered: TSheet[] }>("sheets-totals.json");
+
+function run(s: TSheet) {
+  const lines = s.lines.map((l) => ({ ...sheetLine(l.id, l.text, l.price_token), label: l.label }));
+  return sheetTotals(lines, printedTotalCents(s.printed_total));
+}
+
+describe("sheet totals in integer cents and the printed-total check (shared/fixtures/sheets-totals.json)", () => {
+  it.each([...totals.sheets, ...totals.tampered].map((s) => [s.name, s] as const))("%s", (_n, s) => {
+    const t = run(s);
+    expect(t.menu_cents).toBe(s.expect.menu_cents);
+    expect(t.by_label_cents).toEqual(s.expect.by_label_cents);
+    expect(t.check).toBe(s.expect.check);
+    expect(t.fixes).toEqual(s.expect.fixes.map((f: any) => ({ line_id: f.id, from_cents: f.from_cents, to_cents: f.to_cents, reason: f.reason })));
+    if (s.expect.diff_cents !== undefined) expect(t.diff_cents).toBe(s.expect.diff_cents);
+    expect(t.unpriced).toEqual(s.expect.unpriced ?? []);
+  });
+
+  it("a repair is applied only when exactly one way adds up", () => {
+    const base = totals.sheets[0]!;
+    // two lines both lose their point, and the printed total also allows... only the joint fix: repaired
+    // but a lone no_decimal price that cannot reach the total stays as printed (mismatch, not a guess)
+    const s: TSheet = { ...base, lines: base.lines.map((l, i) => (i === 3 ? { ...l, price_token: "7994" } : l)) };
+    const t = run(s);
+    expect(t.check).toBe("mismatch");
+    expect(t.fixes).toEqual([]);
+  });
+
+  it("printed total must be a readable amount", () => {
+    expect(printedTotalCents("$1,486.78")).toBe(148678);
+    expect(printedTotalCents("148678")).toBeNull();
+    expect(printedTotalCents(null)).toBeNull();
+  });
+});

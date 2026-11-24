@@ -1,0 +1,29 @@
+{
+  "parameters": {
+    "cloud_model": {
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
+      "description": "Firebase AI Logic cloud model for the sheet lines the phone could not decide (one call per sheet, ONLY_IN_CLOUD).",
+      "valueType": "STRING"
+    },
+    "card_model": {
+      "defaultValue": { "value": "gemini-4-hydrogen" },
+      "description": "Cloud model that builds a schedule card from a public factory guide, once per vehicle model. Separate from cloud_model on purpose: card errors are the most dangerous ones.",
+      "valueType": "STRING"
+    },
+    "cloud_enabled": {
+      "defaultValue": { "value": "true" },
+      "description": "Master switch for every cloud call. Off: the phone still labels what it can; the rest stays Not checked.",
+      "valueType": "BOOLEAN"
+    },
+    "web_device_enabled": {
+      "defaultValue": { "value": "false" },
+      "description": "On-device labeling in Chrome. Stays off until the Chrome path is measured.",
+      "valueType": "BOOLEAN"
+    },
+    "cloud_max_lines": {
+      "defaultValue": { "value": "40" },
+      "description": "Most lines sent in one cloud call; lines beyond it stay Not checked.",
+      "valueType": "NUMBER"
+    }
+  }
+}
