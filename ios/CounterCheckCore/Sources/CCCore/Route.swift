@@ -46,6 +46,13 @@ public enum Route {
         public var request: Cloud.Request?
         public var error: String?
         public var ms: Int?
+
+        public init(called: Bool, request: Cloud.Request? = nil, error: String? = nil, ms: Int? = nil) {
+            self.called = called
+            self.request = request
+            self.error = error
+            self.ms = ms
+        }
     }
 
     public typealias Matcher = @Sendable (String, ScheduleCard) -> String?
