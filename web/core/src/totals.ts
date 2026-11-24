@@ -37,6 +37,9 @@ export interface SheetTotals {
   unpriced: string[];
 }
 
+/** Above this many prices without a point, no decimal-shift repair is tried (too many ways to add up). */
+export const MAX_SHIFTABLE = 10;
+
 const emptyByLabel = (): Record<Label, number> => ({ ON_SCHEDULE: 0, ADD_ON: 0, REPAIR_OR_FEE: 0, UNKNOWN: 0 });
 
 /** The printed total, if the token is a readable amount. */
@@ -60,9 +63,11 @@ export function sheetTotals(lines: readonly PricedLine[], printed: number | null
     check = "match";
   } else {
     const options: PriceFix[][] = [];
+    // Every non-empty subset of the prices printed without a point (at most MAX_SHIFTABLE of them).
     const shiftSets: PricedLine[][] = [];
-    if (shiftable.length > 0) shiftSets.push(shiftable);
-    if (shiftable.length > 1) for (const l of shiftable) shiftSets.push([l]);
+    if (shiftable.length <= MAX_SHIFTABLE) {
+      for (let mask = 1; mask < 1 << shiftable.length; mask++) shiftSets.push(shiftable.filter((_, i) => mask & (1 << i)));
+    }
     const shifted = (set: PricedLine[]) => set.reduce((s, l) => s - l.price_cents! + l.price_cents! / 100, known);
     const shiftFixes = (set: PricedLine[]): PriceFix[] =>
       set.map((l) => ({ line_id: l.line_id, from_cents: l.price_cents, to_cents: l.price_cents! / 100, reason: "decimal_shift" }));
@@ -88,6 +93,7 @@ export function sheetTotals(lines: readonly PricedLine[], printed: number | null
     } else if (unknownLines.length > 0) {
       check = "incomplete";
     } else {
+      // no way, or more than one way, to add up: nothing is changed
       check = "mismatch";
       diff = printed - known;
     }

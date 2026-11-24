@@ -49,7 +49,7 @@ public enum Cloud {
         public var prompt: String
         /// Line ids in prompt order (n = index + 1).
         public var sent: [String]
-        /// Header lines removed before sending.
+        /// Header lines and lines without a price, removed before sending.
         public var dropped: [String]
         /// UTF-8 size of what leaves the phone: the whole prompt, and the line texts alone.
         public var bytesTotal: Int
@@ -60,7 +60,7 @@ public enum Cloud {
         var sent: [Line] = []
         var dropped: [String] = []
         for l in lines {
-            if Privacy.isHeaderLine(l.text) { dropped.append(l.id) } else { sent.append(Line(id: l.id, text: Privacy.redact(l.text))) }
+            if l.priced == false || Privacy.isHeaderLine(l.text) { dropped.append(l.id) } else { sent.append(Line(id: l.id, text: Privacy.redact(l.text))) }
         }
         let numbered = sent.enumerated().map { "\($0.offset + 1). \($0.element.text)" }.joined(separator: "\n")
         let prompt = "\(cardText(card))\n\n\(rulesV2)\n\nLINES:\n\(numbered)\n\nReturn one entry per line number."
@@ -86,7 +86,7 @@ public enum Cloud {
             guard let d = e as? [String: Any], let num = d["n"] as? NSNumber, CFGetTypeID(num) != CFBooleanGetTypeID(),
                   num.doubleValue == num.doubleValue.rounded(), num.doubleValue >= 1,
                   let ls = d["label"] as? String, let label = CloudLabel(rawValue: ls),
-                  let m = d["matched_item"] as? String, m.count <= 400 else { continue }
+                  let m = d["matched_item"] as? String, m.utf16.count <= 400 else { continue }
             let n = num.intValue
             guard n <= sent.count else { continue }
             let id = sent[n - 1]

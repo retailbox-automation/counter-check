@@ -49,7 +49,9 @@ public enum FirebaseDevice {
     public static func labeler(ai: FirebaseAI) -> SessionDeviceLabeler {
         SessionDeviceLabeler(name: "apple-foundation-models via Firebase AI Logic") { instructions, prompt in
             let session = ai.generativeModelSession(model: .systemModel(), instructions: instructions)
-            let r = try await session.respond(to: prompt, generating: LineLabelAnswer.self)
+            // greedy, as in the measurement
+            let r = try await session.respond(to: prompt, generating: LineLabelAnswer.self,
+                                              options: FoundationModels.GenerationOptions(samplingMode: .greedy))
             guard r.rawResponse.modelVersion == appleOnDeviceModelVersion else {
                 throw CCFirebaseError.notOnDevice(r.rawResponse.modelVersion)
             }

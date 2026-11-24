@@ -39,7 +39,12 @@ public struct CCConfig: Equatable, Sendable {
             if s == "true" || s == "false" { webDeviceEnabled = s == "true" } else { webDeviceEnabled = false; problems.append(Key.webDeviceEnabled) }
         }
         if let s = v[Key.cloudMaxLines] {
-            if let n = Int(s.trimmingCharacters(in: .whitespaces)), (1...200).contains(n) { cloudMaxLines = n } else { problems.append(Key.cloudMaxLines) }
+            let t = s.trimmingCharacters(in: .whitespacesAndNewlines)
+            if (1...3).contains(t.count), t.allSatisfy({ ("0"..."9").contains($0) }), let n = Int(t), (1...200).contains(n) {
+                cloudMaxLines = n
+            } else {
+                problems.append(Key.cloudMaxLines)
+            }
         }
     }
 

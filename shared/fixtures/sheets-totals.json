@@ -1349,6 +1349,48 @@
     ],
     "fixes": []
    }
+  },
+  {
+   "name": "two different repairs add up: none is applied",
+   "printed_total": "$3,074.90",
+   "lines": [
+    {
+     "id": "x",
+     "text": "Engine oil conditioner",
+     "price_token": "2995",
+     "label": "ADD_ON"
+    },
+    {
+     "id": "y",
+     "text": "Fuel additive",
+     "price_token": "1995",
+     "label": "ADD_ON"
+    },
+    {
+     "id": "z",
+     "text": "Shop supplies",
+     "price_token": "1000",
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "id": "w",
+     "text": "Tire rotation",
+     "price_token": "49.95",
+     "label": "ON_SCHEDULE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 603995,
+    "by_label_cents": {
+     "ON_SCHEDULE": 4995,
+     "ADD_ON": 499000,
+     "REPAIR_OR_FEE": 100000,
+     "UNKNOWN": 0
+    },
+    "check": "mismatch",
+    "diff_cents": -296505,
+    "fixes": []
+   }
   }
  ],
  "_about": "Measurement sheets with their printed menu total (all lines add up exactly), labels by the H2 truth (repair and fee -> REPAIR_OR_FEE), and tampered copies of the first sheet. Sums are integer cents; check: match | repaired | filled | mismatch | incomplete | absent; diff_cents = printed - lines."

@@ -45,8 +45,9 @@ export function configFromRemote(values: Record<string, string>): { config: CcCo
   }
   const n = values.cloud_max_lines;
   if (n !== undefined) {
-    const d = Number(n);
-    if (n.trim() !== "" && Number.isInteger(d) && d >= 1 && d <= 200) config.cloud_max_lines = d;
+    const t = n.trim();
+    const d = Number(t);
+    if (/^[0-9]{1,3}$/.test(t) && d >= 1 && d <= 200) config.cloud_max_lines = d;
     else problems.push("cloud_max_lines");
   }
   return { config, problems };

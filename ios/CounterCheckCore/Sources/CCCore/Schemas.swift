@@ -157,9 +157,17 @@ public struct LineVerdict: Codable, Sendable, Equatable {
 public struct Line: Sendable, Equatable {
     public var id: String
     public var text: String
+    /// false: the line has no readable price — never sent to the cloud (a name or note printed without a label).
+    public var priced: Bool?
 
-    public init(id: String, text: String) {
+    public init(id: String, text: String, priced: Bool? = nil) {
         self.id = id
         self.text = text
+        self.priced = priced
+    }
+
+    /// A sheet line as the router takes it.
+    public init(_ l: SheetLine) {
+        self.init(id: l.lineId, text: l.text, priced: l.priceFlag != .missing && l.priceFlag != .unreadable)
     }
 }

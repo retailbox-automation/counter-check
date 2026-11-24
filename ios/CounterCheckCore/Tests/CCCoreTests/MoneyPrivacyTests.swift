@@ -137,3 +137,48 @@ struct PrivacyCloudTests {
         #expect(m == ["a": .init(label: .addOn, matchedItem: ""), "c": .init(label: .unclear, matchedItem: "")])
     }
 }
+
+@Suite("what never leaves the phone, and failures stay Not checked")
+struct LeaveThePhoneTests {
+    @Test func unpricedLineIsNotSent() async throws {
+        let card = try Fixtures.card("lexus_rx-350_2024_20000")
+        let sheet = [SheetLine(lineId: "n", text: "John Smith", priceToken: ""), SheetLine(lineId: "b", text: "PKG B", priceToken: "$49.95")]
+        let r = await Route.onDevice(card: card, lines: sheet.map(Line.init), device: nil)
+        let model = ScriptedModel("m", [.success([["n": 1, "label": "ADD_ON", "matched_item": ""]])])
+        let out = await Route.askCloud(r, cloud: JSONCloudLabeler(model))
+        #expect(out.cloud.request?.sent == ["b"] && out.cloud.request?.dropped == ["n"])
+        #expect(!model.prompts[0].contains("John"))
+        #expect(out.verdicts.first { $0.lineId == "n" } == LineVerdict(lineId: "n", label: .unknown, source: .none))
+    }
+
+    @Test func refusedRequestMakesNoCall() async throws {
+        var card = try Fixtures.card("lexus_rx-350_2024_20000")
+        card.items[0].aliases = ["Call 555-010-2299"]
+        let r = await Route.onDevice(card: card, lines: [Line(id: "b", text: "PKG B")], device: nil)
+        let model = ScriptedModel("m", [])
+        let out = await Route.askCloud(r, cloud: JSONCloudLabeler(model))
+        #expect(!out.cloud.called && (out.cloud.error ?? "").hasPrefix("refused"))
+        #expect(model.prompts.isEmpty)
+        #expect(out.verdicts == [LineVerdict(lineId: "b", label: .unknown, source: .none)])
+    }
+
+    @Test func negativeCapSendsNothing() async throws {
+        let r = await Route.onDevice(card: try Fixtures.card("lexus_rx-350_2024_20000"), lines: [Line(id: "b", text: "PKG B")], device: nil)
+        let model = ScriptedModel("m", [])
+        let out = await Route.askCloud(r, cloud: JSONCloudLabeler(model), maxLines: -1)
+        #expect(!out.cloud.called && model.prompts.isEmpty)
+    }
+
+    @Test func noMeasurementLineIsTakenForAHeader() throws {
+        let rows = try Fixtures.jsonl("strict-match.jsonl")
+        #expect(rows.filter { Privacy.isHeaderLine($0["text"] as! String) }.map { $0["id"] as! String } == [])
+        let second = (try Fixtures.json("sheets-h2.json")["sheets"] as! [[String: Any]]).flatMap { $0["lines"] as! [[String: Any]] }
+        #expect(second.filter { Privacy.isHeaderLine($0["text"] as! String) }.count == 0)
+    }
+
+    @Test func noCrashOnStrangeNumbers() {
+        for t in ["１９.９５", "123456789012345678", "12345678901234567890", "٣٤.٥٠", "9999999999999999999999.99"] {
+            #expect(Price.parse(t).flag == .unreadable, "\(t)")
+        }
+    }
+}

@@ -101,13 +101,14 @@ public enum Route {
     /// Sends the waiting lines (at most `maxLines`, Remote Config cloud_max_lines) in one call.
     public static func askCloud(_ route: OnDevice, cloud: any CloudLabeler, maxLines: Int? = nil, log: Logger? = nil) async -> (verdicts: [LineVerdict], cloud: CloudStep) {
         if route.pending.isEmpty { return (route.verdicts, CloudStep(called: false)) }
-        let lines = Array(route.pending.prefix(maxLines ?? route.pending.count))
+        let lines = Array(route.pending.prefix(max(0, maxLines ?? route.pending.count)))
         let request: Cloud.Request
         do {
             request = try Cloud.buildRequest(card: route.card, lines: lines)
         } catch {
             return (route.verdicts, CloudStep(called: false, error: "refused: \(error)"))
         }
+        if request.sent.isEmpty { return (route.verdicts, CloudStep(called: false, request: request)) }
         let t0 = Date()
         let answers: [String: Cloud.LineAnswer]
         do {

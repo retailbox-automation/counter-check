@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { cloudLabeler } from "../src/cloud";
 import type { DeviceLabeler } from "../src/model";
-import { askCloud, routeOnDevice, routeSheet } from "../src/route";
+import { isHeaderLine } from "../src/privacy";
+import { askCloud, routeLines, routeOnDevice, routeSheet } from "../src/route";
 import type { ModelLabel } from "../src/schemas";
 import { summarize, sheetLine } from "../src/sheet";
-import { card, fixture, ScriptedModel } from "./fixtures";
+import { card, fixture, jsonl, ScriptedModel } from "./fixtures";
 
 interface Case {
   name: string;
@@ -104,5 +105,45 @@ describe("two steps: the cloud runs only when asked", () => {
     expect(after.totals.by_label_cents).toEqual({ ON_SCHEDULE: 3250, ADD_ON: 24895, REPAIR_OR_FEE: 0, UNKNOWN: 0 });
     expect(after.bytes_sent).toBe(new TextEncoder().encode(model.prompts[0]!).length);
     expect(after.lines_sent).toBe(2);
+  });
+});
+
+describe("what never leaves the phone, and failures stay Not checked", () => {
+  const c = card("lexus_rx-350_2024_20000");
+  it("a line without a readable price (a name printed without a label) is not sent", async () => {
+    const sheet = [sheetLine("n", "John Smith", ""), sheetLine("b", "PKG B", "$49.95")];
+    const r = await routeOnDevice({ card: c, lines: routeLines(sheet), device: null });
+    const model = new ScriptedModel("m", [[{ n: 1, label: "ADD_ON", matched_item: "" }]]);
+    const out = await askCloud(r, cloudLabeler(model));
+    expect(out.cloud.request!.sent).toEqual(["b"]);
+    expect(out.cloud.request!.dropped).toEqual(["n"]);
+    expect(model.prompts[0]).not.toContain("John");
+    expect(out.verdicts.find((v) => v.line_id === "n")).toEqual({ line_id: "n", label: "UNKNOWN", source: "none" });
+  });
+
+  it("a request the last check refuses: no call, lines stay Not checked", async () => {
+    const leaky = { ...c, items: [{ ...c.items[0]!, aliases: ["Call 555-010-2299"] }] };
+    const r = await routeOnDevice({ card: leaky, lines: [{ id: "b", text: "PKG B" }], device: null });
+    const model = new ScriptedModel("m", []);
+    const out = await askCloud(r, cloudLabeler(model));
+    expect(out.cloud.called).toBe(false);
+    expect(out.cloud.error).toMatch(/^refused/);
+    expect(model.prompts).toHaveLength(0);
+    expect(out.verdicts).toEqual([{ line_id: "b", label: "UNKNOWN", source: "none" }]);
+  });
+
+  it("a negative line cap sends nothing", async () => {
+    const r = await routeOnDevice({ card: c, lines: [{ id: "b", text: "PKG B" }], device: null });
+    const model = new ScriptedModel("m", []);
+    const out = await askCloud(r, cloudLabeler(model), { maxLines: -1 });
+    expect(out.cloud.called).toBe(false);
+    expect(model.prompts).toHaveLength(0);
+  });
+
+  it("no line of the measurement (1 536 OCR'd service lines) is taken for a header", () => {
+    const rows = jsonl<{ id: string; text: string }>("strict-match.jsonl");
+    expect(rows.filter((r) => isHeaderLine(r.text)).map((r) => `${r.id} ${r.text}`)).toEqual([]);
+    const second = fixture<{ sheets: { lines: { text: string }[] }[] }>("sheets-h2.json").sheets.flatMap((s) => s.lines);
+    expect(second.filter((l) => isHeaderLine(l.text)).map((l) => l.text)).toEqual([]);
   });
 });

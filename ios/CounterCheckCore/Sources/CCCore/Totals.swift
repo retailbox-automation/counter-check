@@ -52,6 +52,9 @@ public enum Totals {
         public var unpriced: [String]
     }
 
+    /// Above this many prices without a point, no decimal-shift repair is tried (too many ways to add up).
+    public static let maxShiftable = 10
+
     /// The printed total, if the token is a readable amount.
     public static func printedCents(_ token: String?) -> Int? {
         guard let token else { return nil }
@@ -72,9 +75,13 @@ public enum Totals {
                 check = .match
             } else {
                 var options: [[Fix]] = []
+                // Every non-empty subset of the prices printed without a point (at most maxShiftable of them).
                 var shiftSets: [[PricedLine]] = []
-                if !shiftable.isEmpty { shiftSets.append(shiftable) }
-                if shiftable.count > 1 { for l in shiftable { shiftSets.append([l]) } }
+                if shiftable.count <= maxShiftable {
+                    for mask in 1..<(1 << shiftable.count) {
+                        shiftSets.append(shiftable.indices.filter { mask & (1 << $0) != 0 }.map { shiftable[$0] })
+                    }
+                }
                 func shifted(_ set: [PricedLine]) -> Int { set.reduce(known) { $0 - $1.priceCents! + $1.priceCents! / 100 } }
                 func shiftFixes(_ set: [PricedLine]) -> [Fix] {
                     set.map { Fix(lineId: $0.lineId, fromCents: $0.priceCents, toCents: $0.priceCents! / 100, reason: .decimalShift) }

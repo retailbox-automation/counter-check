@@ -12,19 +12,21 @@ public enum Price {
     }
 
     static let free = RX(#"^(n\/?c|incl\.?|included|no\s*charge|free)$"#, caseInsensitive: true)
-    static let money = RX(#"^(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})$"#)
-    static let integer = RX(#"^(\d{1,3}(?:,\d{3})+|\d+)$"#)
-    static let oneCentDigit = RX(#"^(\d{1,3}(?:,\d{3})+|\d+)\.(\d)$"#)
-    static let noCents = RX(#"^(\d{1,3}(?:,\d{3})+|\d+)\.$"#)
+    /// Dollars: ASCII digits only, at most 9 of them (a longer number is a barcode or a part number, not a price).
+    static let dollarsSource = #"([0-9]{1,3}(?:,[0-9]{3}){1,2}|[0-9]{1,9})"#
+    static let money = RX("^\(dollarsSource)\\.([0-9]{2})$")
+    static let integer = RX("^\(dollarsSource)$")
+    static let oneCentDigit = RX("^\(dollarsSource)\\.([0-9])$")
+    static let noCents = RX("^\(dollarsSource)\\.$")
     static let parens = RX(#"^\(.*\)$"#)
     static let dollarSign = RX(#"^\$\s*"#)
     static let trailingNonASCII = RX(#"[^\x{00}-\x{7F}]+$"#)
     static let trailingPunct = RX(#"[.,:;'`·]+$"#)
     static let leadingPunct = RX(#"^[.,:;'`·]+"#)
-    static let lookalikeToken = RX(#"^[\dOoIl|!SsBZ.,\s]+$"#)
-    static let digit = RX(#"\d"#)
-    static let decimalComma = RX(#"^(\d+),(\d{2})$"#)
-    static let spaceDecimal = RX(#"^(\d{1,4}) (\d{2})$"#)
+    static let lookalikeToken = RX(#"^[0-9OoIl|!SsBZ.,\s]+$"#)
+    static let digit = RX(#"[0-9]"#)
+    static let decimalComma = RX(#"^([0-9]+),([0-9]{2})$"#)
+    static let spaceDecimal = RX(#"^([0-9]{1,4}) ([0-9]{2})$"#)
     static let lookalike: [Character: Character] = ["O": "0", "o": "0", "I": "1", "l": "1", "|": "1", "!": "1", "S": "5", "s": "5", "B": "8", "Z": "2"]
 
     static func dollars(_ s: String) -> Int { Int(s.replacingOccurrences(of: ",", with: "")) ?? 0 }
@@ -48,6 +50,10 @@ public enum Price {
         if let g = money.groups(s) { return Parsed(cents: signed(dollars(g[1]!) * 100 + Int(g[2]!)!), flag: .ok) }
 
         var t = trailingNonASCII.replace(s, with: "")
+        if let g = noCents.groups(t) {  // "79." — the cents were lost, not a stray dot
+            let lo = dollars(g[1]!) * 100
+            return partial(lo, lo + 99, sign)
+        }
         t = trailingPunct.replace(t, with: "")
         t = leadingPunct.replace(t, with: "")
         if digit.test(t) && lookalikeToken.test(t) { t = String(t.map { lookalike[$0] ?? $0 }) }

@@ -56,7 +56,7 @@ export interface CloudRequest {
   prompt: string;
   /** Line ids in the order they are numbered in the prompt (n = index + 1). */
   sent: string[];
-  /** Header lines removed before sending. */
+  /** Header lines and lines without a price, removed before sending. */
   dropped: string[];
   /** UTF-8 size of what leaves the phone: the whole prompt, and the line texts alone. */
   bytes: { total: number; lines: number };
@@ -64,11 +64,11 @@ export interface CloudRequest {
 
 const utf8 = (s: string) => new TextEncoder().encode(s).length;
 
-export function buildCloudRequest(card: ScheduleCard, lines: readonly { id: string; text: string }[]): CloudRequest {
+export function buildCloudRequest(card: ScheduleCard, lines: readonly { id: string; text: string; priced?: boolean }[]): CloudRequest {
   const sent: { id: string; text: string }[] = [];
   const dropped: string[] = [];
   for (const l of lines) {
-    if (isHeaderLine(l.text)) dropped.push(l.id);
+    if (l.priced === false || isHeaderLine(l.text)) dropped.push(l.id);
     else sent.push({ id: l.id, text: redact(l.text) });
   }
   const numbered = sent.map((l, i) => `${i + 1}. ${l.text}`).join("\n");

@@ -7,7 +7,7 @@
 import { buildCloudRequest, type CloudLabeler, type CloudRequest } from "./cloud";
 import type { DeviceLabeler } from "./model";
 import { splitHeader } from "./privacy";
-import type { Label, LineVerdict, ScheduleCard } from "./schemas";
+import type { Label, LineVerdict, ScheduleCard, SheetLine } from "./schemas";
 import { findItem, strictMatch } from "./strictMatch";
 
 /** Events carry counts and timings only — never line text, names or numbers from the sheet. */
@@ -19,6 +19,13 @@ export type Matcher = (text: string, card: ScheduleCard) => string | null;
 export interface Line {
   id: string;
   text: string;
+  /** false: the line has no readable price — never sent to the cloud (a name or note printed without a label). */
+  priced?: boolean;
+}
+
+/** Sheet lines as the router takes them. */
+export function routeLines(lines: readonly SheetLine[]): Line[] {
+  return lines.map((l) => ({ id: l.line_id, text: l.text, priced: l.price_flag !== "missing" && l.price_flag !== "unreadable" }));
 }
 
 export interface DeviceRoute {
@@ -107,7 +114,13 @@ export async function askCloud(
 ): Promise<{ verdicts: LineVerdict[]; cloud: CloudStep }> {
   const log = opts.log;
   if (route.pending.length === 0) return { verdicts: route.verdicts, cloud: { called: false } };
-  const request = buildCloudRequest(route.card, route.pending.slice(0, opts.maxLines ?? route.pending.length));
+  let request: CloudRequest;
+  try {
+    request = buildCloudRequest(route.card, route.pending.slice(0, Math.max(0, opts.maxLines ?? route.pending.length)));
+  } catch (e) {
+    return { verdicts: route.verdicts, cloud: { called: false, error: `refused: ${errorCode(e)}` } };
+  }
+  if (request.sent.length === 0) return { verdicts: route.verdicts, cloud: { called: false, request } };
   const t0 = Date.now();
   let answers: Awaited<ReturnType<CloudLabeler["label"]>>;
   try {

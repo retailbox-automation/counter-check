@@ -11,10 +11,12 @@ export interface ParsedPrice {
 }
 
 const FREE = /^(n\/?c|incl\.?|included|no\s*charge|free)$/i;
-const MONEY = /^(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})$/;
-const INTEGER = /^(\d{1,3}(?:,\d{3})+|\d+)$/;
-const ONE_CENT_DIGIT = /^(\d{1,3}(?:,\d{3})+|\d+)\.(\d)$/;
-const NO_CENTS = /^(\d{1,3}(?:,\d{3})+|\d+)\.$/;
+// Dollars: ASCII digits only, at most 9 of them (a longer number is a barcode or a part number, not a price).
+const DOLLARS = "([0-9]{1,3}(?:,[0-9]{3}){1,2}|[0-9]{1,9})";
+const MONEY = new RegExp(`^${DOLLARS}\\.([0-9]{2})$`);
+const INTEGER = new RegExp(`^${DOLLARS}$`);
+const ONE_CENT_DIGIT = new RegExp(`^${DOLLARS}\\.([0-9])$`);
+const NO_CENTS = new RegExp(`^${DOLLARS}\\.$`);
 /** ASCII letters OCR returns for digits. */
 const LOOKALIKE: Record<string, string> = { O: "0", o: "0", I: "1", l: "1", "|": "1", "!": "1", S: "5", s: "5", B: "8", Z: "2" };
 
@@ -42,11 +44,16 @@ export function parsePrice(raw: string): ParsedPrice {
   // Repairs: each keeps the amount certain or leaves it unresolved.
   let t = s;
   t = t.replace(/[^\x00-\x7F]+$/u, ""); // non-ASCII noise after the number ("24.99ł", "123.5ął")
+  const lostCents = NO_CENTS.exec(t); // "79." — the cents were lost, not a stray dot
+  if (lostCents) {
+    const lo = dollars(lostCents[1]!) * 100;
+    return partial(lo, lo + 99, sign);
+  }
   t = t.replace(/[.,:;'`·]+$/, ""); // trailing punctuation ("$19.95.")
   t = t.replace(/^[.,:;'`·]+/, ""); // leading punctuation (".272.00")
-  if (/\d/.test(t) && /^[\dOoIl|!SsBZ.,\s]+$/.test(t)) t = t.replace(/[OoIl|!SsBZ]/g, (c) => LOOKALIKE[c] ?? c);
-  t = t.replace(/^(\d+),(\d{2})$/, "$1.$2"); // decimal comma ("19,95")
-  t = t.replace(/^(\d{1,4}) (\d{2})$/, "$1.$2"); // space for the decimal point ("19 95")
+  if (/[0-9]/.test(t) && /^[0-9OoIl|!SsBZ.,\s]+$/.test(t)) t = t.replace(/[OoIl|!SsBZ]/g, (c) => LOOKALIKE[c] ?? c);
+  t = t.replace(/^([0-9]+),([0-9]{2})$/, "$1.$2"); // decimal comma ("19,95")
+  t = t.replace(/^([0-9]{1,4}) ([0-9]{2})$/, "$1.$2"); // space for the decimal point ("19 95")
   const repaired = t !== s;
 
   m = MONEY.exec(t);
