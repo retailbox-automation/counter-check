@@ -53,14 +53,29 @@ describe("sheet totals in integer cents and the printed-total check (shared/fixt
     expect(t.unpriced).toEqual(s.expect.unpriced ?? []);
   });
 
-  it("a repair is applied only when exactly one way adds up", () => {
+  it("a price without its point that cannot reach the total stays as printed (mismatch, not a guess)", () => {
     const base = totals.sheets[0]!;
-    // two lines both lose their point, and the printed total also allows... only the joint fix: repaired
-    // but a lone no_decimal price that cannot reach the total stays as printed (mismatch, not a guess)
     const s: TSheet = { ...base, lines: base.lines.map((l, i) => (i === 3 ? { ...l, price_token: "7994" } : l)) };
     const t = run(s);
     expect(t.check).toBe("mismatch");
     expect(t.fixes).toEqual([]);
+  });
+
+  it("two ways to add up: no repair is applied", () => {
+    const s: TSheet = {
+      name: "ambiguous",
+      printed_total: "$1,015.00",
+      lines: [
+        { id: "a", text: "Engine oil conditioner", price_token: "1000", label: "ADD_ON" },
+        { id: "b", text: "Fuel additive", price_token: "1000", label: "ADD_ON" },
+        { id: "c", text: "Shop supplies", price_token: "5.00", label: "REPAIR_OR_FEE" },
+      ],
+      expect: { menu_cents: 0, by_label_cents: {}, check: "", fixes: [] },
+    };
+    const t = run(s);
+    expect(t.check).toBe("mismatch");
+    expect(t.fixes).toEqual([]);
+    expect(t.menu_cents).toBe(200500);
   });
 
   it("printed total must be a readable amount", () => {
