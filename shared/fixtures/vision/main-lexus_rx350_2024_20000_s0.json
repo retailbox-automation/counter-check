@@ -1,0 +1,284 @@
+{
+ "items": [
+  {
+   "text": "20,000 MILE INTERVAL SERVICE",
+   "x": 0.04517816738632982,
+   "y": 0.866051041816246,
+   "conf": 1
+  },
+  {
+   "text": "RECOMMENDED MAINTENANCE",
+   "x": 0.04671837062675699,
+   "y": 0.9109071415779335,
+   "conf": 1
+  },
+  {
+   "text": "Inspect wiper blades",
+   "x": 0.04672448722777027,
+   "y": 0.6836252525005899,
+   "conf": 1
+  },
+  {
+   "text": "Admin & processing fee",
+   "x": 0.048274903279886004,
+   "y": 0.7271094118018494,
+   "conf": 1
+  },
+  {
+   "text": "Infotainment software update",
+   "x": 0.04987280871750916,
+   "y": 0.5062225219191523,
+   "conf": 1
+  },
+  {
+   "text": "FRONT BRAKE PADS & ROTORS",
+   "x": 0.04988671818874152,
+   "y": 0.6423825578641125,
+   "conf": 1
+  },
+  {
+   "text": "CABIN AIR FILTER",
+   "x": 0.04990283422241172,
+   "y": 0.598311536826669,
+   "conf": 1
+  },
+  {
+   "text": "COOLING SYSTEM SERVICE *due now*",
+   "x": 0.05143796772714002,
+   "y": 0.5540677437078191,
+   "conf": 1
+  },
+  {
+   "text": "Fuel system additive",
+   "x": 0.0515575360019909,
+   "y": 0.46190444730170144,
+   "conf": 1
+  },
+  {
+   "text": "INSTALL Premium Engine Oil Conditioner",
+   "x": 0.05304952052599387,
+   "y": 0.32967058047932907,
+   "conf": 1
+  },
+  {
+   "text": "TS30 Engine flush",
+   "x": 0.05309351360961473,
+   "y": 0.3726305797145706,
+   "conf": 1
+  },
+  {
+   "text": "Coolant exchange",
+   "x": 0.05329153594297437,
+   "y": 0.42071881608475314,
+   "conf": 1
+  },
+  {
+   "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+   "x": 0.0545887039678353,
+   "y": 0.28137367913590894,
+   "conf": 1
+  },
+  {
+   "text": "ROTATE & BALANCE 4 TIRES",
+   "x": 0.056118686665229615,
+   "y": 0.2425969132967053,
+   "conf": 1
+  },
+  {
+   "text": "Services suggested are this dealer's recommendations. Prices do not include tax.",
+   "x": 0.05936005726196867,
+   "y": 0.040114564129570596,
+   "conf": 1
+  },
+  {
+   "text": "Menu Total:",
+   "x": 0.5047021942789968,
+   "y": 0.17124735731426877,
+   "conf": 1
+  },
+  {
+   "text": "Odometer: 20,845",
+   "x": 0.5529754841811736,
+   "y": 0.8800202744539363,
+   "conf": 1
+  },
+  {
+   "text": "$1,486.78",
+   "x": 0.8667711598332463,
+   "y": 0.17547568714763917,
+   "conf": 1
+  },
+  {
+   "text": "$ 289.50",
+   "x": 0.8698374025197648,
+   "y": 0.6613881525234919,
+   "conf": 1
+  },
+  {
+   "text": "$ 296.99",
+   "x": 0.8728896833465584,
+   "y": 0.3966024368299541,
+   "conf": 1
+  },
+  {
+   "text": "$129.00",
+   "x": 0.8776516452015524,
+   "y": 0.5281404663712609,
+   "conf": 1
+  },
+  {
+   "text": "$ 79.95",
+   "x": 0.8806686522928318,
+   "y": 0.6166290787518426,
+   "conf": 1
+  },
+  {
+   "text": "$ 73.95",
+   "x": 0.8839914896803639,
+   "y": 0.3085738741616685,
+   "conf": 1
+  },
+  {
+   "text": "206.95",
+   "x": 0.8869858684665893,
+   "y": 0.5723369056691047,
+   "conf": 1
+  },
+  {
+   "text": "$34.00",
+   "x": 0.8901821364337572,
+   "y": 0.3526554542220284,
+   "conf": 1
+  },
+  {
+   "text": "197.50",
+   "x": 0.8902821317920585,
+   "y": 0.43974630045806906,
+   "conf": 1
+  },
+  {
+   "text": "126.99",
+   "x": 0.8917198032402968,
+   "y": 0.26373640640325113,
+   "conf": 1
+  },
+  {
+   "text": "$8.95",
+   "x": 0.894626639282444,
+   "y": 0.7498478850103237,
+   "conf": 1
+  },
+  {
+   "text": "43.00",
+   "x": 0.898066670208396,
+   "y": 0.48398133122904297,
+   "conf": 1
+  },
+  {
+   "text": "INCL",
+   "x": 0.8996865201410659,
+   "y": 0.7103594082452431,
+   "conf": 1
+  }
+ ],
+ "expect_rows_strict": [
+  {
+   "text": "Admin & processing fee",
+   "price_cents": 895
+  },
+  {
+   "text": "Inspect wiper blades",
+   "price_cents": 0
+  },
+  {
+   "text": "FRONT BRAKE PADS & ROTORS",
+   "price_cents": 28950
+  },
+  {
+   "text": "CABIN AIR FILTER",
+   "price_cents": 7995
+  },
+  {
+   "text": "COOLING SYSTEM SERVICE *due now*",
+   "price_cents": 20695
+  },
+  {
+   "text": "Infotainment software update",
+   "price_cents": 12900
+  },
+  {
+   "text": "Fuel system additive",
+   "price_cents": 4300
+  },
+  {
+   "text": "Coolant exchange",
+   "price_cents": 19750
+  },
+  {
+   "text": "TS30 Engine flush",
+   "price_cents": 29699
+  },
+  {
+   "text": "INSTALL Premium Engine Oil Conditioner",
+   "price_cents": 3400
+  },
+  {
+   "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+   "price_cents": 7395
+  },
+  {
+   "text": "ROTATE & BALANCE 4 TIRES",
+   "price_cents": 12699
+  }
+ ],
+ "truth": [
+  {
+   "text": "Admin & processing fee",
+   "price_cents": 895
+  },
+  {
+   "text": "Inspect wiper blades",
+   "price_cents": 0
+  },
+  {
+   "text": "FRONT BRAKE PADS & ROTORS",
+   "price_cents": 28950
+  },
+  {
+   "text": "CABIN AIR FILTER",
+   "price_cents": 7995
+  },
+  {
+   "text": "COOLING SYSTEM SERVICE *due now*",
+   "price_cents": 20695
+  },
+  {
+   "text": "Infotainment software update",
+   "price_cents": 12900
+  },
+  {
+   "text": "Fuel system additive",
+   "price_cents": 4300
+  },
+  {
+   "text": "Coolant exchange",
+   "price_cents": 19750
+  },
+  {
+   "text": "TS30 Engine flush",
+   "price_cents": 29699
+  },
+  {
+   "text": "INSTALL Premium Engine Oil Conditioner",
+   "price_cents": 3400
+  },
+  {
+   "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+   "price_cents": 7395
+  },
+  {
+   "text": "ROTATE & BALANCE 4 TIRES",
+   "price_cents": 12699
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "_about": "Texts the screens will show. Both cores keep the same strings as constants; tests compare them with this file.",
+ "labels": {
+  "ON_SCHEDULE": "On the factory schedule",
+  "ADD_ON": "Not on the factory schedule at this mileage",
+  "REPAIR_OR_FEE": "Repair or fee: ask the service advisor",
+  "UNKNOWN": "Not checked"
+ },
+  "not_needed_note": "Not on the factory schedule does not mean not needed. Ask the service advisor why it is recommended.",
+  "card_unverified": "This schedule card was built by the cloud and has not been checked by a person. Check the page numbers in the guide.",
+  "price_check": "Check this price on the sheet.",
+  "total_mismatch": "The lines do not add up to the printed total. Check the prices on the sheet."
+}

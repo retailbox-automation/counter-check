@@ -1,0 +1,68 @@
+{
+ "strict_match_hydrogen_cards": {
+  "main": {
+   "false_on_schedule": [
+    0,
+    864
+   ],
+   "on_schedule_recall": [
+    159,
+    288
+   ]
+  },
+  "heldout": {
+   "false_on_schedule": [
+    0,
+    288
+   ],
+   "on_schedule_recall": [
+    19,
+    96
+   ]
+  }
+ },
+ "h2_replay": {
+  "all": {
+   "lines": 1536,
+   "false_on_schedule": [
+    1,
+    1152
+   ],
+   "on_schedule_recall": [
+    309,
+    384
+   ],
+   "cloud_lines": 289,
+   "sheets": 128,
+   "sheets_needing_cloud": 120
+  },
+  "main": {
+   "lines": 1152,
+   "false_on_schedule": [
+    1,
+    864
+   ],
+   "on_schedule_recall": [
+    243,
+    288
+   ],
+   "cloud_lines": 201,
+   "sheets": 96,
+   "sheets_needing_cloud": 88
+  },
+  "heldout": {
+   "lines": 384,
+   "false_on_schedule": [
+    0,
+    288
+   ],
+   "on_schedule_recall": [
+    66,
+    96
+   ],
+   "cloud_lines": 88,
+   "sheets": 32,
+   "sheets_needing_cloud": 32
+  }
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "items": [
+  {
+   "text": "20,000 MILE INTERVAL SERVICE",
+   "x": 0.048459158422184095,
+   "y": 0.8763448542873887,
+   "conf": 1
+  },
+  {
+   "text": "RECOMMENDED MAINTENANCE",
+   "x": 0.05002876819653395,
+   "y": 0.9115568963441114,
+   "conf": 1
+  },
+  {
+   "text": "Brake inspection w/ clean & lube rear brakes",
+   "x": 0.0500336763212966,
+   "y": 0.6666530672775315,
+   "conf": 1
+  },
+  {
+   "text": "Wheel & rim protection pkg",
+   "x": 0.05015673973630832,
+   "y": 0.5896226415233075,
+   "conf": 1
+  },
+  {
+   "text": "OP1206 Rotate tires (4)",
+   "x": 0.050156739737722056,
+   "y": 0.7099056603930818,
+   "conf": 1
+  },
+  {
+   "text": "20K82 Brake fluid flush",
+   "x": 0.05015673973957078,
+   "y": 0.629716981147194,
+   "conf": 1
+  },
+  {
+   "text": "Check engine light diagnosis",
+   "x": 0.05140769490141078,
+   "y": 0.34496426006289327,
+   "conf": 1
+  },
+  {
+   "text": "Courtesy inspection fee",
+   "x": 0.05155031924579388,
+   "y": 0.3875143285764453,
+   "conf": 1
+  },
+  {
+   "text": "Replace brake fluid (DOT 3)",
+   "x": 0.0515578016491624,
+   "y": 0.5467591400229717,
+   "conf": 1
+  },
+  {
+   "text": "FOUR-WHEEL ALIGNMENT",
+   "x": 0.05158024061815257,
+   "y": 0.3108334786416407,
+   "conf": 1
+  },
+  {
+   "text": "A/C cabin filter replace",
+   "x": 0.05172413783883459,
+   "y": 0.4693396226588512,
+   "conf": 1
+  },
+  {
+   "text": "Fuel system additive",
+   "x": 0.051724137841977776,
+   "y": 0.5070754717177672,
+   "conf": 1
+  },
+  {
+   "text": "OP1214 Lube oil & filter svc",
+   "x": 0.051724137843792484,
+   "y": 0.42924528304334286,
+   "conf": 1
+  },
+  {
+   "text": "ENGINE PERFORMANCE RESTORATION",
+   "x": 0.05329153608199451,
+   "y": 0.2735849056788031,
+   "conf": 1
+  },
+  {
+   "text": "Services suggested are this dealer's recommendations. Prices do not include tax.",
+   "x": 0.05630900713812853,
+   "y": 0.050701646222916286,
+   "conf": 1
+  },
+  {
+   "text": "Odometer: 19,751",
+   "x": 0.5532915359741982,
+   "y": 0.8844339622822932,
+   "conf": 1
+  },
+  {
+   "text": "$1,314.35",
+   "x": 0.8901487218540984,
+   "y": 0.19510555835219556,
+   "conf": 1
+  },
+  {
+   "text": "$ 138.95",
+   "x": 0.8949843259874608,
+   "y": 0.5636792453419812,
+   "conf": 1
+  },
+  {
+   "text": "$ 129.95",
+   "x": 0.89603212064213,
+   "y": 0.32015055647323076,
+   "conf": 1
+  },
+  {
+   "text": "$139.00",
+   "x": 0.8980381781232236,
+   "y": 0.643484751141125,
+   "conf": 1
+  },
+  {
+   "text": "$159.00",
+   "x": 0.8996865202978056,
+   "y": 0.3608490566494218,
+   "conf": 1
+  },
+  {
+   "text": "$160.95",
+   "x": 0.8996865205776982,
+   "y": 0.5235849058625337,
+   "conf": 1
+  },
+  {
+   "text": "$32.50",
+   "x": 0.9040899689092857,
+   "y": 0.7224558727952481,
+   "conf": 1
+  },
+  {
+   "text": "$64.50",
+   "x": 0.9057553553805392,
+   "y": 0.48264875732538914,
+   "conf": 1
+  },
+  {
+   "text": "105.00",
+   "x": 0.9059377897023703,
+   "y": 0.6815384695161165,
+   "conf": 1
+  },
+  {
+   "text": "116.50",
+   "x": 0.9074928528082951,
+   "y": 0.4432757576024159,
+   "conf": 1
+  },
+  {
+   "text": "$49.00",
+   "x": 0.9075235108965518,
+   "y": 0.40330188683962265,
+   "conf": 1
+  },
+  {
+   "text": "131.00",
+   "x": 0.9090525971812844,
+   "y": 0.2852266501242118,
+   "conf": 1
+  },
+  {
+   "text": "88.00",
+   "x": 0.912170380162892,
+   "y": 0.6035892930418443,
+   "conf": 1
+  }
+ ],
+ "expect_rows_strict": [
+  {
+   "text": "OP1206 Rotate tires (4)",
+   "price_cents": 10500
+  },
+  {
+   "text": "Brake inspection w/ clean & lube rear brakes",
+   "price_cents": 13900
+  },
+  {
+   "text": "20K82 Brake fluid flush",
+   "price_cents": 8800
+  },
+  {
+   "text": "Wheel & rim protection pkg",
+   "price_cents": 13895
+  },
+  {
+   "text": "Replace brake fluid (DOT 3)",
+   "price_cents": 16095
+  },
+  {
+   "text": "Fuel system additive",
+   "price_cents": 6450
+  },
+  {
+   "text": "A/C cabin filter replace",
+   "price_cents": 11650
+  },
+  {
+   "text": "OP1214 Lube oil & filter svc",
+   "price_cents": 4900
+  },
+  {
+   "text": "Courtesy inspection fee",
+   "price_cents": 15900
+  },
+  {
+   "text": "Check engine light diagnosis",
+   "price_cents": 12995
+  },
+  {
+   "text": "FOUR-WHEEL ALIGNMENT",
+   "price_cents": 13100
+  },
+  {
+   "text": "ENGINE PERFORMANCE RESTORATION",
+   "price_cents": null
+  }
+ ],
+ "truth": [
+  {
+   "text": "OP1206 Rotate tires (4)",
+   "price_cents": 3250
+  },
+  {
+   "text": "Brake inspection w/ clean & lube rear brakes",
+   "price_cents": 10500
+  },
+  {
+   "text": "20K82 Brake fluid flush",
+   "price_cents": 13900
+  },
+  {
+   "text": "Wheel & rim protection pkg",
+   "price_cents": 8800
+  },
+  {
+   "text": "Replace brake fluid (DOT 3)",
+   "price_cents": 13895
+  },
+  {
+   "text": "Fuel system additive",
+   "price_cents": 16095
+  },
+  {
+   "text": "A/C cabin filter replace",
+   "price_cents": 6450
+  },
+  {
+   "text": "OP1214 Lube oil & filter svc",
+   "price_cents": 11650
+  },
+  {
+   "text": "Courtesy inspection fee",
+   "price_cents": 4900
+  },
+  {
+   "text": "Check engine light diagnosis",
+   "price_cents": 15900
+  },
+  {
+   "text": "FOUR-WHEEL ALIGNMENT",
+   "price_cents": 12995
+  },
+  {
+   "text": "ENGINE PERFORMANCE RESTORATION",
+   "price_cents": 13100
+  }
+ ]
+}

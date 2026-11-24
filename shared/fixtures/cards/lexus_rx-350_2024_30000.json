@@ -1,0 +1,142 @@
+{
+ "make": "Lexus",
+ "model": "RX 350",
+ "year": 2024,
+ "mileage": 30000,
+ "items": [
+  {
+   "name": "Rotate Tires",
+   "aliases": [
+    "Tire rotation",
+    "Rotate tires",
+    "4-tire rotation",
+    "Tire rot & press chk",
+    "Rot tires",
+    "Wheel & tire rotation"
+   ],
+   "page": 51
+  },
+  {
+   "name": "Perform Road test vehicle",
+   "aliases": [
+    "Road test",
+    "Vehicle road test",
+    "Tech road test",
+    "Perform road test",
+    "Test drive insp"
+   ],
+   "page": 51
+  },
+  {
+   "name": "Replace Engine oil and oil filter",
+   "aliases": [
+    "Oil & filter change",
+    "LOF service",
+    "0W-20 oil change",
+    "Eng oil/filter repl",
+    "Synthetic oil service",
+    "Oil & filter R&R"
+   ],
+   "page": 51
+  },
+  {
+   "name": "Replace Cabin air filter",
+   "aliases": [
+    "Cabin air filter repl",
+    "CAF replacement",
+    "A/C cabin filter R&R",
+    "Pollen filter change",
+    "HVAC air filter repl"
+   ],
+   "page": 51
+  },
+  {
+   "name": "Replace Smart Key battery",
+   "aliases": [
+    "Key fob battery repl",
+    "Smart Key batt R&R",
+    "Transmitter battery chg",
+    "Remote key batt repl",
+    "Keyless fob battery"
+   ],
+   "page": 51
+  },
+  {
+   "name": "Replace Brake fluid",
+   "aliases": [
+    "Brake fluid exchange",
+    "Brake fluid flush",
+    "Replace brake fluid",
+    "Brk fluid R&R",
+    "Hydraulic brake bleed"
+   ],
+   "page": 51
+  },
+  {
+   "name": "Replace Engine air filter",
+   "aliases": [
+    "Engine air filter repl",
+    "EAF replacement",
+    "Air cleaner element R&R",
+    "Replace eng air filter",
+    "Intake air filter chg"
+   ],
+   "page": 51
+  },
+  {
+   "name": "Routine inspections",
+   "aliases": [
+    "Multi-point inspection",
+    "MPI",
+    "Courtesy inspection",
+    "Inspect Brake linings, drums, pads and discs",
+    "Inspect Wiper blades",
+    "Inspect Driver's floor mat installation",
+    "Inspect Axle shaft boots",
+    "Inspect Ball joints and dust covers",
+    "Inspect Body",
+    "Inspect Brake lines and hoses",
+    "Inspect Engine coolant/intercooler coolant"
+   ],
+   "page": 51
+  }
+ ],
+ "not_this_interval": [
+  {
+   "name": "Replace Spark plugs",
+   "aliases": [
+    "Spark plug replacement",
+    "Replace spark plugs",
+    "Spark plugs R&R",
+    "Ignition tune-up plugs",
+    "Plugs replacement"
+   ],
+   "next_due_mileage": 40000,
+   "page": 52
+  },
+  {
+   "name": "Replace Engine coolant/intercooler coolant",
+   "aliases": [
+    "Coolant drain & fill",
+    "Eng/intercooler cool R&R",
+    "Coolant exchange",
+    "Replace engine coolant",
+    "Cooling system service"
+   ],
+   "next_due_mileage": 100000,
+   "page": 60
+  },
+  {
+   "name": "Replace Vacuum pump vane and vacuum pump vane caps",
+   "aliases": [
+    "Vacuum pump vane repl",
+    "Brake booster pump vane",
+    "Vac pump vane/caps R&R",
+    "Replace vac pump vane",
+    "Vacuum pump service"
+   ],
+   "next_due_mileage": 120000,
+   "page": 63
+  }
+ ]
+}

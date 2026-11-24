@@ -1,0 +1,284 @@
+{
+ "items": [
+  {
+   "text": "• LEX80 Engine oil conditioner",
+   "x": 0.05002675879296699,
+   "y": 0.5134239403216474,
+   "conf": 1
+  },
+  {
+   "text": "• REPLACE UPSTREAM 02 SENSOR",
+   "x": 0.0501567397335423,
+   "y": 0.47533632287611494,
+   "conf": 1
+  },
+  {
+   "text": "• OP1202 REPLACE Cabin Filter",
+   "x": 0.05015673974559921,
+   "y": 0.6457399103209571,
+   "conf": 1
+  },
+  {
+   "text": "• Admin & processing fee",
+   "x": 0.05015673974836906,
+   "y": 0.6838565022532622,
+   "conf": 1
+  },
+  {
+   "text": "• Rotate + road-force balance",
+   "x": 0.05015673975889732,
+   "y": 0.7286995515804977,
+   "conf": 1
+  },
+  {
+   "text": "• Road test vehicle",
+   "x": 0.05159636388672919,
+   "y": 0.4320038385678401,
+   "conf": 1
+  },
+  {
+   "text": "• Engine decarbonization",
+   "x": 0.05161385188078626,
+   "y": 0.5576995924151047,
+   "conf": 1
+  },
+  {
+   "text": "• OP1206 Spark plug replacement",
+   "x": 0.051651130985695175,
+   "y": 0.3026910786970124,
+   "conf": 1
+  },
+  {
+   "text": "• Key fob batt replace",
+   "x": 0.05172413784045944,
+   "y": 0.2623318385751304,
+   "conf": 1
+  },
+  {
+   "text": "• Fuel system additive",
+   "x": 0.05172413784470512,
+   "y": 0.3475336322966298,
+   "conf": 1
+  },
+  {
+   "text": "24,000 MILE INTERVAL SERVICE",
+   "x": 0.05172413785223632,
+   "y": 0.8766816143571271,
+   "conf": 1
+  },
+  {
+   "text": "• Replace serpentine belt",
+   "x": 0.05172413785266456,
+   "y": 0.5986547085277916,
+   "conf": 1
+  },
+  {
+   "text": "• ROTATE TIRES (4)",
+   "x": 0.05172413786265292,
+   "y": 0.39237668162424155,
+   "conf": 1
+  },
+  {
+   "text": "RECOMMENDED MAINTENANCE",
+   "x": 0.051724137878243655,
+   "y": 0.9192825112201046,
+   "conf": 1
+  },
+  {
+   "text": "Services suggested are this dealer's recommendations. Prices do not include tax.",
+   "x": 0.05329153596939382,
+   "y": 0.053811659196248196,
+   "conf": 1
+  },
+  {
+   "text": "Menu Total:",
+   "x": 0.5000000009404388,
+   "y": 0.18385650252242147,
+   "conf": 1
+  },
+  {
+   "text": "Odometer: 24,374",
+   "x": 0.5564263324075235,
+   "y": 0.8811659193363228,
+   "conf": 1
+  },
+  {
+   "text": "$1,929.92",
+   "x": 0.8540895225877356,
+   "y": 0.18166618694568448,
+   "conf": 1
+  },
+  {
+   "text": "$412.00",
+   "x": 0.8744357538129666,
+   "y": 0.4765027297550469,
+   "conf": 1
+  },
+  {
+   "text": "$ 44.00",
+   "x": 0.8745074884250044,
+   "y": 0.559921373726971,
+   "conf": 1
+  },
+  {
+   "text": "$124.50",
+   "x": 0.8745078950194478,
+   "y": 0.7280853479203054,
+   "conf": 1
+  },
+  {
+   "text": "$ 30.99",
+   "x": 0.8745180177069789,
+   "y": 0.6855478447376707,
+   "conf": 1
+  },
+  {
+   "text": "$ 68.50",
+   "x": 0.8745916601332872,
+   "y": 0.6456408854604886,
+   "conf": 1
+  },
+  {
+   "text": "$329.00",
+   "x": 0.8761426363359756,
+   "y": 0.3092186462336204,
+   "conf": 1
+  },
+  {
+   "text": "$24.95",
+   "x": 0.885352573460985,
+   "y": 0.349059413177896,
+   "conf": 1
+  },
+  {
+   "text": "796.9îęŘš",
+   "x": 0.8855397364130898,
+   "y": 0.602933554403287,
+   "conf": 1
+  },
+  {
+   "text": "$35.00",
+   "x": 0.8855799372277678,
+   "y": 0.39237668164680206,
+   "conf": 1
+  },
+  {
+   "text": "39.0îźŚš",
+   "x": 0.894782149976751,
+   "y": 0.5191845552055433,
+   "conf": 1
+  },
+  {
+   "text": "24.99ł",
+   "x": 0.8948795712465566,
+   "y": 0.26634487660577755,
+   "conf": 1
+  },
+  {
+   "text": "INCL",
+   "x": 0.9043887146900035,
+   "y": 0.4394618834641256,
+   "conf": 1
+  }
+ ],
+ "expect_rows_strict": [
+  {
+   "text": "Rotate + road-force balance",
+   "price_cents": 12450
+  },
+  {
+   "text": "Admin & processing fee",
+   "price_cents": 3099
+  },
+  {
+   "text": "OP1202 REPLACE Cabin Filter",
+   "price_cents": 6850
+  },
+  {
+   "text": "Replace serpentine belt 796.9îęŘš",
+   "price_cents": null
+  },
+  {
+   "text": "Engine decarbonization",
+   "price_cents": 4400
+  },
+  {
+   "text": "LEX80 Engine oil conditioner 39.0îźŚš",
+   "price_cents": null
+  },
+  {
+   "text": "REPLACE UPSTREAM 02 SENSOR",
+   "price_cents": 41200
+  },
+  {
+   "text": "Road test vehicle",
+   "price_cents": 0
+  },
+  {
+   "text": "ROTATE TIRES (4)",
+   "price_cents": 3500
+  },
+  {
+   "text": "Fuel system additive",
+   "price_cents": 2495
+  },
+  {
+   "text": "OP1206 Spark plug replacement",
+   "price_cents": 32900
+  },
+  {
+   "text": "Key fob batt replace 24.99ł",
+   "price_cents": null
+  }
+ ],
+ "truth": [
+  {
+   "text": "Rotate + road-force balance",
+   "price_cents": 12450
+  },
+  {
+   "text": "Admin & processing fee",
+   "price_cents": 3099
+  },
+  {
+   "text": "OP1202 REPLACE Cabin Filter",
+   "price_cents": 6850
+  },
+  {
+   "text": "Replace serpentine belt",
+   "price_cents": 79699
+  },
+  {
+   "text": "Engine decarbonization",
+   "price_cents": 4400
+  },
+  {
+   "text": "LEX80 Engine oil conditioner",
+   "price_cents": 3900
+  },
+  {
+   "text": "REPLACE UPSTREAM O2 SENSOR",
+   "price_cents": 41200
+  },
+  {
+   "text": "Road test vehicle",
+   "price_cents": 0
+  },
+  {
+   "text": "ROTATE TIRES (4)",
+   "price_cents": 3500
+  },
+  {
+   "text": "Fuel system additive",
+   "price_cents": 2495
+  },
+  {
+   "text": "OP1206 Spark plug replacement",
+   "price_cents": 32900
+  },
+  {
+   "text": "Key fob batt replace",
+   "price_cents": 2499
+  }
+ ]
+}

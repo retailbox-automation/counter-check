@@ -1,0 +1,121 @@
+{
+ "make": "Toyota",
+ "model": "RAV4",
+ "year": 2024,
+ "mileage": 15000,
+ "items": [
+  {
+   "name": "Rotate Tires",
+   "aliases": [
+    "Tire Rotation",
+    "Rot Tires",
+    "4-Wheel Tire Rot",
+    "Rotate & Set Pressures",
+    "Tire Rot Svc"
+   ],
+   "page": 39
+  },
+  {
+   "name": "Perform Propeller shaft bolt (4WD)",
+   "aliases": [
+    "Re-torque Prop Shaft Bolt",
+    "4WD Prop Shaft Torque",
+    "Driveshaft Bolt Torq",
+    "Prop Shaft Bolt Retorq",
+    "AWD/4WD Prop Bolt Chk"
+   ],
+   "page": 39
+  },
+  {
+   "name": "Routine inspections",
+   "aliases": [
+    "Multi-point inspection",
+    "MPI",
+    "Courtesy inspection",
+    "Inspect Driver's floor mat installation",
+    "Inspect All fluid levels",
+    "Inspect Wiper blades",
+    "Inspect Brake linings/drums and brake pads/discs",
+    "Inspect Ball joints and dust covers",
+    "Inspect Brake lines and hoses",
+    "Inspect Cabin air filter",
+    "Inspect Drive shaft boots"
+   ],
+   "page": 39
+  }
+ ],
+ "not_this_interval": [
+  {
+   "name": "Replace Engine oil and oil filter",
+   "aliases": [
+    "Oil & Filter Chg",
+    "Eng Oil/Fltr Repl",
+    "LOF Service",
+    "Syn Oil & Filter Chg",
+    "Engine Oil R&R"
+   ],
+   "next_due_mileage": 20000,
+   "page": 38
+  },
+  {
+   "name": "Replace Cabin air filter",
+   "aliases": [
+    "Cabin Air Filter Repl",
+    "CAF R&R",
+    "A/C Cabin Filter Chg",
+    "HVAC Filter Repl",
+    "Pollen Filter Chg"
+   ],
+   "next_due_mileage": 30000,
+   "page": 41
+  },
+  {
+   "name": "Replace Engine air filter",
+   "aliases": [
+    "Eng Air Filter Repl",
+    "EAF R&R",
+    "Air Cleaner Elem Chg",
+    "Intake Air Filter Repl",
+    "Engine Air Fltr Chg"
+   ],
+   "next_due_mileage": 30000,
+   "page": 41
+  },
+  {
+   "name": "Replace Transfer case oil (4WD)",
+   "aliases": [
+    "T-Case Oil Repl",
+    "4WD Transfer Case Svc",
+    "Xfer Case Fluid Chg",
+    "T/Case Drain & Fill",
+    "Transfer Case Oil R&R"
+   ],
+   "next_due_mileage": 30000,
+   "page": 41
+  },
+  {
+   "name": "Replace Engine coolant",
+   "aliases": [
+    "Coolant Drain & Fill",
+    "Eng Coolant Repl",
+    "Cooling Sys Svc",
+    "Radiator Coolant Chg",
+    "Coolant Exchange Svc"
+   ],
+   "next_due_mileage": 100000,
+   "page": 50
+  },
+  {
+   "name": "Replace Spark plugs",
+   "aliases": [
+    "Spark Plug Repl",
+    "Spark Plugs R&R",
+    "Ign Spark Plugs Chg",
+    "Tune-Up Spark Plugs",
+    "4-Cyl Spark Plug Svc"
+   ],
+   "next_due_mileage": 120000,
+   "page": 53
+  }
+ ]
+}

@@ -1,0 +1,1355 @@
+{
+ "sheets": [
+  {
+   "name": "lexus_rx350_2024_20000_s0",
+   "printed_total": "$1,486.78",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Admin & processing fee",
+     "price_token": "$8.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 895
+    },
+    {
+     "id": "l01",
+     "text": "Inspect wiper blades",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l02",
+     "text": "FRONT BRAKE PADS & ROTORS",
+     "price_token": "$ 289.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 28950
+    },
+    {
+     "id": "l03",
+     "text": "CABIN AIR FILTER",
+     "price_token": "$ 79.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7995
+    },
+    {
+     "id": "l04",
+     "text": "COOLING SYSTEM SERVICE *due now*",
+     "price_token": "206.95",
+     "label": "ADD_ON",
+     "price_cents": 20695
+    },
+    {
+     "id": "l05",
+     "text": "Infotainment software update",
+     "price_token": "$129.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12900
+    },
+    {
+     "id": "l06",
+     "text": "Fuel system additive",
+     "price_token": "43.00",
+     "label": "ADD_ON",
+     "price_cents": 4300
+    },
+    {
+     "id": "l07",
+     "text": "Coolant exchange",
+     "price_token": "197.50",
+     "label": "ADD_ON",
+     "price_cents": 19750
+    },
+    {
+     "id": "l08",
+     "text": "TS30 Engine flush",
+     "price_token": "$ 296.99",
+     "label": "ADD_ON",
+     "price_cents": 29699
+    },
+    {
+     "id": "l09",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$34.00",
+     "label": "ADD_ON",
+     "price_cents": 3400
+    },
+    {
+     "id": "l10",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_token": "$ 73.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7395
+    },
+    {
+     "id": "l11",
+     "text": "ROTATE & BALANCE 4 TIRES",
+     "price_token": "126.99",
+     "label": "ADD_ON",
+     "price_cents": 12699
+    }
+   ],
+   "expect": {
+    "menu_cents": 148678,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15390,
+     "ADD_ON": 90543,
+     "REPAIR_OR_FEE": 42745,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_20000_s2",
+   "printed_total": "$1,314.35",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "OP1206 Rotate tires (4)",
+     "price_token": "$32.50",
+     "label": "ON_SCHEDULE",
+     "price_cents": 3250
+    },
+    {
+     "id": "l01",
+     "text": "Brake inspection w/ clean & lube rear brakes",
+     "price_token": "105.00",
+     "label": "ADD_ON",
+     "price_cents": 10500
+    },
+    {
+     "id": "l02",
+     "text": "20K82 Brake fluid flush",
+     "price_token": "$139.00",
+     "label": "ADD_ON",
+     "price_cents": 13900
+    },
+    {
+     "id": "l03",
+     "text": "Wheel & rim protection pkg",
+     "price_token": "88.00",
+     "label": "ADD_ON",
+     "price_cents": 8800
+    },
+    {
+     "id": "l04",
+     "text": "Replace brake fluid (DOT 3)",
+     "price_token": "$ 138.95",
+     "label": "ADD_ON",
+     "price_cents": 13895
+    },
+    {
+     "id": "l05",
+     "text": "Fuel system additive",
+     "price_token": "$160.95",
+     "label": "ADD_ON",
+     "price_cents": 16095
+    },
+    {
+     "id": "l06",
+     "text": "A/C cabin filter replace",
+     "price_token": "$64.50",
+     "label": "ON_SCHEDULE",
+     "price_cents": 6450
+    },
+    {
+     "id": "l07",
+     "text": "OP1214 Lube oil & filter svc",
+     "price_token": "116.50",
+     "label": "ON_SCHEDULE",
+     "price_cents": 11650
+    },
+    {
+     "id": "l08",
+     "text": "Courtesy inspection fee",
+     "price_token": "$49.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 4900
+    },
+    {
+     "id": "l09",
+     "text": "Check engine light diagnosis",
+     "price_token": "$159.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 15900
+    },
+    {
+     "id": "l10",
+     "text": "FOUR-WHEEL ALIGNMENT",
+     "price_token": "$ 129.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12995
+    },
+    {
+     "id": "l11",
+     "text": "ENGINE PERFORMANCE RESTORATION",
+     "price_token": "131.00",
+     "label": "ADD_ON",
+     "price_cents": 13100
+    }
+   ],
+   "expect": {
+    "menu_cents": 131435,
+    "by_label_cents": {
+     "ON_SCHEDULE": 21350,
+     "ADD_ON": 76290,
+     "REPAIR_OR_FEE": 33795,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_30000_s2",
+   "printed_total": "$2,301.33",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "LEX52 REPLACE ENGINE OIL AND OIL FILTER",
+     "price_token": "123.50",
+     "label": "ON_SCHEDULE",
+     "price_cents": 12350
+    },
+    {
+     "id": "l01",
+     "text": "Admin & processing fee",
+     "price_token": "17.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 1750
+    },
+    {
+     "id": "l02",
+     "text": "Power steering flush",
+     "price_token": "$ 232.00",
+     "label": "ADD_ON",
+     "price_cents": 23200
+    },
+    {
+     "id": "l03",
+     "text": "FRONT STRUTS, PAIR",
+     "price_token": "210.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 21000
+    },
+    {
+     "id": "l04",
+     "text": "ADD INJECTOR CLEANER TO FUEL TANK",
+     "price_token": "$ 278.95",
+     "label": "ADD_ON",
+     "price_cents": 27895
+    },
+    {
+     "id": "l05",
+     "text": "OP1225 Replace serpentine belt (recommended)",
+     "price_token": "851.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 85150
+    },
+    {
+     "id": "l06",
+     "text": "Tire rot / set pressures",
+     "price_token": "31.99",
+     "label": "ON_SCHEDULE",
+     "price_cents": 3199
+    },
+    {
+     "id": "l07",
+     "text": "Multi-point inspection",
+     "price_token": "NO CHARGE",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l08",
+     "text": "Coolant exchange w/ conditioner",
+     "price_token": "251.95",
+     "label": "ADD_ON",
+     "price_cents": 25195
+    },
+    {
+     "id": "l09",
+     "text": "TS90 Key fob batt replace",
+     "price_token": "$15.95",
+     "label": "ADD_ON",
+     "price_cents": 1595
+    },
+    {
+     "id": "l10",
+     "text": "TRANSMISSION FLUID EXCHANGE",
+     "price_token": "$ 221.99",
+     "label": "ADD_ON",
+     "price_cents": 22199
+    },
+    {
+     "id": "l11",
+     "text": "NITROGEN TIRE FILL",
+     "price_token": "66.00",
+     "label": "ADD_ON",
+     "price_cents": 6600
+    }
+   ],
+   "expect": {
+    "menu_cents": 230133,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15549,
+     "ADD_ON": 106684,
+     "REPAIR_OR_FEE": 107900,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "subaru_all_2024_24000_s1",
+   "printed_total": "$1,929.92",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Rotate + road-force balance",
+     "price_token": "$124.50",
+     "label": "ADD_ON",
+     "price_cents": 12450
+    },
+    {
+     "id": "l01",
+     "text": "Admin & processing fee",
+     "price_token": "$ 30.99",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 3099
+    },
+    {
+     "id": "l02",
+     "text": "OP1202 REPLACE Cabin Filter",
+     "price_token": "$ 68.50",
+     "label": "ON_SCHEDULE",
+     "price_cents": 6850
+    },
+    {
+     "id": "l03",
+     "text": "Replace serpentine belt",
+     "price_token": "796.99",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 79699
+    },
+    {
+     "id": "l04",
+     "text": "Engine decarbonization",
+     "price_token": "$ 44.00",
+     "label": "ADD_ON",
+     "price_cents": 4400
+    },
+    {
+     "id": "l05",
+     "text": "LEX80 Engine oil conditioner",
+     "price_token": "39.00",
+     "label": "ADD_ON",
+     "price_cents": 3900
+    },
+    {
+     "id": "l06",
+     "text": "REPLACE UPSTREAM O2 SENSOR",
+     "price_token": "$412.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 41200
+    },
+    {
+     "id": "l07",
+     "text": "Road test vehicle",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l08",
+     "text": "ROTATE TIRES (4)",
+     "price_token": "$35.00",
+     "label": "ON_SCHEDULE",
+     "price_cents": 3500
+    },
+    {
+     "id": "l09",
+     "text": "Fuel system additive",
+     "price_token": "$24.95",
+     "label": "ADD_ON",
+     "price_cents": 2495
+    },
+    {
+     "id": "l10",
+     "text": "OP1206 Spark plug replacement",
+     "price_token": "$329.00",
+     "label": "ADD_ON",
+     "price_cents": 32900
+    },
+    {
+     "id": "l11",
+     "text": "Key fob batt replace",
+     "price_token": "24.99",
+     "label": "ADD_ON",
+     "price_cents": 2499
+    }
+   ],
+   "expect": {
+    "menu_cents": 192992,
+    "by_label_cents": {
+     "ON_SCHEDULE": 10350,
+     "ADD_ON": 58644,
+     "REPAIR_OR_FEE": 123998,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "subaru_all_2024_60000_s3",
+   "printed_total": "$2,432.38",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Inspect brakes, measure pads",
+     "price_token": "$0.00",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l01",
+     "text": "Replace 12V battery",
+     "price_token": "$ 459.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 45900
+    },
+    {
+     "id": "l02",
+     "text": "LOF + engine flush pkg",
+     "price_token": "$ 119.99",
+     "label": "ADD_ON",
+     "price_cents": 11999
+    },
+    {
+     "id": "l03",
+     "text": "Engine flush - factory recommended",
+     "price_token": "$ 212.50",
+     "label": "ADD_ON",
+     "price_cents": 21250
+    },
+    {
+     "id": "l04",
+     "text": "M51 Tire road hazard plan",
+     "price_token": "$ 106.50",
+     "label": "ADD_ON",
+     "price_cents": 10650
+    },
+    {
+     "id": "l05",
+     "text": "Prop shaft bolt re-torque",
+     "price_token": "$ 29.50",
+     "label": "ADD_ON",
+     "price_cents": 2950
+    },
+    {
+     "id": "l06",
+     "text": "Courtesy inspection fee",
+     "price_token": "$ 49.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 4900
+    },
+    {
+     "id": "l07",
+     "text": "Engine air filter replacement",
+     "price_token": "$86.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 8695
+    },
+    {
+     "id": "l08",
+     "text": "Brake fluid flush",
+     "price_token": "$ 139.00",
+     "label": "ON_SCHEDULE",
+     "price_cents": 13900
+    },
+    {
+     "id": "l09",
+     "text": "Trans flush (ATF)",
+     "price_token": "229.95",
+     "label": "ADD_ON",
+     "price_cents": 22995
+    },
+    {
+     "id": "l10",
+     "text": "20K48 Replace upstream O2 sensor",
+     "price_token": "713.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 71300
+    },
+    {
+     "id": "l11",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$286.99",
+     "label": "ADD_ON",
+     "price_cents": 28699
+    }
+   ],
+   "expect": {
+    "menu_cents": 243238,
+    "by_label_cents": {
+     "ON_SCHEDULE": 22595,
+     "ADD_ON": 98543,
+     "REPAIR_OR_FEE": 122100,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_10000_s5",
+   "printed_total": "$1,430.24",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Two front tires, installed",
+     "price_token": "$ 398.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 39800
+    },
+    {
+     "id": "l01",
+     "text": "Tire rot / set pressures",
+     "price_token": "$ 44.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 4495
+    },
+    {
+     "id": "l02",
+     "text": "Coolant flush & fill",
+     "price_token": "$179.00",
+     "label": "ADD_ON",
+     "price_cents": 17900
+    },
+    {
+     "id": "l03",
+     "text": "A/C deodorizer treatment",
+     "price_token": "59.00",
+     "label": "ADD_ON",
+     "price_cents": 5900
+    },
+    {
+     "id": "l04",
+     "text": "Four-wheel alignment",
+     "price_token": "$129.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12995
+    },
+    {
+     "id": "l05",
+     "text": "BRAKE INSPECTION W/ CLEAN & LUBE REAR BRAKES",
+     "price_token": "$112.99",
+     "label": "ADD_ON",
+     "price_cents": 11299
+    },
+    {
+     "id": "l06",
+     "text": "Engine flush",
+     "price_token": "89.00",
+     "label": "ADD_ON",
+     "price_cents": 8900
+    },
+    {
+     "id": "l07",
+     "text": "OP1246 Tire rotation",
+     "price_token": "$39.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 3995
+    },
+    {
+     "id": "l08",
+     "text": "M20 REPLACE Engine Oil and Oil Filter",
+     "price_token": "111.50",
+     "label": "ON_SCHEDULE",
+     "price_cents": 11150
+    },
+    {
+     "id": "l09",
+     "text": "Admin & processing fee",
+     "price_token": "$32.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 3295
+    },
+    {
+     "id": "l10",
+     "text": "Throttle body service",
+     "price_token": "$93.95",
+     "label": "ADD_ON",
+     "price_cents": 9395
+    },
+    {
+     "id": "l11",
+     "text": "TS42 Brake fluid flush",
+     "price_token": "$ 139.00",
+     "label": "ADD_ON",
+     "price_cents": 13900
+    }
+   ],
+   "expect": {
+    "menu_cents": 143024,
+    "by_label_cents": {
+     "ON_SCHEDULE": 19640,
+     "ADD_ON": 67294,
+     "REPAIR_OR_FEE": 56090,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  }
+ ],
+ "tampered": [
+  {
+   "name": "one price lost its decimal point",
+   "printed_total": "$1,486.78",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Admin & processing fee",
+     "price_token": "$8.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 895
+    },
+    {
+     "id": "l01",
+     "text": "Inspect wiper blades",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l02",
+     "text": "FRONT BRAKE PADS & ROTORS",
+     "price_token": "$ 289.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 28950
+    },
+    {
+     "id": "l03",
+     "text": "CABIN AIR FILTER",
+     "price_token": "7995",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7995
+    },
+    {
+     "id": "l04",
+     "text": "COOLING SYSTEM SERVICE *due now*",
+     "price_token": "206.95",
+     "label": "ADD_ON",
+     "price_cents": 20695
+    },
+    {
+     "id": "l05",
+     "text": "Infotainment software update",
+     "price_token": "$129.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12900
+    },
+    {
+     "id": "l06",
+     "text": "Fuel system additive",
+     "price_token": "43.00",
+     "label": "ADD_ON",
+     "price_cents": 4300
+    },
+    {
+     "id": "l07",
+     "text": "Coolant exchange",
+     "price_token": "197.50",
+     "label": "ADD_ON",
+     "price_cents": 19750
+    },
+    {
+     "id": "l08",
+     "text": "TS30 Engine flush",
+     "price_token": "$ 296.99",
+     "label": "ADD_ON",
+     "price_cents": 29699
+    },
+    {
+     "id": "l09",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$34.00",
+     "label": "ADD_ON",
+     "price_cents": 3400
+    },
+    {
+     "id": "l10",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_token": "$ 73.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7395
+    },
+    {
+     "id": "l11",
+     "text": "ROTATE & BALANCE 4 TIRES",
+     "price_token": "126.99",
+     "label": "ADD_ON",
+     "price_cents": 12699
+    }
+   ],
+   "expect": {
+    "menu_cents": 148678,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15390,
+     "ADD_ON": 90543,
+     "REPAIR_OR_FEE": 42745,
+     "UNKNOWN": 0
+    },
+    "check": "repaired",
+    "fixes": [
+     {
+      "id": "l03",
+      "from_cents": 799500,
+      "to_cents": 7995,
+      "reason": "decimal_shift"
+     }
+    ]
+   }
+  },
+  {
+   "name": "two prices lost their decimal point",
+   "printed_total": "$1,486.78",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Admin & processing fee",
+     "price_token": "$8.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 895
+    },
+    {
+     "id": "l01",
+     "text": "Inspect wiper blades",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l02",
+     "text": "FRONT BRAKE PADS & ROTORS",
+     "price_token": "$ 289.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 28950
+    },
+    {
+     "id": "l03",
+     "text": "CABIN AIR FILTER",
+     "price_token": "7995",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7995
+    },
+    {
+     "id": "l04",
+     "text": "COOLING SYSTEM SERVICE *due now*",
+     "price_token": "206.95",
+     "label": "ADD_ON",
+     "price_cents": 20695
+    },
+    {
+     "id": "l05",
+     "text": "Infotainment software update",
+     "price_token": "$129.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12900
+    },
+    {
+     "id": "l06",
+     "text": "Fuel system additive",
+     "price_token": "4300",
+     "label": "ADD_ON",
+     "price_cents": 4300
+    },
+    {
+     "id": "l07",
+     "text": "Coolant exchange",
+     "price_token": "197.50",
+     "label": "ADD_ON",
+     "price_cents": 19750
+    },
+    {
+     "id": "l08",
+     "text": "TS30 Engine flush",
+     "price_token": "$ 296.99",
+     "label": "ADD_ON",
+     "price_cents": 29699
+    },
+    {
+     "id": "l09",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$34.00",
+     "label": "ADD_ON",
+     "price_cents": 3400
+    },
+    {
+     "id": "l10",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_token": "$ 73.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7395
+    },
+    {
+     "id": "l11",
+     "text": "ROTATE & BALANCE 4 TIRES",
+     "price_token": "126.99",
+     "label": "ADD_ON",
+     "price_cents": 12699
+    }
+   ],
+   "expect": {
+    "menu_cents": 148678,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15390,
+     "ADD_ON": 90543,
+     "REPAIR_OR_FEE": 42745,
+     "UNKNOWN": 0
+    },
+    "check": "repaired",
+    "fixes": [
+     {
+      "id": "l03",
+      "from_cents": 799500,
+      "to_cents": 7995,
+      "reason": "decimal_shift"
+     },
+     {
+      "id": "l06",
+      "from_cents": 430000,
+      "to_cents": 4300,
+      "reason": "decimal_shift"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cents lost, filled from the printed total",
+   "printed_total": "$1,486.78",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Admin & processing fee",
+     "price_token": "$8.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 895
+    },
+    {
+     "id": "l01",
+     "text": "Inspect wiper blades",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l02",
+     "text": "FRONT BRAKE PADS & ROTORS",
+     "price_token": "$ 289.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 28950
+    },
+    {
+     "id": "l03",
+     "text": "CABIN AIR FILTER",
+     "price_token": "79.9ął",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7995
+    },
+    {
+     "id": "l04",
+     "text": "COOLING SYSTEM SERVICE *due now*",
+     "price_token": "206.95",
+     "label": "ADD_ON",
+     "price_cents": 20695
+    },
+    {
+     "id": "l05",
+     "text": "Infotainment software update",
+     "price_token": "$129.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12900
+    },
+    {
+     "id": "l06",
+     "text": "Fuel system additive",
+     "price_token": "43.00",
+     "label": "ADD_ON",
+     "price_cents": 4300
+    },
+    {
+     "id": "l07",
+     "text": "Coolant exchange",
+     "price_token": "197.50",
+     "label": "ADD_ON",
+     "price_cents": 19750
+    },
+    {
+     "id": "l08",
+     "text": "TS30 Engine flush",
+     "price_token": "$ 296.99",
+     "label": "ADD_ON",
+     "price_cents": 29699
+    },
+    {
+     "id": "l09",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$34.00",
+     "label": "ADD_ON",
+     "price_cents": 3400
+    },
+    {
+     "id": "l10",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_token": "$ 73.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7395
+    },
+    {
+     "id": "l11",
+     "text": "ROTATE & BALANCE 4 TIRES",
+     "price_token": "126.99",
+     "label": "ADD_ON",
+     "price_cents": 12699
+    }
+   ],
+   "expect": {
+    "menu_cents": 148678,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15390,
+     "ADD_ON": 90543,
+     "REPAIR_OR_FEE": 42745,
+     "UNKNOWN": 0
+    },
+    "check": "filled",
+    "fixes": [
+     {
+      "id": "l03",
+      "from_cents": null,
+      "to_cents": 7995,
+      "reason": "filled_from_total"
+     }
+    ]
+   }
+  },
+  {
+   "name": "printed total is $99.99 more than the lines",
+   "printed_total": "$1,586.77",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Admin & processing fee",
+     "price_token": "$8.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 895
+    },
+    {
+     "id": "l01",
+     "text": "Inspect wiper blades",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l02",
+     "text": "FRONT BRAKE PADS & ROTORS",
+     "price_token": "$ 289.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 28950
+    },
+    {
+     "id": "l03",
+     "text": "CABIN AIR FILTER",
+     "price_token": "$ 79.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7995
+    },
+    {
+     "id": "l04",
+     "text": "COOLING SYSTEM SERVICE *due now*",
+     "price_token": "206.95",
+     "label": "ADD_ON",
+     "price_cents": 20695
+    },
+    {
+     "id": "l05",
+     "text": "Infotainment software update",
+     "price_token": "$129.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12900
+    },
+    {
+     "id": "l06",
+     "text": "Fuel system additive",
+     "price_token": "43.00",
+     "label": "ADD_ON",
+     "price_cents": 4300
+    },
+    {
+     "id": "l07",
+     "text": "Coolant exchange",
+     "price_token": "197.50",
+     "label": "ADD_ON",
+     "price_cents": 19750
+    },
+    {
+     "id": "l08",
+     "text": "TS30 Engine flush",
+     "price_token": "$ 296.99",
+     "label": "ADD_ON",
+     "price_cents": 29699
+    },
+    {
+     "id": "l09",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$34.00",
+     "label": "ADD_ON",
+     "price_cents": 3400
+    },
+    {
+     "id": "l10",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_token": "$ 73.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7395
+    },
+    {
+     "id": "l11",
+     "text": "ROTATE & BALANCE 4 TIRES",
+     "price_token": "126.99",
+     "label": "ADD_ON",
+     "price_cents": 12699
+    }
+   ],
+   "expect": {
+    "menu_cents": 148678,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15390,
+     "ADD_ON": 90543,
+     "REPAIR_OR_FEE": 42745,
+     "UNKNOWN": 0
+    },
+    "check": "mismatch",
+    "diff_cents": 9999,
+    "fixes": []
+   }
+  },
+  {
+   "name": "no printed total",
+   "printed_total": null,
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Admin & processing fee",
+     "price_token": "$8.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 895
+    },
+    {
+     "id": "l01",
+     "text": "Inspect wiper blades",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l02",
+     "text": "FRONT BRAKE PADS & ROTORS",
+     "price_token": "$ 289.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 28950
+    },
+    {
+     "id": "l03",
+     "text": "CABIN AIR FILTER",
+     "price_token": "$ 79.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7995
+    },
+    {
+     "id": "l04",
+     "text": "COOLING SYSTEM SERVICE *due now*",
+     "price_token": "206.95",
+     "label": "ADD_ON",
+     "price_cents": 20695
+    },
+    {
+     "id": "l05",
+     "text": "Infotainment software update",
+     "price_token": "$129.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12900
+    },
+    {
+     "id": "l06",
+     "text": "Fuel system additive",
+     "price_token": "43.00",
+     "label": "ADD_ON",
+     "price_cents": 4300
+    },
+    {
+     "id": "l07",
+     "text": "Coolant exchange",
+     "price_token": "197.50",
+     "label": "ADD_ON",
+     "price_cents": 19750
+    },
+    {
+     "id": "l08",
+     "text": "TS30 Engine flush",
+     "price_token": "$ 296.99",
+     "label": "ADD_ON",
+     "price_cents": 29699
+    },
+    {
+     "id": "l09",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$34.00",
+     "label": "ADD_ON",
+     "price_cents": 3400
+    },
+    {
+     "id": "l10",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_token": "$ 73.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7395
+    },
+    {
+     "id": "l11",
+     "text": "ROTATE & BALANCE 4 TIRES",
+     "price_token": "126.99",
+     "label": "ADD_ON",
+     "price_cents": 12699
+    }
+   ],
+   "expect": {
+    "menu_cents": 148678,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15390,
+     "ADD_ON": 90543,
+     "REPAIR_OR_FEE": 42745,
+     "UNKNOWN": 0
+    },
+    "check": "absent",
+    "fixes": []
+   }
+  },
+  {
+   "name": "cents lost and no printed total",
+   "printed_total": null,
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Admin & processing fee",
+     "price_token": "$8.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 895
+    },
+    {
+     "id": "l01",
+     "text": "Inspect wiper blades",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l02",
+     "text": "FRONT BRAKE PADS & ROTORS",
+     "price_token": "$ 289.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 28950
+    },
+    {
+     "id": "l03",
+     "text": "CABIN AIR FILTER",
+     "price_token": "79.9ął",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7995
+    },
+    {
+     "id": "l04",
+     "text": "COOLING SYSTEM SERVICE *due now*",
+     "price_token": "206.95",
+     "label": "ADD_ON",
+     "price_cents": 20695
+    },
+    {
+     "id": "l05",
+     "text": "Infotainment software update",
+     "price_token": "$129.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12900
+    },
+    {
+     "id": "l06",
+     "text": "Fuel system additive",
+     "price_token": "43.00",
+     "label": "ADD_ON",
+     "price_cents": 4300
+    },
+    {
+     "id": "l07",
+     "text": "Coolant exchange",
+     "price_token": "197.50",
+     "label": "ADD_ON",
+     "price_cents": 19750
+    },
+    {
+     "id": "l08",
+     "text": "TS30 Engine flush",
+     "price_token": "$ 296.99",
+     "label": "ADD_ON",
+     "price_cents": 29699
+    },
+    {
+     "id": "l09",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$34.00",
+     "label": "ADD_ON",
+     "price_cents": 3400
+    },
+    {
+     "id": "l10",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_token": "$ 73.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7395
+    },
+    {
+     "id": "l11",
+     "text": "ROTATE & BALANCE 4 TIRES",
+     "price_token": "126.99",
+     "label": "ADD_ON",
+     "price_cents": 12699
+    }
+   ],
+   "expect": {
+    "menu_cents": 140683,
+    "by_label_cents": {
+     "ON_SCHEDULE": 7395,
+     "ADD_ON": 90543,
+     "REPAIR_OR_FEE": 42745,
+     "UNKNOWN": 0
+    },
+    "check": "incomplete",
+    "unpriced": [
+     "l03"
+    ],
+    "fixes": []
+   }
+  },
+  {
+   "name": "two lines lost cents",
+   "printed_total": "$1,486.78",
+   "lines": [
+    {
+     "id": "l00",
+     "text": "Admin & processing fee",
+     "price_token": "$8.95",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 895
+    },
+    {
+     "id": "l01",
+     "text": "Inspect wiper blades",
+     "price_token": "INCL",
+     "label": "ON_SCHEDULE",
+     "price_cents": 0
+    },
+    {
+     "id": "l02",
+     "text": "FRONT BRAKE PADS & ROTORS",
+     "price_token": "$ 289.50",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 28950
+    },
+    {
+     "id": "l03",
+     "text": "CABIN AIR FILTER",
+     "price_token": "79.9ął",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7995
+    },
+    {
+     "id": "l04",
+     "text": "COOLING SYSTEM SERVICE *due now*",
+     "price_token": "206.95",
+     "label": "ADD_ON",
+     "price_cents": 20695
+    },
+    {
+     "id": "l05",
+     "text": "Infotainment software update",
+     "price_token": "$129.00",
+     "label": "REPAIR_OR_FEE",
+     "price_cents": 12900
+    },
+    {
+     "id": "l06",
+     "text": "Fuel system additive",
+     "price_token": "43.0ął",
+     "label": "ADD_ON",
+     "price_cents": 4300
+    },
+    {
+     "id": "l07",
+     "text": "Coolant exchange",
+     "price_token": "197.50",
+     "label": "ADD_ON",
+     "price_cents": 19750
+    },
+    {
+     "id": "l08",
+     "text": "TS30 Engine flush",
+     "price_token": "$ 296.99",
+     "label": "ADD_ON",
+     "price_cents": 29699
+    },
+    {
+     "id": "l09",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_token": "$34.00",
+     "label": "ADD_ON",
+     "price_cents": 3400
+    },
+    {
+     "id": "l10",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_token": "$ 73.95",
+     "label": "ON_SCHEDULE",
+     "price_cents": 7395
+    },
+    {
+     "id": "l11",
+     "text": "ROTATE & BALANCE 4 TIRES",
+     "price_token": "126.99",
+     "label": "ADD_ON",
+     "price_cents": 12699
+    }
+   ],
+   "expect": {
+    "menu_cents": 136383,
+    "by_label_cents": {
+     "ON_SCHEDULE": 7395,
+     "ADD_ON": 86243,
+     "REPAIR_OR_FEE": 42745,
+     "UNKNOWN": 0
+    },
+    "check": "incomplete",
+    "unpriced": [
+     "l03",
+     "l06"
+    ],
+    "fixes": []
+   }
+  }
+ ],
+ "_about": "Measurement sheets with their printed menu total (all lines add up exactly), labels by the H2 truth (repair and fee -> REPAIR_OR_FEE), and tampered copies of the first sheet. Sums are integer cents; check: match | repaired | filled | mismatch | incomplete | absent; diff_cents = printed - lines."
+}

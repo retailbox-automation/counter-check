@@ -1,0 +1,284 @@
+{
+ "items": [
+  {
+   "text": "- Admin & processing fee",
+   "x": 0.04847385473171886,
+   "y": 0.6683435864745033,
+   "conf": 1
+  },
+  {
+   "text": "- LEX52 REPLACE ENGINE OIL AND OIL FILTER",
+   "x": 0.048507601017646215,
+   "y": 0.7121520654218898,
+   "conf": 1
+  },
+  {
+   "text": "- Power steering flush",
+   "x": 0.049979829536936825,
+   "y": 0.6261439756704638,
+   "conf": 1
+  },
+  {
+   "text": "30,000 MILE INTERVAL SERVICE",
+   "x": 0.050023534688014834,
+   "y": 0.8745492253778132,
+   "conf": 1
+  },
+  {
+   "text": "- Coolant exchange w/ conditioner",
+   "x": 0.05003517763517175,
+   "y": 0.3912820373610869,
+   "conf": 1
+  },
+  {
+   "text": "RECOMMENDED MAINTENANCE",
+   "x": 0.05003730081160215,
+   "y": 0.9120203112535651,
+   "conf": 1
+  },
+  {
+   "text": "- ADD INJECTOR CLEANER TO FUEL TANK",
+   "x": 0.050055832237860545,
+   "y": 0.5526668743299914,
+   "conf": 1
+  },
+  {
+   "text": "- TRANSMISSION FLUID EXCHANGE",
+   "x": 0.050078223969607864,
+   "y": 0.31366216424737714,
+   "conf": 1
+  },
+  {
+   "text": "- OP1225 Replace serpentine belt (recommended)",
+   "x": 0.05008913541039653,
+   "y": 0.5101444698517532,
+   "conf": 1
+  },
+  {
+   "text": "- TS90 Key fob batt replace",
+   "x": 0.050156739753534636,
+   "y": 0.3514150943528591,
+   "conf": 1
+  },
+  {
+   "text": "- Multi-point inspection",
+   "x": 0.050156739753766846,
+   "y": 0.4316037735988537,
+   "conf": 1
+  },
+  {
+   "text": "- FRONT STRUTS, PAIR",
+   "x": 0.050156739769340916,
+   "y": 0.5896226415254484,
+   "conf": 1
+  },
+  {
+   "text": "- Tire rot / set pressures",
+   "x": 0.05162011669948355,
+   "y": 0.4726908415065162,
+   "conf": 1
+  },
+  {
+   "text": "- NITROGEN TIRE FILL",
+   "x": 0.05172413786162114,
+   "y": 0.27594339623652286,
+   "conf": 1
+  },
+  {
+   "text": "Services suggested are this dealer's recommendations. Prices do not include tax.",
+   "x": 0.0531404136831129,
+   "y": 0.048006459244305466,
+   "conf": 1
+  },
+  {
+   "text": "Menu Total:",
+   "x": 0.4984326025391849,
+   "y": 0.195754717216981,
+   "conf": 1
+  },
+  {
+   "text": "Odometer: 30,666",
+   "x": 0.5562519375692954,
+   "y": 0.8795860064989827,
+   "conf": 1
+  },
+  {
+   "text": "NO CHARGE",
+   "x": 0.8636363635579939,
+   "y": 0.44339622643550436,
+   "conf": 1
+  },
+  {
+   "text": "$2,301.33",
+   "x": 0.865092510637044,
+   "y": 0.19492252370495922,
+   "conf": 1
+  },
+  {
+   "text": "$ 232.00",
+   "x": 0.8714384952545576,
+   "y": 0.641278598857048,
+   "conf": 1
+  },
+  {
+   "text": "$ 278.95",
+   "x": 0.8714475272198441,
+   "y": 0.5611327729389926,
+   "conf": 1
+  },
+  {
+   "text": "$ 221.99",
+   "x": 0.8729558274754446,
+   "y": 0.3201852261354504,
+   "conf": 1
+  },
+  {
+   "text": "210.00",
+   "x": 0.8887147334684281,
+   "y": 0.6014150943733154,
+   "conf": 1
+  },
+  {
+   "text": "123.5ął",
+   "x": 0.8901444766599806,
+   "y": 0.7186447809908072,
+   "conf": 1
+  },
+  {
+   "text": "251.95",
+   "x": 0.8901833259833789,
+   "y": 0.4005201474411043,
+   "conf": 1
+  },
+  {
+   "text": "851.5ął",
+   "x": 0.8902821317711598,
+   "y": 0.5212264152240565,
+   "conf": 1
+  },
+  {
+   "text": "$15.9šŚ",
+   "x": 0.8918187012509112,
+   "y": 0.36069642491189613,
+   "conf": 1
+  },
+  {
+   "text": "17.50",
+   "x": 0.8980432916382237,
+   "y": 0.6789201487357186,
+   "conf": 1
+  },
+  {
+   "text": "31.99",
+   "x": 0.9010615103383354,
+   "y": 0.48090041190821664,
+   "conf": 1
+  },
+  {
+   "text": "66.00",
+   "x": 0.9012201975123754,
+   "y": 0.2828657627517275,
+   "conf": 1
+  }
+ ],
+ "expect_rows_strict": [
+  {
+   "text": "LEX52 REPLACE ENGINE OIL AND OIL FILTER 123.5ął",
+   "price_cents": null
+  },
+  {
+   "text": "Admin & processing fee",
+   "price_cents": 1750
+  },
+  {
+   "text": "Power steering flush",
+   "price_cents": 23200
+  },
+  {
+   "text": "FRONT STRUTS, PAIR",
+   "price_cents": 21000
+  },
+  {
+   "text": "ADD INJECTOR CLEANER TO FUEL TANK 851.5ął",
+   "price_cents": 27895
+  },
+  {
+   "text": "OP1225 Replace serpentine belt (recommended)",
+   "price_cents": null
+  },
+  {
+   "text": "Tire rot / set pressures",
+   "price_cents": 3199
+  },
+  {
+   "text": "Multi-point inspection",
+   "price_cents": 0
+  },
+  {
+   "text": "Coolant exchange w/ conditioner $15.9šŚ",
+   "price_cents": 25195
+  },
+  {
+   "text": "TS90 Key fob batt replace",
+   "price_cents": null
+  },
+  {
+   "text": "TRANSMISSION FLUID EXCHANGE",
+   "price_cents": 22199
+  },
+  {
+   "text": "NITROGEN TIRE FILL",
+   "price_cents": 6600
+  }
+ ],
+ "truth": [
+  {
+   "text": "LEX52 REPLACE ENGINE OIL AND OIL FILTER",
+   "price_cents": 12350
+  },
+  {
+   "text": "Admin & processing fee",
+   "price_cents": 1750
+  },
+  {
+   "text": "Power steering flush",
+   "price_cents": 23200
+  },
+  {
+   "text": "FRONT STRUTS, PAIR",
+   "price_cents": 21000
+  },
+  {
+   "text": "ADD INJECTOR CLEANER TO FUEL TANK",
+   "price_cents": 27895
+  },
+  {
+   "text": "OP1225 Replace serpentine belt (recommended)",
+   "price_cents": 85150
+  },
+  {
+   "text": "Tire rot / set pressures",
+   "price_cents": 3199
+  },
+  {
+   "text": "Multi-point inspection",
+   "price_cents": 0
+  },
+  {
+   "text": "Coolant exchange w/ conditioner",
+   "price_cents": 25195
+  },
+  {
+   "text": "TS90 Key fob batt replace",
+   "price_cents": 1595
+  },
+  {
+   "text": "TRANSMISSION FLUID EXCHANGE",
+   "price_cents": 22199
+  },
+  {
+   "text": "NITROGEN TIRE FILL",
+   "price_cents": 6600
+  }
+ ]
+}

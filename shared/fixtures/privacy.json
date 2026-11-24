@@ -1,0 +1,40 @@
+{
+ "_about": "Header lines of a repair order (customer, VIN, RO, advisor, contact) are not service lines: they are dropped before routing and never reach the cloud. Inside service lines a VIN, an e-mail or a phone number is replaced by a mark. All names and numbers here are made up; the VINs are synthetic 17-character strings.",
+ "header": [
+  {"text": "Customer: Jane Q. Sample", "header": true},
+  {"text": "CUSTOMER NAME JANE SAMPLE", "header": true},
+  {"text": "Name: J. Sample", "header": true},
+  {"text": "Owner - Jane Sample", "header": true},
+  {"text": "VIN: 2T2BAMCA0RC000123", "header": true},
+  {"text": "VIN 2T2BAMCA0RC000123", "header": true},
+  {"text": "2T2BAMCA0RC000123", "header": true},
+  {"text": "RO# 48213   Advisor: Sam Example", "header": true},
+  {"text": "R.O. 48213", "header": true},
+  {"text": "Repair Order 48213", "header": true},
+  {"text": "Service Advisor: Sam Example", "header": true},
+  {"text": "Phone (555) 010-2299", "header": true},
+  {"text": "Tel: 555-010-2299", "header": true},
+  {"text": "jane.sample@example.com", "header": true},
+  {"text": "Email: jane.sample@example.com", "header": true},
+  {"text": "Address: 1 Sample Street", "header": true},
+  {"text": "License plate ABC1234", "header": true},
+  {"text": "Odometer: 20,845", "header": true},
+  {"text": "Oil & filter change", "header": false},
+  {"text": "Tire rotation", "header": false},
+  {"text": "REPLACE Cabin Filter, Incl. Sanitizer", "header": false},
+  {"text": "Admin & processing fee", "header": false},
+  {"text": "OP1206 Rotate tires (4)", "header": false},
+  {"text": "Engine air filter - name brand", "header": false},
+  {"text": "Phone mount installation", "header": false},
+  {"text": "Lifetime Protection Plan!", "header": false}
+ ],
+ "redact": [
+  {"in": "Fuel system cleaning for 2T2BAMCA0RC000123", "out": "Fuel system cleaning for [VIN]"},
+  {"in": "Call 555-010-2299 when done", "out": "Call [PHONE] when done"},
+  {"in": "Send to jane.sample@example.com", "out": "Send to [EMAIL]"},
+  {"in": "Oil & filter change", "out": "Oil & filter change"},
+  {"in": "LEX77 Tire rotation", "out": "LEX77 Tire rotation"},
+  {"in": "OP1225 Replace serpentine belt", "out": "OP1225 Replace serpentine belt"},
+  {"in": "20K82 Brake fluid flush", "out": "20K82 Brake fluid flush"}
+ ]
+}

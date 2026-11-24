@@ -1,0 +1,284 @@
+{
+ "items": [
+  {
+   "text": "RECOMMENDED MAINTENANCE",
+   "x": 0.04671308962862691,
+   "y": 0.907728587146424,
+   "conf": 1
+  },
+  {
+   "text": "30,000 MILE INTERVAL SERVICE",
+   "x": 0.04675540548400643,
+   "y": 0.8667915728365522,
+   "conf": 1
+  },
+  {
+   "text": "Pollen filter w/ antibacterial fog",
+   "x": 0.0484221550483681,
+   "y": 0.7187756525237037,
+   "conf": 1
+  },
+  {
+   "text": "GLASS TREATMENT •",
+   "x": 0.048589341654956215,
+   "y": 0.6771300448623783,
+   "conf": 1
+  },
+  {
+   "text": "Air filter (engine)",
+   "x": 0.04985291099456546,
+   "y": 0.5871024140066199,
+   "conf": 1
+  },
+  {
+   "text": "HVAC FILTER R&R",
+   "x": 0.049885189668375546,
+   "y": 0.5483833467370431,
+   "conf": 1
+  },
+  {
+   "text": "S-89 Ceramic paint coat",
+   "x": 0.04997282664439365,
+   "y": 0.63191410027748,
+   "conf": 1
+  },
+  {
+   "text": "LEX27 Brake hydraulic fluid replace",
+   "x": 0.0514692724315433,
+   "y": 0.4626529257509395,
+   "conf": 1
+  },
+  {
+   "text": "Automatic trans fluid svc.",
+   "x": 0.05148016050101806,
+   "y": 0.4230456178084486,
+   "conf": 1
+  },
+  {
+   "text": "Fuel line purge",
+   "x": 0.05153163962163028,
+   "y": 0.5054870656412721,
+   "conf": 1
+  },
+  {
+   "text": "Wheel alignment check & adjust .",
+   "x": 0.0515367239620802,
+   "y": 0.37908073812415943,
+   "conf": 1
+  },
+  {
+   "text": "ENG AIR CLEANER",
+   "x": 0.053055597165420236,
+   "y": 0.33890493640564756,
+   "conf": 1
+  },
+  {
+   "text": "Paperwork fee",
+   "x": 0.054480749313459066,
+   "y": 0.2946106066719498,
+   "conf": 1
+  },
+  {
+   "text": "Battery replacement (12V)",
+   "x": 0.054599911280440304,
+   "y": 0.2513821762631617,
+   "conf": 1
+  },
+  {
+   "text": "Services suggested are this dealer's recommendations. Prices do not include tax.",
+   "x": 0.057830317097410995,
+   "y": 0.042775793351247926,
+   "conf": 1
+  },
+  {
+   "text": "Menu Total:",
+   "x": 0.5012891042443168,
+   "y": 0.18293447986294564,
+   "conf": 1
+  },
+  {
+   "text": "Odometer: 30,821",
+   "x": 0.551436200749527,
+   "y": 0.881170883868974,
+   "conf": 1
+  },
+  {
+   "text": "$1,663.91",
+   "x": 0.8571937630925786,
+   "y": 0.1913031522260038,
+   "conf": 1
+  },
+  {
+   "text": "$110.95",
+   "x": 0.8697540438529305,
+   "y": 0.7389245707313272,
+   "conf": 1
+  },
+  {
+   "text": "$220.00",
+   "x": 0.8698202061300025,
+   "y": 0.654161743033589,
+   "conf": 1
+  },
+  {
+   "text": ".272.00",
+   "x": 0.8712809573129152,
+   "y": 0.6960747029316613,
+   "conf": 1
+  },
+  {
+   "text": "$133.99",
+   "x": 0.8730000193863928,
+   "y": 0.5288965937781192,
+   "conf": 1
+  },
+  {
+   "text": "$ 68.50",
+   "x": 0.8730070779195609,
+   "y": 0.5715414067505676,
+   "conf": 1
+  },
+  {
+   "text": "$266.99",
+   "x": 0.8745423171832261,
+   "y": 0.4457795428561967,
+   "conf": 1
+  },
+  {
+   "text": "$213.00",
+   "x": 0.8745921053463962,
+   "y": 0.40347906722468685,
+   "conf": 1
+  },
+  {
+   "text": "$155.50",
+   "x": 0.874608150901254,
+   "y": 0.48654708553811665,
+   "conf": 1
+  },
+  {
+   "text": "$105.99",
+   "x": 0.8761283341743274,
+   "y": 0.2777050471908593,
+   "conf": 1
+  },
+  {
+   "text": "$49.00",
+   "x": 0.8823111990907075,
+   "y": 0.6113730738887104,
+   "conf": 1
+  },
+  {
+   "text": "$49.00",
+   "x": 0.885536328470313,
+   "y": 0.36075773484556506,
+   "conf": 1
+  },
+  {
+   "text": "$18.99",
+   "x": 0.8871318553272813,
+   "y": 0.3183048840922009,
+   "conf": 1
+  }
+ ],
+ "expect_rows_strict": [
+  {
+   "text": "Pollen filter w/ antibacterial fog .272.00",
+   "price_cents": 11095
+  },
+  {
+   "text": "GLASS TREATMENT •",
+   "price_cents": null
+  },
+  {
+   "text": "S-89 Ceramic paint coat",
+   "price_cents": 22000
+  },
+  {
+   "text": "Air filter (engine)",
+   "price_cents": 4900
+  },
+  {
+   "text": "HVAC FILTER R&R",
+   "price_cents": 6850
+  },
+  {
+   "text": "Fuel line purge",
+   "price_cents": 13399
+  },
+  {
+   "text": "LEX27 Brake hydraulic fluid replace",
+   "price_cents": 15550
+  },
+  {
+   "text": "Automatic trans fluid svc.",
+   "price_cents": 26699
+  },
+  {
+   "text": "Wheel alignment check & adjust .",
+   "price_cents": 21300
+  },
+  {
+   "text": "ENG AIR CLEANER",
+   "price_cents": 4900
+  },
+  {
+   "text": "Paperwork fee",
+   "price_cents": 1899
+  },
+  {
+   "text": "Battery replacement (12V)",
+   "price_cents": 10599
+  }
+ ],
+ "truth": [
+  {
+   "text": "Pollen filter w/ antibacterial fog",
+   "price_cents": 11095
+  },
+  {
+   "text": "GLASS TREATMENT",
+   "price_cents": 27200
+  },
+  {
+   "text": "S-89 Ceramic paint coat",
+   "price_cents": 22000
+  },
+  {
+   "text": "Air filter (engine)",
+   "price_cents": 4900
+  },
+  {
+   "text": "HVAC FILTER R&R",
+   "price_cents": 6850
+  },
+  {
+   "text": "Fuel line purge",
+   "price_cents": 13399
+  },
+  {
+   "text": "LEX27 Brake hydraulic fluid replace",
+   "price_cents": 15550
+  },
+  {
+   "text": "Automatic trans fluid svc",
+   "price_cents": 26699
+  },
+  {
+   "text": "Wheel alignment check & adjust",
+   "price_cents": 21300
+  },
+  {
+   "text": "ENG AIR CLEANER",
+   "price_cents": 4900
+  },
+  {
+   "text": "Paperwork fee",
+   "price_cents": 1899
+  },
+  {
+   "text": "Battery replacement (12V)",
+   "price_cents": 10599
+  }
+ ]
+}

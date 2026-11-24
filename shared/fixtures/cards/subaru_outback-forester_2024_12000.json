@@ -1,0 +1,141 @@
+{
+ "make": "Subaru",
+ "model": "Outback / Forester",
+ "year": 2024,
+ "mileage": 12000,
+ "items": [
+  {
+   "name": "Replace Engine oil",
+   "aliases": [
+    "ENG OIL CHG",
+    "OIL CHANGE",
+    "REPLACE ENG OIL",
+    "LOF",
+    "SYN OIL CHG",
+    "MOTOR OIL R&R"
+   ],
+   "page": 28
+  },
+  {
+   "name": "Replace Engine oil filter",
+   "aliases": [
+    "OIL FLTR R&R",
+    "ENG OIL FLTR",
+    "REPLACE OIL FILTER",
+    "OIL FILTER CHG",
+    "ENG FILTER REPL"
+   ],
+   "page": 28
+  },
+  {
+   "name": "Rotate Rotate & inspect tires",
+   "aliases": [
+    "TIRE ROT & INSP",
+    "ROTATE TIRES",
+    "TIRE ROTATION",
+    "ROTATE & CHK TIRES",
+    "4 WHL TIRE ROT"
+   ],
+   "page": 28
+  },
+  {
+   "name": "Replace HVAC system A/C filter",
+   "aliases": [
+    "CABIN AIR FLTR R&R",
+    "HVAC A/C FLTR REPL",
+    "CAF REPLACE",
+    "A/C FILTER CHG",
+    "POLLEN FILTER R&R"
+   ],
+   "page": 28
+  },
+  {
+   "name": "Routine inspections",
+   "aliases": [
+    "Multi-point inspection",
+    "MPI",
+    "Courtesy inspection",
+    "Inspect Clutch operation",
+    "Inspect Rear differential gear oil (BRZ)",
+    "Inspect Brake lines, operation of parking & service brake systems",
+    "Inspect Disc brake pad & disc, front & rear axle boots & joints",
+    "Inspect Steering & suspension"
+   ],
+   "page": 28
+  }
+ ],
+ "not_this_interval": [
+  {
+   "name": "Replace Spark plug",
+   "aliases": [
+    "SPARK PLUGS R&R",
+    "SPK PLG REPL",
+    "IGN PLUG CHG",
+    "REPLACE SPARK PLUGS",
+    "SPARK PLUG SVC"
+   ],
+   "next_due_mileage": 60000,
+   "page": 28
+  },
+  {
+   "name": "Replace Fuel filter",
+   "aliases": [
+    "FUEL FLTR R&R",
+    "REPLACE FUEL FILTER",
+    "FUEL FILTER CHG",
+    "FUEL FLTR SVC",
+    "FUEL STRAINER R&R"
+   ],
+   "next_due_mileage": 72000,
+   "page": 28
+  },
+  {
+   "name": "Replace Air cleaner element",
+   "aliases": [
+    "ENG AIR FLTR R&R",
+    "AIR FILTER CHG",
+    "AIR CLEANER REPL",
+    "EAF REPLACE",
+    "INTAKE AIR FLTR"
+   ],
+   "next_due_mileage": 30000,
+   "page": 28
+  },
+  {
+   "name": "Replace ATF (BRZ)",
+   "aliases": [
+    "ATF R&R",
+    "AT FLUID CHG",
+    "AUTO TRANS FLD REPL",
+    "BRZ ATF SVC",
+    "REPLACE ATF"
+   ],
+   "next_due_mileage": 66000,
+   "page": 28
+  },
+  {
+   "name": "Replace Rear differential gear oil (BRZ)",
+   "aliases": [
+    "RR DIFF OIL R&R",
+    "BRZ RR DIFF CHG",
+    "REAR DIFF FLD REPL",
+    "RR DIFF SVC",
+    "REPLACE RR DIFF OIL"
+   ],
+   "next_due_mileage": 60000,
+   "page": 28
+  },
+  {
+   "name": "Replace Brake fluid / clutch fluid (MT only)",
+   "aliases": [
+    "BRAKE FLUSH",
+    "BRK/CLUTCH FLD R&R",
+    "REPLACE BRAKE FLUID",
+    "BRK FLD EXCH",
+    "HYD BRK FLD CHG"
+   ],
+   "next_due_mileage": 30000,
+   "page": 28
+  }
+ ]
+}
