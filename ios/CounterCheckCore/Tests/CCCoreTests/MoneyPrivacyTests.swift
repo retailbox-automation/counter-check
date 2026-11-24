@@ -49,6 +49,27 @@ struct TotalsTests {
         #expect(t.unpriced == (e["unpriced"] as? [String] ?? []), "\(s["name"]!)")
     }
 
+    @Test func secondFixtureSet() throws {
+        let sheets = try Fixtures.json("sheets-h2.json")["sheets"] as! [[String: Any]]
+        #expect(sheets.count == 25)
+        var diffs: [Int] = []
+        for s in sheets {
+            let lines = (s["lines"] as! [[String: Any]]).map {
+                var l = SheetLine(lineId: $0["line_id"] as! String, text: "", priceToken: "")
+                l.priceCents = $0["price_cents"] as? Int
+                l.priceFlag = .ok
+                return Totals.PricedLine(l, label: Label(rawValue: $0["label"] as! String)!)
+            }
+            let t = Totals.compute(lines, printed: s["printed_total_cents"] as? Int)
+            let e = s["expect"] as! [String: Any]
+            #expect(t.menuCents == e["menu_cents"] as! Int)
+            #expect(Dictionary(uniqueKeysWithValues: t.byLabelCents.map { ($0.key.rawValue, $0.value) }) == e["by_label_cents"] as! [String: Int])
+            #expect(t.check.rawValue == e["check"] as! String)
+            if let d = t.diffCents { diffs.append(d) }
+        }
+        #expect(diffs == [9999])
+    }
+
     @Test func twoWaysToAddUpNoRepair() {
         let lines = [("a", "1000", Label.addOn), ("b", "1000", .addOn), ("c", "5.00", .repairOrFee)].map {
             Totals.PricedLine(SheetLine(lineId: $0.0, text: "x", priceToken: $0.1), label: $0.2)

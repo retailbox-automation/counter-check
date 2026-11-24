@@ -78,6 +78,16 @@ describe("sheet totals in integer cents and the printed-total check (shared/fixt
     expect(t.menu_cents).toBe(200500);
   });
 
+  it("25 sheets of the second fixture set (shared/fixtures/sheets-h2.json): sums and the tampered total", () => {
+    const s = fixture<{ sheets: { name: string; printed_total_cents: number; lines: { line_id: string; price_cents: number; label: TLine["label"] }[]; expect: any }[] }>("sheets-h2.json").sheets;
+    expect(s).toHaveLength(25);
+    for (const sh of s) {
+      const t = sheetTotals(sh.lines.map((l) => ({ ...l, price_flag: "ok" as const })), sh.printed_total_cents);
+      expect({ menu: t.menu_cents, by: t.by_label_cents, check: t.check, diff: t.diff_cents }).toEqual({ menu: sh.expect.menu_cents, by: sh.expect.by_label_cents, check: sh.expect.check, diff: sh.expect.diff_cents });
+    }
+    expect(s.filter((x) => x.expect.check === "mismatch").map((x) => x.expect.diff_cents)).toEqual([9999]);
+  });
+
   it("printed total must be a readable amount", () => {
     expect(printedTotalCents("$1,486.78")).toBe(148678);
     expect(printedTotalCents("148678")).toBeNull();

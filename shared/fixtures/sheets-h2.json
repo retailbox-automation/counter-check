@@ -1,0 +1,2231 @@
+{
+ "_about": "Second, independent fixture (prepared by another lane from the earlier synthetic fixture set and cross-checked here against the measurement data: 300/300 lines, 25/25 totals). 25 sheets with printed menu totals in integer cents; the last one is a tampered copy whose printed total is $99.99 too high. Labels are the H2 truth (repair and fee -> REPAIR_OR_FEE).",
+ "sheets": [
+  {
+   "name": "lexus_rx350_2024_30000_s4",
+   "printed_total_cents": 259793,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l00",
+     "text": "Check engine light diagnosis",
+     "price_cents": 65950,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l01",
+     "text": "Spark plug replacement (recommended)",
+     "price_cents": 32900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l02",
+     "text": "Transmission fluid exchange",
+     "price_cents": 24799,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l03",
+     "text": "Hazmat handling charge (recommended)",
+     "price_cents": 300,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l04",
+     "text": "Fluid check + top-off w/ additives",
+     "price_cents": 7800,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l05",
+     "text": "Engine oil conditioner",
+     "price_cents": 3900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l06",
+     "text": "TS49 FUEL INJECTION CLEANING",
+     "price_cents": 14900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l07",
+     "text": "Brake fluid exchange",
+     "price_cents": 16800,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l08",
+     "text": "LEX24 REPLACE Cabin Filter",
+     "price_cents": 6850,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l09",
+     "text": "Paint sealant & fabric protection",
+     "price_cents": 13795,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l10",
+     "text": "Tech diagnostic",
+     "price_cents": 71799,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l11",
+     "text": "Inspect brakes, measure pads",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 259793,
+    "by_label_cents": {
+     "ON_SCHEDULE": 23650,
+     "ADD_ON": 98094,
+     "REPAIR_OR_FEE": 138049,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_30000_s2",
+   "printed_total_cents": 230133,
+   "lines": [
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l00",
+     "text": "LEX52 REPLACE ENGINE OIL AND OIL FILTER",
+     "price_cents": 12350,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l01",
+     "text": "Admin & processing fee",
+     "price_cents": 1750,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l02",
+     "text": "Power steering flush",
+     "price_cents": 23200,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l03",
+     "text": "FRONT STRUTS, PAIR",
+     "price_cents": 21000,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l04",
+     "text": "ADD INJECTOR CLEANER TO FUEL TANK",
+     "price_cents": 27895,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l05",
+     "text": "OP1225 Replace serpentine belt (recommended)",
+     "price_cents": 85150,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l06",
+     "text": "Tire rot / set pressures",
+     "price_cents": 3199,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l07",
+     "text": "Multi-point inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l08",
+     "text": "Coolant exchange w/ conditioner",
+     "price_cents": 25195,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l09",
+     "text": "TS90 Key fob batt replace",
+     "price_cents": 1595,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l10",
+     "text": "TRANSMISSION FLUID EXCHANGE",
+     "price_cents": 22199,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s2_l11",
+     "text": "NITROGEN TIRE FILL",
+     "price_cents": 6600,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 230133,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15549,
+     "ADD_ON": 106684,
+     "REPAIR_OR_FEE": 107900,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_10000_s0",
+   "printed_total_cents": 181823,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l00",
+     "text": "Front & rear diff service",
+     "price_cents": 12199,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l01",
+     "text": "THROTTLE BODY SERVICE",
+     "price_cents": 11900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l02",
+     "text": "PREMIUM OIL SVC + MOA ADDITIVE",
+     "price_cents": 15699,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l03",
+     "text": "Tire rotation",
+     "price_cents": 3550,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l04",
+     "text": "CABIN AIR FLTR",
+     "price_cents": 6495,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l05",
+     "text": "ENVIRONMENTAL DISPOSAL FEE",
+     "price_cents": 1295,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l06",
+     "text": "Front brake pads & rotors",
+     "price_cents": 48900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l07",
+     "text": "Oil & filter change, full synthetic",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l08",
+     "text": "Engine flush",
+     "price_cents": 8900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l09",
+     "text": "Smart key battery",
+     "price_cents": 2695,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l10",
+     "text": "Inner tie rod ends",
+     "price_cents": 35600,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s0_l11",
+     "text": "Air intake cleaning",
+     "price_cents": 25595,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 181823,
+    "by_label_cents": {
+     "ON_SCHEDULE": 19040,
+     "ADD_ON": 76988,
+     "REPAIR_OR_FEE": 85795,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_10000_s5",
+   "printed_total_cents": 291844,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l00",
+     "text": "Multi-point inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l01",
+     "text": "Lube oil & filter svc",
+     "price_cents": 9000,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l02",
+     "text": "LEX33 Air induction svc w/ new filter",
+     "price_cents": 22095,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l03",
+     "text": "20K76 REPLACE FUEL PUMP MODULE",
+     "price_cents": 108900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l04",
+     "text": "Cabin/pollen filter",
+     "price_cents": 8400,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l05",
+     "text": "HAZMAT HANDLING CHARGE",
+     "price_cents": 3950,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l06",
+     "text": "TS09 Engine oil conditioner",
+     "price_cents": 3900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l07",
+     "text": "Replace upstream O2 sensor",
+     "price_cents": 82150,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l08",
+     "text": "TRANSMISSION FLUID EXCHANGE",
+     "price_cents": 24900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l09",
+     "text": "Fuel system cleaning (3-part)",
+     "price_cents": 22599,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l10",
+     "text": "Smart key battery - factory recommended",
+     "price_cents": 1950,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s5_l11",
+     "text": "Engine flush",
+     "price_cents": 4000,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 291844,
+    "by_label_cents": {
+     "ON_SCHEDULE": 17400,
+     "ADD_ON": 79444,
+     "REPAIR_OR_FEE": 195000,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_60000_s4",
+   "printed_total_cents": 215785,
+   "lines": [
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l00",
+     "text": "Oil & filter change, full synthetic",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l01",
+     "text": "Eng oil & filt R&R 0W20",
+     "price_cents": 12299,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l02",
+     "text": "Headlight restoration",
+     "price_cents": 11799,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l03",
+     "text": "ADMIN & PROCESSING FEE",
+     "price_cents": 699,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l04",
+     "text": "Engine oil conditioner",
+     "price_cents": 3900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l05",
+     "text": "Premium oil svc + MOA additive",
+     "price_cents": 18099,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l06",
+     "text": "Replace upstream O2 sensor",
+     "price_cents": 59050,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l07",
+     "text": "PERFORM Wheel Alignment (mfr. suggested)",
+     "price_cents": 50299,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l08",
+     "text": "Spark plug replacement",
+     "price_cents": 32900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l09",
+     "text": "MPI - courtesy",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l10",
+     "text": "Fuel system additive",
+     "price_cents": 2495,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s4_l11",
+     "text": "BRAKE SYSTEM FLUSH & FILL",
+     "price_cents": 15250,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 215785,
+    "by_label_cents": {
+     "ON_SCHEDULE": 21294,
+     "ADD_ON": 84443,
+     "REPAIR_OR_FEE": 110048,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_30000_s4",
+   "printed_total_cents": 195062,
+   "lines": [
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l00",
+     "text": "S-89 Cabin filter + vent disinfect pkg",
+     "price_cents": 11399,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l01",
+     "text": "Tire rotation",
+     "price_cents": 3995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l02",
+     "text": "TS07 Oil & filter change, full synthetic (mfr. suggested)",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l03",
+     "text": "Nitrogen tire fill",
+     "price_cents": 2995,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l04",
+     "text": "ROTATE TIRES (4)",
+     "price_cents": 3295,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l05",
+     "text": "OP1281 Inner tie rod ends",
+     "price_cents": 12399,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l06",
+     "text": "Rear differential fluid svc",
+     "price_cents": 16695,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l07",
+     "text": "FUEL SYSTEM ADDITIVE",
+     "price_cents": 12800,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l08",
+     "text": "Digital service fee (mfr. suggested)",
+     "price_cents": 1795,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l09",
+     "text": "Transmission fluid exchange",
+     "price_cents": 24900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l10",
+     "text": "4-wheel align",
+     "price_cents": 68999,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_30000_s4_l11",
+     "text": "S-45 Premium engine oil conditioner",
+     "price_cents": 26795,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 195062,
+    "by_label_cents": {
+     "ON_SCHEDULE": 16285,
+     "ADD_ON": 95584,
+     "REPAIR_OR_FEE": 83193,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_20000_s5",
+   "printed_total_cents": 154224,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l00",
+     "text": "Cabin/pollen filter",
+     "price_cents": 6895,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l01",
+     "text": "Digital service fee",
+     "price_cents": 3099,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l02",
+     "text": "FUEL INJ SVC (recommended)",
+     "price_cents": 26895,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l03",
+     "text": "Premium oil svc + MOA additive",
+     "price_cents": 14095,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l04",
+     "text": "Fuel injection cleaning (recommended)",
+     "price_cents": 8195,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l05",
+     "text": "Brk fluid flush - factory recommended",
+     "price_cents": 13150,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l06",
+     "text": "TS45 Front & rear diff service",
+     "price_cents": 15495,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l07",
+     "text": "Inner tie rod ends",
+     "price_cents": 35600,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l08",
+     "text": "Throttle body service",
+     "price_cents": 11900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l09",
+     "text": "INSPECT WIPER BLADES",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l10",
+     "text": "Multi-point inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_20000_s5_l11",
+     "text": "Tech diagnostic",
+     "price_cents": 18900,
+     "label": "REPAIR_OR_FEE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 154224,
+    "by_label_cents": {
+     "ON_SCHEDULE": 6895,
+     "ADD_ON": 89730,
+     "REPAIR_OR_FEE": 57599,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_15000_s5",
+   "printed_total_cents": 171338,
+   "lines": [
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l00",
+     "text": "OP1211 Brake fluid flush",
+     "price_cents": 13900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l01",
+     "text": "Digital service fee",
+     "price_cents": 4100,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l02",
+     "text": "Road test vehicle",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l03",
+     "text": "TS69 FUEL INJ SVC",
+     "price_cents": 14600,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l04",
+     "text": "Two front tires, installed",
+     "price_cents": 60895,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l05",
+     "text": "20K88 Engine performance restoration (mfr. suggested)",
+     "price_cents": 8099,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l06",
+     "text": "Interior sanitize & odor treatment",
+     "price_cents": 20650,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l07",
+     "text": "Tire rot / set pressures",
+     "price_cents": 4799,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l08",
+     "text": "Engine air filter + throttle body clean",
+     "price_cents": 16150,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l09",
+     "text": "Wiper blade inserts (pair)",
+     "price_cents": 11795,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l10",
+     "text": "S-43 REPLACE BRAKE FLUID (DOT 3)",
+     "price_cents": 16350,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s5_l11",
+     "text": "INSPECT BRAKES, MEASURE PADS",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 171338,
+    "by_label_cents": {
+     "ON_SCHEDULE": 4799,
+     "ADD_ON": 89749,
+     "REPAIR_OR_FEE": 76790,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "subaru_all_2024_60000_s5",
+   "printed_total_cents": 198787,
+   "lines": [
+    {
+     "line_id": "subaru_all_2024_60000_s5_l00",
+     "text": "TS64 Replace upstream O2 sensor (mfr. suggested)",
+     "price_cents": 41200,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l01",
+     "text": "Engine flush",
+     "price_cents": 24550,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l02",
+     "text": "Tire road hazard plan (mfr. suggested)",
+     "price_cents": 10595,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l03",
+     "text": "Courtesy inspection fee",
+     "price_cents": 4900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l04",
+     "text": "Transmission fluid exchange",
+     "price_cents": 24900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l05",
+     "text": "OP1216 Oil & filter change, full synthetic",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l06",
+     "text": "R&R CABIN FILT",
+     "price_cents": 6250,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l07",
+     "text": "20K95 Paint sealant & fabric protection",
+     "price_cents": 26799,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l08",
+     "text": "REAR DIFFERENTIAL FLUID SVC",
+     "price_cents": 16800,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l09",
+     "text": "TS26 Check engine light diagnosis",
+     "price_cents": 18099,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l10",
+     "text": "Air induction svc w/ new filter",
+     "price_cents": 15699,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s5_l11",
+     "text": "Multi-point inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 198787,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15245,
+     "ADD_ON": 119343,
+     "REPAIR_OR_FEE": 64199,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "subaru_all_2024_6000_s2",
+   "printed_total_cents": 229088,
+   "lines": [
+    {
+     "line_id": "subaru_all_2024_6000_s2_l00",
+     "text": "ENGINE FLUSH",
+     "price_cents": 16250,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l01",
+     "text": "OP1281 Courtesy inspection fee",
+     "price_cents": 4900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l02",
+     "text": "Replace iridium plugs",
+     "price_cents": 34450,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l03",
+     "text": "Replace upstream O2 sensor",
+     "price_cents": 41200,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l04",
+     "text": "20K27 Valve cover gasket reseal",
+     "price_cents": 61050,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l05",
+     "text": "Multi-point inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l06",
+     "text": "Eng oil & filt R&R 0W20",
+     "price_cents": 10399,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l07",
+     "text": "OIL & FILTER CHANGE, FULL SYNTHETIC",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l08",
+     "text": "Brake fluid flush",
+     "price_cents": 13900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l09",
+     "text": "Engine performance restoration",
+     "price_cents": 15399,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l10",
+     "text": "Engine air filter + throttle body clean",
+     "price_cents": 20050,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_6000_s2_l11",
+     "text": "Fuel system additive",
+     "price_cents": 2495,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 229088,
+    "by_label_cents": {
+     "ON_SCHEDULE": 19394,
+     "ADD_ON": 102544,
+     "REPAIR_OR_FEE": 107150,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_30000_s2",
+   "printed_total_cents": 167033,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l00",
+     "text": "Paint sealant & fabric protection",
+     "price_cents": 29900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l01",
+     "text": "Cabin filter + Fresh treatment bundle",
+     "price_cents": 15950,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l02",
+     "text": "Four-wheel alignment",
+     "price_cents": 16350,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l03",
+     "text": "REPLACE Engine Oil and Oil Filter (mfr. suggested)",
+     "price_cents": 9195,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l04",
+     "text": "Synthetic oil chg w/ filter",
+     "price_cents": 7999,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l05",
+     "text": "S-71 TRANSMISSION FLUID EXCHANGE",
+     "price_cents": 24900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l06",
+     "text": "Check engine light diagnosis",
+     "price_cents": 34950,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l07",
+     "text": "TS80 A/C deodorizer treatment",
+     "price_cents": 5900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l08",
+     "text": "20K96 HAZMAT HANDLING CHARGE",
+     "price_cents": 995,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l09",
+     "text": "EPR ENGINE TREATMENT",
+     "price_cents": 3395,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l10",
+     "text": "Smart key battery",
+     "price_cents": 1499,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s2_l11",
+     "text": "Rear differential fluid svc",
+     "price_cents": 16000,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 167033,
+    "by_label_cents": {
+     "ON_SCHEDULE": 18693,
+     "ADD_ON": 96045,
+     "REPAIR_OR_FEE": 52295,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "subaru_all_2024_60000_s2",
+   "printed_total_cents": 171277,
+   "lines": [
+    {
+     "line_id": "subaru_all_2024_60000_s2_l00",
+     "text": "Engine flush",
+     "price_cents": 8900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l01",
+     "text": "Valve cover gasket reseal",
+     "price_cents": 23050,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l02",
+     "text": "Coolant exchange - factory recommended",
+     "price_cents": 17000,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l03",
+     "text": "TIRE ROTATE 4WHL",
+     "price_cents": 4895,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l04",
+     "text": "Front & rear diff service",
+     "price_cents": 16899,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l05",
+     "text": "CABIN FILTER + FRESH TREATMENT BUNDLE",
+     "price_cents": 13199,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l06",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_cents": 6950,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l07",
+     "text": "LEX31 SHOP SUPPLIES",
+     "price_cents": 1195,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l08",
+     "text": "Air cleaner element replace",
+     "price_cents": 7699,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l09",
+     "text": "Inner tie rod ends",
+     "price_cents": 35600,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l10",
+     "text": "Oil & filter change, full synthetic",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s2_l11",
+     "text": "Premium engine oil conditioner",
+     "price_cents": 26895,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 171277,
+    "by_label_cents": {
+     "ON_SCHEDULE": 21589,
+     "ADD_ON": 89843,
+     "REPAIR_OR_FEE": 59845,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "subaru_all_2024_60000_s0",
+   "printed_total_cents": 311328,
+   "lines": [
+    {
+     "line_id": "subaru_all_2024_60000_s0_l00",
+     "text": "PAINT SEALANT & FABRIC PROTECTION",
+     "price_cents": 29900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l01",
+     "text": "Oil & filter change, full synthetic",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l02",
+     "text": "Coolant flush & fill",
+     "price_cents": 18195,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l03",
+     "text": "TECH DIAGNOSTIC",
+     "price_cents": 41799,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l04",
+     "text": "Premium engine oil conditioner",
+     "price_cents": 10000,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l05",
+     "text": "CABIN AIR FILTER",
+     "price_cents": 7995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l06",
+     "text": "Hazmat handling charge (mfr. suggested)",
+     "price_cents": 995,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l07",
+     "text": "Replace fuel pump module",
+     "price_cents": 108900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l08",
+     "text": "REPLACE IRIDIUM PLUGS",
+     "price_cents": 32599,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l09",
+     "text": "OP1272 Re-torque propeller shaft bolts",
+     "price_cents": 4600,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l10",
+     "text": "20K60 Premium oil svc + MOA additive",
+     "price_cents": 17700,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s0_l11",
+     "text": "Headlight restoration - factory recommended",
+     "price_cents": 29650,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 311328,
+    "by_label_cents": {
+     "ON_SCHEDULE": 49589,
+     "ADD_ON": 110045,
+     "REPAIR_OR_FEE": 151694,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_15000_s0",
+   "printed_total_cents": 180687,
+   "lines": [
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l00",
+     "text": "ENGINE DECARBONIZATION",
+     "price_cents": 21799,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l01",
+     "text": "REPLACE Engine Oil and Oil Filter",
+     "price_cents": 11100,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l02",
+     "text": "Tire rotation",
+     "price_cents": 3995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l03",
+     "text": "Premium oil svc + MOA additive",
+     "price_cents": 12550,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l04",
+     "text": "PAINT SEALANT & FABRIC PROTECTION",
+     "price_cents": 10750,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l05",
+     "text": "Front & rear diff service",
+     "price_cents": 17450,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l06",
+     "text": "TS87 PROP SHAFT BOLT RE-TORQUE",
+     "price_cents": 3900,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l07",
+     "text": "Fuel injection cleaning",
+     "price_cents": 28499,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l08",
+     "text": "TIRE ROTATE 4WHL",
+     "price_cents": 4399,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l09",
+     "text": "Tech diagnostic",
+     "price_cents": 20900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l10",
+     "text": "Front struts, pair",
+     "price_cents": 44295,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s0_l11",
+     "text": "Admin & processing fee",
+     "price_cents": 1050,
+     "label": "REPAIR_OR_FEE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 180687,
+    "by_label_cents": {
+     "ON_SCHEDULE": 12294,
+     "ADD_ON": 102148,
+     "REPAIR_OR_FEE": 66245,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_60000_s1",
+   "printed_total_cents": 302636,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l00",
+     "text": "Brake fluid flush w/ brake system cleaner",
+     "price_cents": 19399,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l01",
+     "text": "R&R ENG AIR FILT",
+     "price_cents": 8795,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l02",
+     "text": "Replace iridium plugs",
+     "price_cents": 23200,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l03",
+     "text": "Tire rot / set pressures",
+     "price_cents": 4295,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l04",
+     "text": "Lube oil & filter svc",
+     "price_cents": 10550,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l05",
+     "text": "LEX36 HEADLIGHT RESTORATION",
+     "price_cents": 16199,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l06",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_cents": 29050,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l07",
+     "text": "Replace fuel pump module",
+     "price_cents": 108900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l08",
+     "text": "Rear brake pads (recommended)",
+     "price_cents": 28099,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l09",
+     "text": "Transmission fluid exchange",
+     "price_cents": 24900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l10",
+     "text": "Engine flush",
+     "price_cents": 27899,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_60000_s1_l11",
+     "text": "Shop supplies",
+     "price_cents": 1350,
+     "label": "REPAIR_OR_FEE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 302636,
+    "by_label_cents": {
+     "ON_SCHEDULE": 23640,
+     "ADD_ON": 140647,
+     "REPAIR_OR_FEE": 138349,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_15000_s3",
+   "printed_total_cents": 168889,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l00",
+     "text": "Shop supplies",
+     "price_cents": 2200,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l01",
+     "text": "Add injector cleaner to fuel tank",
+     "price_cents": 26595,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l02",
+     "text": "REPLACE Engine Oil and Oil Filter",
+     "price_cents": 7899,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l03",
+     "text": "Tire rotation",
+     "price_cents": 3995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l04",
+     "text": "Check engine light diagnosis",
+     "price_cents": 15850,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l05",
+     "text": "Multi-point inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l06",
+     "text": "Front brake pads & rotors",
+     "price_cents": 48900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l07",
+     "text": "A/C deodorizer treatment (mfr. suggested)",
+     "price_cents": 5900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l08",
+     "text": "Engine air filter + throttle body clean",
+     "price_cents": 21400,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l09",
+     "text": "Transmission fluid exchange",
+     "price_cents": 24900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l10",
+     "text": "TIRE ROTATE 4WHL",
+     "price_cents": 4500,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s3_l11",
+     "text": "PERFORM Crankcase Cleaning Service",
+     "price_cents": 6750,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 168889,
+    "by_label_cents": {
+     "ON_SCHEDULE": 8495,
+     "ADD_ON": 93444,
+     "REPAIR_OR_FEE": 66950,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_60000_s3",
+   "printed_total_cents": 171082,
+   "lines": [
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l00",
+     "text": "Prop shaft bolt re-torque",
+     "price_cents": 3150,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l01",
+     "text": "LOF + ENGINE FLUSH PKG",
+     "price_cents": 12650,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l02",
+     "text": "Spark plug replacement",
+     "price_cents": 32900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l03",
+     "text": "Cabin/pollen filter",
+     "price_cents": 5999,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l04",
+     "text": "Wiper blade inserts (pair)",
+     "price_cents": 31999,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l05",
+     "text": "Replace serpentine belt",
+     "price_cents": 31095,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l06",
+     "text": "NITROGEN TIRE FILL",
+     "price_cents": 2995,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l07",
+     "text": "Admin & processing fee",
+     "price_cents": 3899,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l08",
+     "text": "Tire rotation",
+     "price_cents": 3995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l09",
+     "text": "Brake fluid exchange",
+     "price_cents": 13900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l10",
+     "text": "Throttle body service *due now*",
+     "price_cents": 11900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_60000_s3_l11",
+     "text": "Paint sealant & fabric protection",
+     "price_cents": 16600,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 171082,
+    "by_label_cents": {
+     "ON_SCHEDULE": 13144,
+     "ADD_ON": 90945,
+     "REPAIR_OR_FEE": 66993,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_15000_s2",
+   "printed_total_cents": 190034,
+   "lines": [
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l00",
+     "text": "PERFORM Multi-Point Inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l01",
+     "text": "Paint sealant & fabric protection",
+     "price_cents": 29900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l02",
+     "text": "HAZMAT HANDLING CHARGE (recommended)",
+     "price_cents": 1395,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l03",
+     "text": "BRAKE FLUID FLUSH",
+     "price_cents": 13900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l04",
+     "text": "Tire rotation",
+     "price_cents": 3995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l05",
+     "text": "LOF + engine flush pkg",
+     "price_cents": 13295,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l06",
+     "text": "A/C deodorizer treatment",
+     "price_cents": 21499,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l07",
+     "text": "Two front tires, installed",
+     "price_cents": 34200,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l08",
+     "text": "Replace upstream O2 sensor",
+     "price_cents": 41200,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l09",
+     "text": "Fuel injection cleaning",
+     "price_cents": 5750,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l10",
+     "text": "S-86 Check & top off all fluids - factory recommended",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_15000_s2_l11",
+     "text": "Transmission fluid exchange",
+     "price_cents": 24900,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 190034,
+    "by_label_cents": {
+     "ON_SCHEDULE": 3995,
+     "ADD_ON": 109244,
+     "REPAIR_OR_FEE": 76795,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "toyota_rav4_2024_10000_s5",
+   "printed_total_cents": 143024,
+   "lines": [
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l00",
+     "text": "Two front tires, installed",
+     "price_cents": 39800,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l01",
+     "text": "Tire rot / set pressures",
+     "price_cents": 4495,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l02",
+     "text": "Coolant flush & fill",
+     "price_cents": 17900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l03",
+     "text": "A/C deodorizer treatment",
+     "price_cents": 5900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l04",
+     "text": "Four-wheel alignment",
+     "price_cents": 12995,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l05",
+     "text": "BRAKE INSPECTION W/ CLEAN & LUBE REAR BRAKES",
+     "price_cents": 11299,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l06",
+     "text": "Engine flush",
+     "price_cents": 8900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l07",
+     "text": "OP1246 Tire rotation",
+     "price_cents": 3995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l08",
+     "text": "M20 REPLACE Engine Oil and Oil Filter",
+     "price_cents": 11150,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l09",
+     "text": "Admin & processing fee",
+     "price_cents": 3295,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l10",
+     "text": "Throttle body service",
+     "price_cents": 9395,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "toyota_rav4_2024_10000_s5_l11",
+     "text": "TS42 Brake fluid flush",
+     "price_cents": 13900,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 143024,
+    "by_label_cents": {
+     "ON_SCHEDULE": 19640,
+     "ADD_ON": 67294,
+     "REPAIR_OR_FEE": 56090,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_15000_s1",
+   "printed_total_cents": 248492,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l00",
+     "text": "S-31 POWER STEERING FLUSH",
+     "price_cents": 22850,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l01",
+     "text": "Front struts, pair",
+     "price_cents": 52250,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l02",
+     "text": "Tire rot / set pressures",
+     "price_cents": 3950,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l03",
+     "text": "MPI - COURTESY",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l04",
+     "text": "Battery terminal service",
+     "price_cents": 24899,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l05",
+     "text": "ENVIRONMENTAL DISPOSAL FEE",
+     "price_cents": 2450,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l06",
+     "text": "Two front tires, installed",
+     "price_cents": 54700,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l07",
+     "text": "Lifetime protection plan",
+     "price_cents": 23799,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l08",
+     "text": "R&R spark plugs (4)",
+     "price_cents": 29600,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l09",
+     "text": "Cabin filter w/ odor treatment",
+     "price_cents": 13495,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l10",
+     "text": "Rotate & inspect tires",
+     "price_cents": 3299,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_15000_s1_l11",
+     "text": "M99 Replace brake fluid (DOT 3)",
+     "price_cents": 17200,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 248492,
+    "by_label_cents": {
+     "ON_SCHEDULE": 7249,
+     "ADD_ON": 131843,
+     "REPAIR_OR_FEE": 109400,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_30000_s0",
+   "printed_total_cents": 237124,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l00",
+     "text": "Shop supplies",
+     "price_cents": 2295,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l01",
+     "text": "S-02 PREMIUM ENGINE OIL CONDITIONER *due now*",
+     "price_cents": 7350,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l02",
+     "text": "Rear brake pads",
+     "price_cents": 72600,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l03",
+     "text": "Oil & filter change, full synthetic",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l04",
+     "text": "TS32 PERFORM Multi-Point Inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l05",
+     "text": "COOLANT FLUSH & FILL",
+     "price_cents": 17900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l06",
+     "text": "Air induction svc w/ new filter - factory recommended",
+     "price_cents": 21695,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l07",
+     "text": "Interior sanitize & odor treatment",
+     "price_cents": 23995,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l08",
+     "text": "OP1294 Four-wheel alignment",
+     "price_cents": 21099,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l09",
+     "text": "TS21 Transmission fluid exchange",
+     "price_cents": 24900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l10",
+     "text": "Paint sealant & fabric protection",
+     "price_cents": 29900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s0_l11",
+     "text": "R&R eng air filt",
+     "price_cents": 6395,
+     "label": "ON_SCHEDULE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 237124,
+    "by_label_cents": {
+     "ON_SCHEDULE": 15390,
+     "ADD_ON": 125740,
+     "REPAIR_OR_FEE": 95994,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "subaru_all_2024_60000_s3",
+   "printed_total_cents": 243238,
+   "lines": [
+    {
+     "line_id": "subaru_all_2024_60000_s3_l00",
+     "text": "Inspect brakes, measure pads",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l01",
+     "text": "Replace 12V battery",
+     "price_cents": 45900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l02",
+     "text": "LOF + engine flush pkg",
+     "price_cents": 11999,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l03",
+     "text": "Engine flush - factory recommended",
+     "price_cents": 21250,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l04",
+     "text": "M51 Tire road hazard plan",
+     "price_cents": 10650,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l05",
+     "text": "Prop shaft bolt re-torque",
+     "price_cents": 2950,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l06",
+     "text": "Courtesy inspection fee",
+     "price_cents": 4900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l07",
+     "text": "Engine air filter replacement",
+     "price_cents": 8695,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l08",
+     "text": "Brake fluid flush",
+     "price_cents": 13900,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l09",
+     "text": "Trans flush (ATF)",
+     "price_cents": 22995,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l10",
+     "text": "20K48 Replace upstream O2 sensor",
+     "price_cents": 71300,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_60000_s3_l11",
+     "text": "INSTALL Premium Engine Oil Conditioner",
+     "price_cents": 28699,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 243238,
+    "by_label_cents": {
+     "ON_SCHEDULE": 22595,
+     "ADD_ON": 98543,
+     "REPAIR_OR_FEE": 122100,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "subaru_all_2024_12000_s1",
+   "printed_total_cents": 201839,
+   "lines": [
+    {
+     "line_id": "subaru_all_2024_12000_s1_l00",
+     "text": "Front brake pads & rotors",
+     "price_cents": 48900,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l01",
+     "text": "Rotate & inspect tires *due now*",
+     "price_cents": 4400,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l02",
+     "text": "Oil & filter change, full synthetic (mfr. suggested)",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l03",
+     "text": "ENGINE OIL CONDITIONER",
+     "price_cents": 3900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l04",
+     "text": "Paint sealant & fabric protection",
+     "price_cents": 5750,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l05",
+     "text": "REPLACE Cabin Filter",
+     "price_cents": 8295,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l06",
+     "text": "Cabin filter + Fresh treatment bundle",
+     "price_cents": 10350,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l07",
+     "text": "TS76 Rear brake pads",
+     "price_cents": 62000,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l08",
+     "text": "PERFORM A/C Evaporator System Cleaning Service",
+     "price_cents": 27599,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l09",
+     "text": "Brake fluid exchange",
+     "price_cents": 13800,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l10",
+     "text": "ENG AIR FLTR",
+     "price_cents": 4850,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "subaru_all_2024_12000_s1_l11",
+     "text": "Environmental disposal fee",
+     "price_cents": 3000,
+     "label": "REPAIR_OR_FEE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 201839,
+    "by_label_cents": {
+     "ON_SCHEDULE": 21690,
+     "ADD_ON": 66249,
+     "REPAIR_OR_FEE": 113900,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_10000_s3",
+   "printed_total_cents": 269287,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l00",
+     "text": "Brake fluid flush w/ brake system cleaner",
+     "price_cents": 22800,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l01",
+     "text": "REPLACE BRAKE FLUID (DOT 3)",
+     "price_cents": 14095,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l02",
+     "text": "Lube oil & filter svc",
+     "price_cents": 11700,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l03",
+     "text": "Multi-point inspection",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l04",
+     "text": "Four-wheel alignment",
+     "price_cents": 76000,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l05",
+     "text": "Shop supplies",
+     "price_cents": 700,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l06",
+     "text": "Rear brake pads",
+     "price_cents": 73300,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l07",
+     "text": "EPR engine treatment",
+     "price_cents": 29899,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l08",
+     "text": "Front & rear diff service",
+     "price_cents": 17100,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l09",
+     "text": "Nitrogen tire fill - factory recommended",
+     "price_cents": 7199,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l10",
+     "text": "Oil & filter change, full synthetic",
+     "price_cents": 8995,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_10000_s3_l11",
+     "text": "S-19 A/C DEODORIZER TREATMENT",
+     "price_cents": 7499,
+     "label": "ADD_ON"
+    }
+   ],
+   "expect": {
+    "menu_cents": 269287,
+    "by_label_cents": {
+     "ON_SCHEDULE": 20695,
+     "ADD_ON": 98592,
+     "REPAIR_OR_FEE": 150000,
+     "UNKNOWN": 0
+    },
+    "check": "match",
+    "fixes": []
+   }
+  },
+  {
+   "name": "lexus_rx350_2024_30000_s4_tampered",
+   "printed_total_cents": 269792,
+   "lines": [
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l00",
+     "text": "Check engine light diagnosis",
+     "price_cents": 65950,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l01",
+     "text": "Spark plug replacement (recommended)",
+     "price_cents": 32900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l02",
+     "text": "Transmission fluid exchange",
+     "price_cents": 24799,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l03",
+     "text": "Hazmat handling charge (recommended)",
+     "price_cents": 300,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l04",
+     "text": "Fluid check + top-off w/ additives",
+     "price_cents": 7800,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l05",
+     "text": "Engine oil conditioner",
+     "price_cents": 3900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l06",
+     "text": "TS49 FUEL INJECTION CLEANING",
+     "price_cents": 14900,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l07",
+     "text": "Brake fluid exchange",
+     "price_cents": 16800,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l08",
+     "text": "LEX24 REPLACE Cabin Filter",
+     "price_cents": 6850,
+     "label": "ON_SCHEDULE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l09",
+     "text": "Paint sealant & fabric protection",
+     "price_cents": 13795,
+     "label": "ADD_ON"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l10",
+     "text": "Tech diagnostic",
+     "price_cents": 71799,
+     "label": "REPAIR_OR_FEE"
+    },
+    {
+     "line_id": "lexus_rx350_2024_30000_s4_l11",
+     "text": "Inspect brakes, measure pads",
+     "price_cents": 0,
+     "label": "ON_SCHEDULE"
+    }
+   ],
+   "expect": {
+    "menu_cents": 259793,
+    "by_label_cents": {
+     "ON_SCHEDULE": 23650,
+     "ADD_ON": 98094,
+     "REPAIR_OR_FEE": 138049,
+     "UNKNOWN": 0
+    },
+    "check": "mismatch",
+    "fixes": [],
+    "diff_cents": 9999
+   }
+  }
+ ]
+}

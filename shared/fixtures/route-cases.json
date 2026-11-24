@@ -5,106 +5,427 @@
    "name": "H2 on a 20k sheet: code, device and cloud each decide their part",
    "card": "lexus_rx-350_2024_20000",
    "lines": [
-    {"id": "l1", "text": "Oil & filter change"},
-    {"id": "l2", "text": "Engine oil conditioner"},
-    {"id": "l3", "text": "Front brake pads & rotors"},
-    {"id": "l4", "text": "Engine oil service - semi syn"},
-    {"id": "l5", "text": "Cabin air filter repl"},
-    {"id": "l6", "text": "Shop supplies"},
-    {"id": "l7", "text": "Throttle body service *due now"}
+    {
+     "id": "l1",
+     "text": "Oil & filter change"
+    },
+    {
+     "id": "l2",
+     "text": "Engine oil conditioner"
+    },
+    {
+     "id": "l3",
+     "text": "Front brake pads & rotors"
+    },
+    {
+     "id": "l4",
+     "text": "Engine oil service - semi syn"
+    },
+    {
+     "id": "l5",
+     "text": "Cabin air filter repl"
+    },
+    {
+     "id": "l6",
+     "text": "Shop supplies"
+    },
+    {
+     "id": "l7",
+     "text": "Throttle body service *due now"
+    }
    ],
-   "device": {"l2": "ADD_ON", "l3": "REPAIR_OR_FEE", "l4": "ON_SCHEDULE", "l6": "REPAIR_OR_FEE", "l7": "UNCLEAR"},
-   "cloud": {"1": ["ON_SCHEDULE", "Replace Engine oil and oil filter"], "2": ["ADD_ON", ""]},
-   "expect_sent": ["l4", "l7"],
+   "device": {
+    "l2": "ADD_ON",
+    "l3": "REPAIR_OR_FEE",
+    "l4": "ON_SCHEDULE",
+    "l6": "REPAIR_OR_FEE",
+    "l7": "UNCLEAR"
+   },
+   "cloud": {
+    "1": [
+     "ON_SCHEDULE",
+     "Replace Engine oil and oil filter"
+    ],
+    "2": [
+     "ADD_ON",
+     ""
+    ]
+   },
+   "expect_sent": [
+    "l4",
+    "l7"
+   ],
    "expect": [
-    {"line_id": "l1", "label": "ON_SCHEDULE", "source": "code", "matched_item": "Replace Engine oil and oil filter", "page": 50},
-    {"line_id": "l2", "label": "ADD_ON", "source": "device"},
-    {"line_id": "l3", "label": "REPAIR_OR_FEE", "source": "device"},
-    {"line_id": "l4", "label": "ON_SCHEDULE", "source": "cloud", "matched_item": "Replace Engine oil and oil filter", "page": 50},
-    {"line_id": "l5", "label": "ON_SCHEDULE", "source": "code", "matched_item": "Replace Cabin air filter", "page": 50},
-    {"line_id": "l6", "label": "REPAIR_OR_FEE", "source": "device"},
-    {"line_id": "l7", "label": "ADD_ON", "source": "cloud"}
+    {
+     "line_id": "l1",
+     "label": "ON_SCHEDULE",
+     "source": "code",
+     "matched_item": "Replace Engine oil and oil filter",
+     "page": 50
+    },
+    {
+     "line_id": "l2",
+     "label": "ADD_ON",
+     "source": "device"
+    },
+    {
+     "line_id": "l3",
+     "label": "REPAIR_OR_FEE",
+     "source": "device"
+    },
+    {
+     "line_id": "l4",
+     "label": "ON_SCHEDULE",
+     "source": "cloud",
+     "matched_item": "Replace Engine oil and oil filter",
+     "page": 50
+    },
+    {
+     "line_id": "l5",
+     "label": "ON_SCHEDULE",
+     "source": "code",
+     "matched_item": "Replace Cabin air filter",
+     "page": 50
+    },
+    {
+     "line_id": "l6",
+     "label": "REPAIR_OR_FEE",
+     "source": "device"
+    },
+    {
+     "line_id": "l7",
+     "label": "ADD_ON",
+     "source": "cloud"
+    }
    ]
   },
   {
    "name": "the device saying on-schedule never decides by itself",
    "card": "lexus_rx-350_2024_20000",
-   "lines": [{"id": "x", "text": "Fuel injection cleaning (recommended)"}],
-   "device": {"x": "ON_SCHEDULE"},
-   "cloud": {"1": ["ADD_ON", ""]},
-   "expect_sent": ["x"],
-   "expect": [{"line_id": "x", "label": "ADD_ON", "source": "cloud"}]
+   "lines": [
+    {
+     "id": "x",
+     "text": "Fuel injection cleaning (recommended)"
+    }
+   ],
+   "device": {
+    "x": "ON_SCHEDULE"
+   },
+   "cloud": {
+    "1": [
+     "ADD_ON",
+     ""
+    ]
+   },
+   "expect_sent": [
+    "x"
+   ],
+   "expect": [
+    {
+     "line_id": "x",
+     "label": "ADD_ON",
+     "source": "cloud"
+    }
+   ]
   },
   {
    "name": "cloud says unclear: the line stays unknown",
    "card": "lexus_rx-350_2024_20000",
-   "lines": [{"id": "x", "text": "PKG B"}],
-   "device": {"x": "UNKNOWN"},
-   "cloud": {"1": ["UNCLEAR", ""]},
-   "expect_sent": ["x"],
-   "expect": [{"line_id": "x", "label": "UNKNOWN", "source": "cloud"}]
+   "lines": [
+    {
+     "id": "x",
+     "text": "PKG B"
+    }
+   ],
+   "device": {
+    "x": "UNKNOWN"
+   },
+   "cloud": {
+    "1": [
+     "UNCLEAR",
+     ""
+    ]
+   },
+   "expect_sent": [
+    "x"
+   ],
+   "expect": [
+    {
+     "line_id": "x",
+     "label": "UNKNOWN",
+     "source": "cloud"
+    }
+   ]
   },
   {
    "name": "no network: lines for the cloud stay unknown, the rest is decided on the phone",
    "card": "lexus_rx-350_2024_20000",
-   "lines": [{"id": "a", "text": "Tire rotation"}, {"id": "b", "text": "PKG B"}, {"id": "c", "text": "Nitrogen tire fill"}],
-   "device": {"b": "UNCLEAR", "c": "ADD_ON"},
+   "lines": [
+    {
+     "id": "a",
+     "text": "Tire rotation"
+    },
+    {
+     "id": "b",
+     "text": "PKG B"
+    },
+    {
+     "id": "c",
+     "text": "Nitrogen tire fill"
+    }
+   ],
+   "device": {
+    "b": "UNCLEAR",
+    "c": "ADD_ON"
+   },
    "cloud": "not_allowed",
    "expect_sent": [],
    "expect": [
-    {"line_id": "a", "label": "ON_SCHEDULE", "source": "code", "matched_item": "Rotate Tires", "page": 50},
-    {"line_id": "b", "label": "UNKNOWN", "source": "none"},
-    {"line_id": "c", "label": "ADD_ON", "source": "device"}
+    {
+     "line_id": "a",
+     "label": "ON_SCHEDULE",
+     "source": "code",
+     "matched_item": "Rotate Tires",
+     "page": 50
+    },
+    {
+     "line_id": "b",
+     "label": "UNKNOWN",
+     "source": "none"
+    },
+    {
+     "line_id": "c",
+     "label": "ADD_ON",
+     "source": "device"
+    }
    ]
   },
   {
    "name": "cloud error (429): no guessing",
    "card": "lexus_rx-350_2024_20000",
-   "lines": [{"id": "b", "text": "PKG B"}],
-   "device": {"b": "UNKNOWN"},
+   "lines": [
+    {
+     "id": "b",
+     "text": "PKG B"
+    }
+   ],
+   "device": {
+    "b": "UNKNOWN"
+   },
    "cloud": "error",
-   "expect_sent": ["b"],
-   "expect": [{"line_id": "b", "label": "UNKNOWN", "source": "none"}]
+   "expect_sent": [
+    "b"
+   ],
+   "expect": [
+    {
+     "line_id": "b",
+     "label": "UNKNOWN",
+     "source": "none"
+    }
+   ]
   },
   {
    "name": "device call fails: the line goes to the cloud",
    "card": "lexus_rx-350_2024_20000",
-   "lines": [{"id": "b", "text": "Engine flush"}],
-   "device": {"b": "error"},
-   "cloud": {"1": ["ADD_ON", ""]},
-   "expect_sent": ["b"],
-   "expect": [{"line_id": "b", "label": "ADD_ON", "source": "cloud"}]
+   "lines": [
+    {
+     "id": "b",
+     "text": "Engine flush"
+    }
+   ],
+   "device": {
+    "b": "error"
+   },
+   "cloud": {
+    "1": [
+     "ADD_ON",
+     ""
+    ]
+   },
+   "expect_sent": [
+    "b"
+   ],
+   "expect": [
+    {
+     "line_id": "b",
+     "label": "ADD_ON",
+     "source": "cloud"
+    }
+   ]
   },
   {
    "name": "no device labeler (Web): everything the code did not match goes to the cloud",
    "card": "lexus_rx-350_2024_20000",
-   "lines": [{"id": "a", "text": "Tire rotation"}, {"id": "b", "text": "Engine oil conditioner"}, {"id": "c", "text": "Rear brake pads"}],
+   "lines": [
+    {
+     "id": "a",
+     "text": "Tire rotation"
+    },
+    {
+     "id": "b",
+     "text": "Engine oil conditioner"
+    },
+    {
+     "id": "c",
+     "text": "Rear brake pads"
+    }
+   ],
    "device": null,
-   "cloud": {"1": ["ADD_ON", ""], "2": ["REPAIR_OR_FEE", ""]},
-   "expect_sent": ["b", "c"],
+   "cloud": {
+    "1": [
+     "ADD_ON",
+     ""
+    ],
+    "2": [
+     "REPAIR_OR_FEE",
+     ""
+    ]
+   },
+   "expect_sent": [
+    "b",
+    "c"
+   ],
    "expect": [
-    {"line_id": "a", "label": "ON_SCHEDULE", "source": "code", "matched_item": "Rotate Tires", "page": 50},
-    {"line_id": "b", "label": "ADD_ON", "source": "cloud"},
-    {"line_id": "c", "label": "REPAIR_OR_FEE", "source": "cloud"}
+    {
+     "line_id": "a",
+     "label": "ON_SCHEDULE",
+     "source": "code",
+     "matched_item": "Rotate Tires",
+     "page": 50
+    },
+    {
+     "line_id": "b",
+     "label": "ADD_ON",
+     "source": "cloud"
+    },
+    {
+     "line_id": "c",
+     "label": "REPAIR_OR_FEE",
+     "source": "cloud"
+    }
    ]
   },
   {
    "name": "the cloud skips a line: unknown, not a guess",
    "card": "lexus_rx-350_2024_20000",
-   "lines": [{"id": "a", "text": "PKG A"}, {"id": "b", "text": "PKG B"}],
-   "device": {"a": "UNCLEAR", "b": "UNCLEAR"},
-   "cloud": {"2": ["ADD_ON", ""]},
-   "expect_sent": ["a", "b"],
-   "expect": [{"line_id": "a", "label": "UNKNOWN", "source": "none"}, {"line_id": "b", "label": "ADD_ON", "source": "cloud"}]
+   "lines": [
+    {
+     "id": "a",
+     "text": "PKG A"
+    },
+    {
+     "id": "b",
+     "text": "PKG B"
+    }
+   ],
+   "device": {
+    "a": "UNCLEAR",
+    "b": "UNCLEAR"
+   },
+   "cloud": {
+    "2": [
+     "ADD_ON",
+     ""
+    ]
+   },
+   "expect_sent": [
+    "a",
+    "b"
+   ],
+   "expect": [
+    {
+     "line_id": "a",
+     "label": "UNKNOWN",
+     "source": "none"
+    },
+    {
+     "line_id": "b",
+     "label": "ADD_ON",
+     "source": "cloud"
+    }
+   ]
   },
   {
    "name": "header lines (name, VIN) are not service lines and never reach the cloud",
    "card": "lexus_rx-350_2024_20000",
-   "lines": [{"id": "h", "text": "Customer: Jane Q. Sample"}, {"id": "v", "text": "VIN 2T2BAMCA0RC000123"}, {"id": "b", "text": "PKG B"}],
-   "device": {"b": "UNCLEAR"},
-   "cloud": {"1": ["ADD_ON", ""]},
-   "expect_sent": ["b"],
-   "expect": [{"line_id": "b", "label": "ADD_ON", "source": "cloud"}]
+   "lines": [
+    {
+     "id": "h",
+     "text": "Customer: Jane Q. Sample"
+    },
+    {
+     "id": "v",
+     "text": "VIN 2T2BAMCA0RC000123"
+    },
+    {
+     "id": "b",
+     "text": "PKG B"
+    }
+   ],
+   "device": {
+    "b": "UNCLEAR"
+   },
+   "cloud": {
+    "1": [
+     "ADD_ON",
+     ""
+    ]
+   },
+   "expect_sent": [
+    "b"
+   ],
+   "expect": [
+    {
+     "line_id": "b",
+     "label": "ADD_ON",
+     "source": "cloud"
+    }
+   ]
+  },
+  {
+   "name": "device unclear, cloud says on-schedule; an answer for a line that was not sent is ignored",
+   "card": "lexus_rx-350_2024_20000",
+   "lines": [
+    {
+     "id": "a",
+     "text": "Engine oil service - semi syn"
+    },
+    {
+     "id": "b",
+     "text": "Engine oil conditioner"
+    }
+   ],
+   "device": {
+    "a": "UNCLEAR",
+    "b": "ADD_ON"
+   },
+   "cloud": {
+    "1": [
+     "ON_SCHEDULE",
+     "Replace Engine oil and oil filter"
+    ],
+    "2": [
+     "ON_SCHEDULE",
+     "Replace Engine oil and oil filter"
+    ]
+   },
+   "expect_sent": [
+    "a"
+   ],
+   "expect": [
+    {
+     "line_id": "a",
+     "label": "ON_SCHEDULE",
+     "source": "cloud",
+     "matched_item": "Replace Engine oil and oil filter",
+     "page": 50
+    },
+    {
+     "line_id": "b",
+     "label": "ADD_ON",
+     "source": "device"
+    }
+   ]
   }
  ]
 }
