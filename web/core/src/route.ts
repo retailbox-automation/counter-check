@@ -81,6 +81,17 @@ export async function routeOnDevice(input: {
   return { card, verdicts, pending, header: header.map((h) => h.id) };
 }
 
+/** Error class, code and HTTP status only — an error message may echo the request, so it is never kept. */
+export function errorCode(e: unknown): string {
+  if (!(e instanceof Error)) return "error";
+  const x = e as Error & { code?: unknown; customErrorData?: { status?: unknown; statusText?: unknown } };
+  const parts = [e.name];
+  if (typeof x.code === "string") parts.push(x.code);
+  if (typeof x.customErrorData?.status === "number") parts.push(String(x.customErrorData.status));
+  if (typeof x.customErrorData?.statusText === "string") parts.push(x.customErrorData.statusText.slice(0, 40));
+  return parts.join(" ");
+}
+
 export interface CloudStep {
   called: boolean;
   request?: CloudRequest;
@@ -102,7 +113,7 @@ export async function askCloud(
   try {
     answers = await cloud.label(request);
   } catch (e) {
-    const error = e instanceof Error ? e.name : "error";
+    const error = errorCode(e);
     log?.({ event: "cloud_call", ok: false, sent: request.sent.length, bytes: request.bytes.total, ms: Date.now() - t0, model: cloud.model });
     return { verdicts: route.verdicts, cloud: { called: true, request, error, ms: Date.now() - t0 } };
   }
