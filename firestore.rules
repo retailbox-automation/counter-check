@@ -1,0 +1,58 @@
+rules_version = '2';
+
+// Counter Check Firestore rules.
+// Stored: schedule cards only — public factory schedule data, one card per model year and mileage.
+// Never stored: sheet lines, prices, names, VINs, photos.
+//
+//   cards/{key}             shared cards. Clients may only get one by its key (no listing, no writes). We build
+//                           each card once per vehicle model, check it against the factory guide by eye and write
+//                           it with admin access, so nobody can plant a card that marks an add-on as scheduled.
+//   users/{uid}/cards/{key} a card the user's own app built for a car we have not seeded. Owner only (anonymous
+//                           Auth), strict schema, can never claim to be verified.
+// key = {make}_{model}_{year}_{mileage}; year and mileage in the document must equal the key.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isCardKey(key) {
+      return key.matches('^[a-z0-9-]{1,40}_[a-z0-9-]{1,60}_(19|20)[0-9]{2}_[0-9]{1,7}$');
+    }
+
+    // created_at (ms) within a day of the server time.
+    function recent(ms) {
+      return ms is int && ms > request.time.toMillis() - 86400000 && ms < request.time.toMillis() + 86400000;
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validUserCard(key, data) {
+      let parts = key.split('_');
+      return data.keys().hasOnly(['card_json', 'make', 'model', 'year', 'mileage', 'card_model', 'card_version', 'verified', 'created_at'])
+        && data.keys().hasAll(['card_json', 'make', 'model', 'year', 'mileage', 'card_model', 'card_version', 'verified', 'created_at'])
+        && data.card_json is string && data.card_json.size() > 0 && data.card_json.size() <= 24000
+        && data.make is string && data.make.size() >= 1 && data.make.size() <= 60
+        && data.model is string && data.model.size() >= 1 && data.model.size() <= 80
+        && data.year is int && data.year == int(parts[2])
+        && data.mileage is int && data.mileage == int(parts[3])
+        && data.card_model is string && data.card_model.size() >= 1 && data.card_model.size() <= 64
+        && data.card_version is int && data.card_version >= 1 && data.card_version <= 100
+        && data.verified == false
+        && recent(data.created_at);
+    }
+
+    match /cards/{key} {
+      allow get: if isCardKey(key);
+      allow list, create, update, delete: if false;
+    }
+
+    match /users/{uid}/cards/{key} {
+      allow get, delete: if isOwner(uid);
+      allow list: if false;
+      allow create, update: if isOwner(uid) && isCardKey(key) && validUserCard(key, request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
