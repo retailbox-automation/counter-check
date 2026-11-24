@@ -12,7 +12,7 @@ implementations are checked against one set of answers.
 | `prices.json` | Price tokens → integer cents + flag; seven noisy tokens are real Apple Vision output | Hand-written |
 | `sheets-totals.json` | 6 sheets with their printed menu total, plus tampered copies (price without its point, lost cents, total +$99.99, no total) | Sheets of the measurement; tampered cases computed by hand |
 | `vision/*.json` | Apple Vision observations of 5 sheet photos and the rows the measured grouping builds from them | Measured grouping code |
-| `sheets-h2.json` | 25 more sheets (300 lines) with printed totals in integer cents; the last one is a tampered copy, printed total $99.99 too high | A second, independent fixture set prepared by another lane; cross-checked against the measurement data (300/300 lines, 25/25 totals) |
+| `sheets-h2.json` | 25 more sheets (300 lines) with printed totals in integer cents; the last one is a tampered copy, printed total $99.99 too high | A second fixture set prepared separately; cross-checked against the measurement data (300/300 lines, 25/25 totals) |
 | `route-cases.json` | Route H2 cases: device answers, cloud answers, offline, errors | Hand-written from the route definition |
 | `privacy.json` | Header lines that must never be sent, redaction of VIN / e-mail / phone | Hand-written; every name and number is made up |
 | `ui-text.json` | Texts the screens show | Product text |
