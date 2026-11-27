@@ -12,6 +12,7 @@
 #   CC_UI_PAUSE=<s>          pause between steps for the recording (default 0.8)
 #   CC_SHEET_IMAGE           image to put into the simulator's Photos first (default: the sample sheet)
 #   CC_BUILD=1               build for testing first
+#   CC_UI_VEHICLE=<text>     pick that car in the menu first (e.g. RAV4)
 #   CC_UI_TEST=<name>        test method (default testWalkthrough; testUnpricedSheet for a sheet without line prices)
 set -euo pipefail
 UDID="${1:?simulator udid}"; OUT="${2:?output dir}"
@@ -30,7 +31,8 @@ xcrun simctl ui "$UDID" appearance dark || true
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 xcrun simctl addmedia "$UDID" "${CC_SHEET_IMAGE:-$HERE/CounterCheck/Resources/sample-sheet-lexus_rx-350_2024_20000.jpg}"
 XCTESTRUN=$(ls "$DD"/Build/Products/CounterCheck_*.xctestrun | head -1)
-export TEST_RUNNER_CC_UI_CLOUD="${CC_UI_CLOUD:-0}" TEST_RUNNER_CC_UI_SAMPLE="${CC_UI_SAMPLE:-0}" TEST_RUNNER_CC_UI_PAUSE="${CC_UI_PAUSE:-0.8}"
+export TEST_RUNNER_CC_UI_CLOUD="${CC_UI_CLOUD:-0}" TEST_RUNNER_CC_UI_SAMPLE="${CC_UI_SAMPLE:-0}" TEST_RUNNER_CC_UI_PAUSE="${CC_UI_PAUSE:-0.8}" \
+  TEST_RUNNER_CC_UI_VEHICLE="${CC_UI_VEHICLE:-}"
 if [ -n "${CC_APPCHECK_TOKEN_FILE:-}" ]; then export TEST_RUNNER_FIRAAppCheckDebugToken="$(cat "$CC_APPCHECK_TOKEN_FILE")"; fi
 xcrun simctl spawn "$UDID" log stream --level info --style compact \
   --predicate 'subsystem == "com.retailbox.countercheck"' > "$OUT/app-log.txt" 2>&1 &

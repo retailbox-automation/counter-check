@@ -10,6 +10,8 @@ final class WalkthroughUITests: XCTestCase {
     var pause: TimeInterval { TimeInterval(ProcessInfo.processInfo.environment["CC_UI_PAUSE"] ?? "") ?? 0.8 }
     var sendCloud: Bool { ProcessInfo.processInfo.environment["CC_UI_CLOUD"] == "1" }
     var useSample: Bool { ProcessInfo.processInfo.environment["CC_UI_SAMPLE"] == "1" }
+    /// Pick another car from the menu first (part of its title, e.g. "RAV4").
+    var vehicle: String? { ProcessInfo.processInfo.environment["CC_UI_VEHICLE"].flatMap { $0.isEmpty ? nil : $0 } }
 
     func beat(_ k: Double = 1) { Thread.sleep(forTimeInterval: pause * k) }
 
@@ -27,6 +29,16 @@ final class WalkthroughUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Counter Check"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.descendants(matching: .any)["card.ready"].waitForExistence(timeout: 30), "schedule card did not load")
         beat(2)
+        if let vehicle {
+            app.buttons["vehicle.menu"].tap()
+            beat()
+            let item = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", vehicle)).firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 5), "no \(vehicle) in the car menu")
+            item.tap()
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", vehicle)).firstMatch.waitForExistence(timeout: 10))
+            XCTAssertTrue(app.descendants(matching: .any)["card.ready"].waitForExistence(timeout: 30), "card for \(vehicle) did not load")
+            beat(2)
+        }
 
         // 2. a photo of the sheet
         if useSample {
