@@ -54,11 +54,12 @@ targets:
       - name: Copy Firebase config from outside the repo
         basedOnDependencyAnalysis: false
         script: |
-          if [ -n "${CC_FIREBASE_PLIST}" ] && [ -f "${CC_FIREBASE_PLIST}" ]; then
-            cp "${CC_FIREBASE_PLIST}" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist"
+          # $VAR without braces: XcodeGen would otherwise put the value from the generating shell into the project file
+          if [ -n "$CC_FIREBASE_PLIST" ] && [ -f "$CC_FIREBASE_PLIST" ]; then
+            cp "$CC_FIREBASE_PLIST" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist"
             echo "Firebase config copied into the app bundle"
           else
-            rm -f "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist"
+            rm -f "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist"
             echo "No Firebase config (CC_FIREBASE_PLIST not set): on-device only, sample card from the bundle"
           fi
   CounterCheckTests:

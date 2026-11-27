@@ -332,7 +332,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ -n \"${CC_FIREBASE_PLIST}\" ] && [ -f \"${CC_FIREBASE_PLIST}\" ]; then\n  cp \"${CC_FIREBASE_PLIST}\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  echo \"Firebase config copied into the app bundle\"\nelse\n  rm -f \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  echo \"No Firebase config (CC_FIREBASE_PLIST not set): on-device only, sample card from the bundle\"\nfi\n";
+			shellScript = "# $VAR without braces: XcodeGen would otherwise put the value from the generating shell into the project file\nif [ -n \"$CC_FIREBASE_PLIST\" ] && [ -f \"$CC_FIREBASE_PLIST\" ]; then\n  cp \"$CC_FIREBASE_PLIST\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist\"\n  echo \"Firebase config copied into the app bundle\"\nelse\n  rm -f \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist\"\n  echo \"No Firebase config (CC_FIREBASE_PLIST not set): on-device only, sample card from the bundle\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

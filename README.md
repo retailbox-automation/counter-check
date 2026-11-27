@@ -28,8 +28,10 @@ silicon; we have not measured the app on an iPhone.
 macOS 27, Xcode 27.2 with the iOS 27.2 simulator runtime, and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 (`brew install xcodegen`). The app targets iOS 26 and uses Firebase Apple SDK 12.19.3 (Swift Package Manager fetches it).
 
-**1. Build and run without Firebase (fastest look).** The app then runs the strict code and Apple Foundation Models on
-the device only, with the sample schedule card shipped in the app; there is no cloud step.
+**1. Build and run without Firebase (fastest look).** The app uses the sample schedule card shipped with it. In that
+build the app runs the strict code and calls Apple Foundation Models directly, not through Firebase AI Logic, and there is no
+cloud step. The Firebase AI Logic path (`.systemModel()` on the device and Gemini in the cloud) needs your own Firebase
+project — step 2.
 
 ```bash
 cd ios/CounterCheckApp
@@ -41,8 +43,8 @@ In the app tap **Try the sample sheet**, or put a photo of a sheet into the simu
 (`xcrun simctl addmedia booted ios/CounterCheckApp/CounterCheck/Resources/sample-sheet-lexus_rx-350_2024_20000.jpg`) and tap
 **Choose a photo of the sheet**.
 
-**2. With your own Firebase project (the full hybrid, with the cloud step).** No Firebase config or key is in this
-repository; use your own project:
+**2. With your own Firebase project (the full hybrid through Firebase AI Logic, with the cloud step).** No Firebase
+config or key is in this repository; use your own project:
 
 1. Create a Firebase project. Add an iOS app with bundle id `com.retailbox.countercheck` (or change
    `PRODUCT_BUNDLE_IDENTIFIER` in `ios/CounterCheckApp/project.yml`) and download its `GoogleService-Info.plist` to a
@@ -94,8 +96,7 @@ In a synthetic test of 1,152 add-on and repair lines the app called none of them
 bound 0.33 %); the cloud step was replayed from recorded answers and spot-checked live. Of the lines that really were
 on the factory schedule, the app found 77 %.
 
-Not measured yet: real phone photos (glare, folds, handwriting); speed on an iPhone; the on-device route in Chrome; a
-second labeller.
+Not measured yet: real phone photos (glare, folds, handwriting); speed on an iPhone; a second labeller.
 
 ## How AI was used
 
@@ -142,7 +143,7 @@ This project builds on two of our earlier hackathon projects:
   Reused here: about a quarter of the synthetic sheet-line names in `shared/fixtures` (33 service names from its menu
   set), and the way the measurement rendered and degraded synthetic sheets and called Apple Vision (the Vision
   observations in `shared/fixtures/vision` were produced with that helper). No Menu Line Check code is in this repository.
-- **Line by Line** (PayPal hackathon, November 2026) — the same "sheet → lines" domain. No code or data from it is in
+- **Line by Line** (PayPal AI Hackathon, November 2026) — the same "sheet → lines" domain. No code or data from it is in
   this repository.
 
 New in this project: the comparison with the factory maintenance schedule (schedule cards, the strict matcher, the
