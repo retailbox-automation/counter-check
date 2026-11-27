@@ -64,6 +64,18 @@ private func line(_ id: String, _ text: String, _ price: String) -> SheetLine { 
         #expect(!q.joined().contains("can you do only"))
     }
 
+    @Test func suspectedShiftWarnsAndIsNotFilledFromTheTotal() throws {
+        let c = try card()
+        // the first price was lost and the others slid up one line: the last line has no price
+        let lines = [line("l00", "Rotate tires", "$105.00"), line("l01", "Brake inspection w/ clean", "$139.00"),
+                     line("l02", "Brake fluid flush", "$88.00"), line("l03", "Engine restoration", "")]
+        let v = lines.map { LineVerdict(lineId: $0.lineId, label: .addOn, source: .device) }
+        let s = SheetScreen(lines: lines, verdicts: v, card: c, printedTotal: "$364.50")
+        #expect(s.shiftSuspected)
+        #expect(s.groups.first?.rows.last?.cents == nil)   // not filled with $32.50 from the total
+        #expect(s.totalCents == 33200)
+    }
+
     @Test func questionsSkipScheduledLinesAndFlagMismatch() throws {
         let c = try card()
         let lines = [line("l00", "Tire rotation", "$39.95"), line("l01", "Engine air treatment", "$89.95"),

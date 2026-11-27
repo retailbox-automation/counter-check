@@ -55,7 +55,10 @@ struct ResultView: View {
                 Text("Sheet total").font(.system(size: 22, weight: .bold))
                 Text(Price.format(s.totalCents)).font(.system(size: 22, weight: .bold)).accessibilityIdentifier("total.sheet")
             }
-            Text(totalCheckText(s.totals)).font(.system(size: 13)).foregroundStyle(s.totals.check == .mismatch ? Theme.tint(.unknown).ink : Theme.inkSubSub)
+            Text(s.shiftSuspected ? "A price may have moved to the next line on this photo. Check each price against the sheet."
+                 : totalCheckText(s.totals))
+                .font(.system(size: 13))
+                .foregroundStyle(s.totals.check == .mismatch || s.shiftSuspected ? Theme.tint(.unknown).ink : Theme.inkSubSub)
                 .accessibilityIdentifier("total.check")
             ForEach(s.groups) { g in
                 let t = Theme.tint(g.label)

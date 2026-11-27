@@ -89,6 +89,20 @@ import Testing
         #expect(Rows.printedTotal(obs) == "$107.00")
     }
 
+    /// The sheet whose prices slid by one line (s2) is flagged; sheets read correctly are not.
+    @Test func priceShiftIsSuspectedOnTheShiftedSheetOnly() throws {
+        func lines(_ name: String) throws -> [SheetLine] {
+            Rows.sheetLines(Rows.rows(Rows.measurementOrder(try observations(name)), prices: .strict))
+        }
+        #expect(Rows.priceShiftSuspected(try lines("main-lexus_rx350_2024_20000_s2")))
+        for name in ["main-lexus_rx350_2024_20000_s0", "main-subaru_all_2024_24000_s1", "main-toyota_rav4_2024_30000_s2",
+                     "heldout-subaru_all_2024_30000_s1"] {
+            #expect(!Rows.priceShiftSuspected(try lines(name)), "\(name)")
+        }
+        let few = [SheetLine(lineId: "a", text: "x", priceToken: ""), SheetLine(lineId: "b", text: "y", priceToken: "$1.00")]
+        #expect(!Rows.priceShiftSuspected(few))
+    }
+
     @Test func measurementOrderIsLeftToRightAndStable() {
         let obs = [Rows.Observation(text: "b", x: 0.5, y: 0.1, conf: 1), Rows.Observation(text: "a", x: 0.1, y: 0.2, conf: 1),
                    Rows.Observation(text: "c", x: 0.5, y: 0.3, conf: 1)]

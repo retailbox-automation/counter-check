@@ -110,7 +110,10 @@ The route between them — strict code first, then the on-device model, then the
 
 ## Known limitations
 
-- A price printed on the wrong line by OCR (shifted by one row) keeps the same sum, so the totals check cannot see it.
+- A price read onto the wrong line (every price shifted by one row) keeps the same sum, so the totals check cannot see
+  it. The app warns when exactly one line at the top or the bottom has no price — the usual sign of such a shift — and
+  then does not fill that line from the printed total; it never moves a price, and the warning can also appear when
+  nothing moved.
 - The strict code reads a sheet's wording literally; a dealer wording it does not know goes to the on-device model,
   which keeps some due services as "repair or fee" (they still show up, just not as scheduled).
 - Header lines are recognised by labels ("Customer:", "VIN", "RO #" …); a name printed in the price column without a

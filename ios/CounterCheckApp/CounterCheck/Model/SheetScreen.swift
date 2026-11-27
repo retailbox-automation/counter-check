@@ -42,6 +42,9 @@ struct SheetScreen {
     var totalCents: Int
     var totals: Totals.Result
     var unknownCount: Int
+    /// One price may have slid onto the next line (see Rows.priceShiftSuspected): warn, and do not fill the line
+    /// without a price from the printed total (under a shift that would give it a neighbour's price).
+    var shiftSuspected: Bool
 
     static let order: [Label] = [.onSchedule, .addOn, .repairOrFee, .unknown]
 
@@ -51,7 +54,10 @@ struct SheetScreen {
         let shown = lines.filter { byId[$0.lineId] != nil }
         let summary = SheetSummary(lines: shown, verdicts: verdicts, printedTotal: printedTotal)
         totals = summary.totals
-        let fixes = Dictionary(summary.totals.fixes.map { ($0.lineId, $0) }, uniquingKeysWith: { a, _ in a })
+        let shift = Rows.priceShiftSuspected(shown)
+        shiftSuspected = shift
+        let fixes = Dictionary(summary.totals.fixes.filter { !(shift && $0.reason == .filledFromTotal) }.map { ($0.lineId, $0) },
+                               uniquingKeysWith: { a, _ in a })
         var rows: [Row] = []
         for l in shown {
             let v = byId[l.lineId]!

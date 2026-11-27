@@ -45,6 +45,16 @@ extension Rows {
         return rows.filter { $0.y > total.y - 0.02 }
     }
 
+    /// A price may have slid onto the next line: exactly one line has no price at all and it is the first or the last
+    /// line, so the other prices may each sit one line off. The sum stays the same, so the totals check cannot see it.
+    /// On the 128 sheets of the core measurement this flags the one sheet that really had shifted prices, and two
+    /// sheets that had not — so it only warns; it never moves a price.
+    public static func priceShiftSuspected(_ lines: [SheetLine]) -> Bool {
+        guard lines.count >= 4 else { return false }
+        let unpriced = lines.indices.filter { lines[$0].priceFlag == .missing }
+        return unpriced.count == 1 && (unpriced[0] == 0 || unpriced[0] == lines.count - 1)
+    }
+
     /// Vision observations in the order the measured grouping expects (left to right, as the measurement helper
     /// sorted them before grouping).
     public static func measurementOrder(_ observations: [Observation]) -> [Observation] {
