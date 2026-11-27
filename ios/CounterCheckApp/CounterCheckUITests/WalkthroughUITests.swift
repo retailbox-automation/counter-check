@@ -1,0 +1,99 @@
+import XCTest
+
+/// The demo walkthrough, tap by tap, as a person would do it (recorded with `simctl io recordVideo` and
+/// `-CCShowTouches YES`): car → schedule card → photo of the sheet from Photos → lines checked on the phone →
+/// screen B → "Ask the cloud" (what leaves the phone) → send → questions for the service advisor.
+/// Env: CC_UI_CLOUD=1 actually sends the cloud request (counts against the free Gemini quota), CC_UI_PAUSE=<s>
+/// adds a pause after each step for the recording, CC_UI_SAMPLE=1 uses the sample sheet button instead of Photos.
+@MainActor
+final class WalkthroughUITests: XCTestCase {
+    var pause: TimeInterval { TimeInterval(ProcessInfo.processInfo.environment["CC_UI_PAUSE"] ?? "") ?? 0.8 }
+    var sendCloud: Bool { ProcessInfo.processInfo.environment["CC_UI_CLOUD"] == "1" }
+    var useSample: Bool { ProcessInfo.processInfo.environment["CC_UI_SAMPLE"] == "1" }
+
+    func beat(_ k: Double = 1) { Thread.sleep(forTimeInterval: pause * k) }
+
+    func testWalkthrough() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-CCShowTouches", "YES", "-CCFirestoreCheck", "YES"]
+        // App Check debug token for the simulator: given to the test runner as TEST_RUNNER_FIRAAppCheckDebugToken
+        // (kept outside the repo), handed to the app process here.
+        if let t = ProcessInfo.processInfo.environment["FIRAAppCheckDebugToken"], !t.isEmpty {
+            app.launchEnvironment["FIRAAppCheckDebugToken"] = t
+        }
+        app.launch()
+
+        // 1. the schedule card for the car (Firestore with App Check)
+        XCTAssertTrue(app.staticTexts["Counter Check"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.descendants(matching: .any)["card.ready"].waitForExistence(timeout: 30), "schedule card did not load")
+        beat(2)
+
+        // 2. a photo of the sheet
+        if useSample {
+            app.buttons["vehicle.sample"].tap()
+        } else {
+            app.buttons["vehicle.pickPhoto"].tap()
+            beat(1.5)
+            // the system photo picker: photos are images labelled "Photo, <date>"
+            // the newest photo (the sheet added for this run) is the last one in the grid
+            let photos = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
+            if !photos.firstMatch.waitForExistence(timeout: 15) {
+                print("PICKER-HIERARCHY-BEGIN\n\(app.debugDescription)\nPICKER-HIERARCHY-END")
+                XCTFail("Photos picker did not show the sheet")
+                return
+            }
+            let all = photos.allElementsBoundByIndex
+            let photo = all.max { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) } ?? photos.firstMatch
+            print("PICKER: \(all.count) photos, picking label=\(photo.label)")
+            beat()
+            photo.tap()
+        }
+
+        // 3. read and checked on the phone → screen B
+        if !app.descendants(matching: .any)["result.screen"].waitForExistence(timeout: 180) {
+            print("RESULT-HIERARCHY-BEGIN\n\(app.debugDescription)\nRESULT-HIERARCHY-END")
+            XCTFail("sheet was not checked")
+            return
+        }
+        XCTAssertTrue(app.descendants(matching: .any)["total.sheet"].exists)
+        beat(3)
+        let scroll = app.scrollViews.firstMatch
+        scroll.swipeUp(velocity: .slow)
+        beat(2)
+
+        // 4. "Ask the cloud": what leaves the phone
+        let ask = app.buttons["result.askCloud"]
+        if ask.waitForExistence(timeout: 5) {
+            if !ask.isHittable { scroll.swipeUp(velocity: .slow) }
+            ask.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["cloud.lines"].waitForExistence(timeout: 10))
+            beat(2.5)
+            app.buttons["cloud.showPrompt"].tap()
+            beat(1.5)
+            app.scrollViews.firstMatch.swipeUp(velocity: .slow)
+            beat(2)
+            if sendCloud {
+                let send = app.buttons["cloud.send"]
+                if !send.isHittable { app.scrollViews.firstMatch.swipeUp() }
+                send.tap()
+                let badge = app.descendants(matching: .any)["badge.network"]
+                let sent = NSPredicate(format: "label CONTAINS 'bytes sent' AND NOT (label CONTAINS ' 0 bytes')")
+                let e = XCTNSPredicateExpectation(predicate: sent, object: badge)
+                XCTAssertEqual(XCTWaiter().wait(for: [e], timeout: 90), .completed, "the cloud did not answer")
+                beat(3)
+            } else {
+                app.buttons["cloud.cancel"].tap()
+                beat()
+            }
+        }
+
+        // 5. questions for the service advisor
+        let q = app.buttons["result.questions"]
+        for _ in 0..<4 where !q.isHittable { scroll.swipeUp(velocity: .slow) }
+        q.tap()
+        XCTAssertTrue(app.staticTexts.matching(identifier: "question.0").firstMatch.waitForExistence(timeout: 10))
+        beat(3)
+        app.buttons["questions.done"].tap()
+        beat()
+    }
+}

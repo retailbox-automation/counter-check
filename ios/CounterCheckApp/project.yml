@@ -1,0 +1,102 @@
+# XcodeGen spec (xcodegen 2.48): `cd ios/CounterCheckApp && xcodegen generate` writes CounterCheck.xcodeproj.
+# The Firebase config is not in the repo: pass CC_FIREBASE_PLIST=<path to GoogleService-Info.plist> to xcodebuild and
+# the build copies it into the app bundle. Without it the app runs the strict code and Apple Foundation Models on the
+# device only (sample schedule card from the bundle, no cloud step).
+name: CounterCheck
+options:
+  bundleIdPrefix: com.retailbox
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_STRICT_CONCURRENCY: complete
+packages:
+  CounterCheckCore:
+    path: ../CounterCheckCore
+  CCFirebase:
+    path: ../CCFirebase
+targets:
+  CounterCheck:
+    type: application
+    platform: iOS
+    sources:
+      - path: CounterCheck
+    dependencies:
+      - package: CounterCheckCore
+        product: CCCore
+      - package: CounterCheckCore
+        product: CCDevice
+      - package: CCFirebase
+        product: CCFirebase
+    info:
+      path: CounterCheck/Info.plist
+      properties:
+        CFBundleDisplayName: Counter Check
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        NSPhotoLibraryUsageDescription: Counter Check reads the photo of a service sheet you pick. The photo stays on this iPhone.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.retailbox.countercheck
+        PRODUCT_NAME: CounterCheck
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+    postCompileScripts:
+      - name: Copy Firebase config from outside the repo
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ -n "${CC_FIREBASE_PLIST}" ] && [ -f "${CC_FIREBASE_PLIST}" ]; then
+            cp "${CC_FIREBASE_PLIST}" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist"
+            echo "Firebase config copied into the app bundle"
+          else
+            rm -f "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist"
+            echo "No Firebase config (CC_FIREBASE_PLIST not set): on-device only, sample card from the bundle"
+          fi
+  CounterCheckTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CounterCheckTests
+    dependencies:
+      - target: CounterCheck
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.retailbox.countercheck.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/CounterCheck.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CounterCheck"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  CounterCheckUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CounterCheckUITests
+    dependencies:
+      - target: CounterCheck
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.retailbox.countercheck.uitests
+        TEST_TARGET_NAME: CounterCheck
+schemes:
+  CounterCheck:
+    build:
+      targets:
+        CounterCheck: all
+        CounterCheckTests: [test]
+        CounterCheckUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - CounterCheckTests
+        - CounterCheckUITests
+    run:
+      config: Debug

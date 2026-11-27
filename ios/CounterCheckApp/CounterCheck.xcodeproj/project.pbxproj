@@ -1,0 +1,684 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		092DF319A195F0117E8C7782 /* SheetReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 864C15BAEE7015D105A3EDE0 /* SheetReader.swift */; };
+		0BBD3019738AF79D82825785 /* card-lexus_rx-350_2024_20000.json in Resources */ = {isa = PBXBuildFile; fileRef = 0388853CC79D87B41CF6473A /* card-lexus_rx-350_2024_20000.json */; };
+		136C5B0628E600953B688858 /* CCDevice in Frameworks */ = {isa = PBXBuildFile; productRef = 50EEA265BCD4F73567DD57A7 /* CCDevice */; };
+		1FB54D2E5895792276E5D839 /* WalkthroughUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110D48C23908A109DC85F829 /* WalkthroughUITests.swift */; };
+		29F9CC9E5ED92F957EAE6DF8 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F292E62FC245AD5EBAACA236 /* ResultView.swift */; };
+		37F92AD39F7855D090FBA867 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66FD45580DB229198F3B10AB /* AppModel.swift */; };
+		3BCE774AA0AF31F7FF4FF841 /* CCFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = 55C40A5652CA0395AF5EB427 /* CCFirebase */; };
+		3CF00900E1C3B37EC5F28E5B /* sample-sheet-lexus-20k.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 751ED1E69A9CE4F6E13121A0 /* sample-sheet-lexus-20k.jpg */; };
+		4C4C1A920ECD0FAD2CD6C941 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C42436B11F67AA750691EE /* Engine.swift */; };
+		567E645D6C0F5242452AABE7 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D406EB41AD38F0FA21245E /* Theme.swift */; };
+		5D7A70C62C18F4A7622054F4 /* SheetScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7562EE305DAFE2BAFB89B05 /* SheetScreen.swift */; };
+		6802679AB6F3E0364D2EBD21 /* CardSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27EB11DCC044E8AC93A95187 /* CardSource.swift */; };
+		68CBF3B932238247571D8258 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 468408B54ADDCEA4711830F0 /* RootView.swift */; };
+		6F47A8666BB37A1C5223AE88 /* AppBoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56F1348514A546923B565829 /* AppBoot.swift */; };
+		8A001C46C44CE8A43CAA0065 /* CounterCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7692B0C317EAC34CB11BD9FB /* CounterCheckApp.swift */; };
+		96001A5DE922D2D2D02156A3 /* SheetScreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B3079DA7326B4A830AA1EBA /* SheetScreenTests.swift */; };
+		A5005612F9997F94DBF0F8FA /* TouchIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B14A416C86D784A53AF23A /* TouchIndicator.swift */; };
+		C049684A9067461936B170B1 /* ReadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB539ED4B4AE6ABBDBF68474 /* ReadingView.swift */; };
+		C0FCD97E505D17DBEC6D2E4D /* CloudSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A4D41691A0B725B0E3E7B59 /* CloudSheet.swift */; };
+		C18EFA2FC321E423CC95E56F /* CCCore in Frameworks */ = {isa = PBXBuildFile; productRef = 910A0863756D223D82F07C0B /* CCCore */; };
+		E7B17AE378184857222652BC /* VehicleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BE1404492C0389A73A8331 /* VehicleView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		88CF304F57B49693361CAD10 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0AACCB8E34C4414FD5537CA3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3D3790F381C21087BA86CB0B;
+			remoteInfo = CounterCheck;
+		};
+		D383294E641424CC153ECC66 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0AACCB8E34C4414FD5537CA3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3D3790F381C21087BA86CB0B;
+			remoteInfo = CounterCheck;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0388853CC79D87B41CF6473A /* card-lexus_rx-350_2024_20000.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "card-lexus_rx-350_2024_20000.json"; sourceTree = "<group>"; };
+		05C42436B11F67AA750691EE /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		0A4D41691A0B725B0E3E7B59 /* CloudSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSheet.swift; sourceTree = "<group>"; };
+		110D48C23908A109DC85F829 /* WalkthroughUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkthroughUITests.swift; sourceTree = "<group>"; };
+		27EB11DCC044E8AC93A95187 /* CardSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSource.swift; sourceTree = "<group>"; };
+		468408B54ADDCEA4711830F0 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4894ED4C51E99EC1A14B8949 /* CounterCheckTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CounterCheckTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		56F1348514A546923B565829 /* AppBoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBoot.swift; sourceTree = "<group>"; };
+		66FD45580DB229198F3B10AB /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		751ED1E69A9CE4F6E13121A0 /* sample-sheet-lexus-20k.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "sample-sheet-lexus-20k.jpg"; sourceTree = "<group>"; };
+		7692B0C317EAC34CB11BD9FB /* CounterCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CounterCheckApp.swift; sourceTree = "<group>"; };
+		83B14A416C86D784A53AF23A /* TouchIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchIndicator.swift; sourceTree = "<group>"; };
+		84BE1404492C0389A73A8331 /* VehicleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleView.swift; sourceTree = "<group>"; };
+		864C15BAEE7015D105A3EDE0 /* SheetReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetReader.swift; sourceTree = "<group>"; };
+		8A2DC5F5824FEB8C3E7E3B62 /* CounterCheck.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CounterCheck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D195A19988903B1426598E3 /* CounterCheckCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CounterCheckCore; path = ../CounterCheckCore; sourceTree = SOURCE_ROOT; };
+		9B3079DA7326B4A830AA1EBA /* SheetScreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetScreenTests.swift; sourceTree = "<group>"; };
+		A7D406EB41AD38F0FA21245E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		BB539ED4B4AE6ABBDBF68474 /* ReadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingView.swift; sourceTree = "<group>"; };
+		CC2333FE144706378224DF99 /* CCFirebase */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CCFirebase; path = ../CCFirebase; sourceTree = SOURCE_ROOT; };
+		E7562EE305DAFE2BAFB89B05 /* SheetScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetScreen.swift; sourceTree = "<group>"; };
+		F292E62FC245AD5EBAACA236 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		F3D9504F8817E4321328C0C2 /* CounterCheckUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CounterCheckUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB38A429CDA3CF412AD142DA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9F38A30E570F585C87F986C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C18EFA2FC321E423CC95E56F /* CCCore in Frameworks */,
+				136C5B0628E600953B688858 /* CCDevice in Frameworks */,
+				3BCE774AA0AF31F7FF4FF841 /* CCFirebase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2D683F2E002050755F3FDF30 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				56F1348514A546923B565829 /* AppBoot.swift */,
+				7692B0C317EAC34CB11BD9FB /* CounterCheckApp.swift */,
+				83B14A416C86D784A53AF23A /* TouchIndicator.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		4EB8C6C8ADABDF92E78D42E4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8A2DC5F5824FEB8C3E7E3B62 /* CounterCheck.app */,
+				4894ED4C51E99EC1A14B8949 /* CounterCheckTests.xctest */,
+				F3D9504F8817E4321328C0C2 /* CounterCheckUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		51215CC5D54B9A3D49AA66D3 /* CounterCheckTests */ = {
+			isa = PBXGroup;
+			children = (
+				9B3079DA7326B4A830AA1EBA /* SheetScreenTests.swift */,
+			);
+			path = CounterCheckTests;
+			sourceTree = "<group>";
+		};
+		651AFF6A1AA9CEEE86B00430 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0A4D41691A0B725B0E3E7B59 /* CloudSheet.swift */,
+				BB539ED4B4AE6ABBDBF68474 /* ReadingView.swift */,
+				F292E62FC245AD5EBAACA236 /* ResultView.swift */,
+				468408B54ADDCEA4711830F0 /* RootView.swift */,
+				A7D406EB41AD38F0FA21245E /* Theme.swift */,
+				84BE1404492C0389A73A8331 /* VehicleView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		789E59FBE498D56B5556A309 = {
+			isa = PBXGroup;
+			children = (
+				B597DD94F38E6C79F5A05D28 /* CounterCheck */,
+				51215CC5D54B9A3D49AA66D3 /* CounterCheckTests */,
+				95756E7CD69A24AF8143BC41 /* CounterCheckUITests */,
+				A456A0145B8D899A01C0CBE2 /* Packages */,
+				4EB8C6C8ADABDF92E78D42E4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		95756E7CD69A24AF8143BC41 /* CounterCheckUITests */ = {
+			isa = PBXGroup;
+			children = (
+				110D48C23908A109DC85F829 /* WalkthroughUITests.swift */,
+			);
+			path = CounterCheckUITests;
+			sourceTree = "<group>";
+		};
+		A456A0145B8D899A01C0CBE2 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				CC2333FE144706378224DF99 /* CCFirebase */,
+				8D195A19988903B1426598E3 /* CounterCheckCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		B597DD94F38E6C79F5A05D28 /* CounterCheck */ = {
+			isa = PBXGroup;
+			children = (
+				FB38A429CDA3CF412AD142DA /* Info.plist */,
+				2D683F2E002050755F3FDF30 /* App */,
+				F8A5A3EA6600EB1227B30D88 /* Model */,
+				EFE7898EF43FE9937C6B98FA /* Resources */,
+				651AFF6A1AA9CEEE86B00430 /* Views */,
+			);
+			path = CounterCheck;
+			sourceTree = "<group>";
+		};
+		EFE7898EF43FE9937C6B98FA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0388853CC79D87B41CF6473A /* card-lexus_rx-350_2024_20000.json */,
+				751ED1E69A9CE4F6E13121A0 /* sample-sheet-lexus-20k.jpg */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F8A5A3EA6600EB1227B30D88 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				66FD45580DB229198F3B10AB /* AppModel.swift */,
+				27EB11DCC044E8AC93A95187 /* CardSource.swift */,
+				05C42436B11F67AA750691EE /* Engine.swift */,
+				864C15BAEE7015D105A3EDE0 /* SheetReader.swift */,
+				E7562EE305DAFE2BAFB89B05 /* SheetScreen.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3D3790F381C21087BA86CB0B /* CounterCheck */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94AAFF166488592650C07C9E /* Build configuration list for PBXNativeTarget "CounterCheck" */;
+			buildPhases = (
+				FB359614C9A20AEDA2A2A8AA /* Sources */,
+				BAA360A2D936EEFAF47AAA04 /* Copy Firebase config from outside the repo */,
+				9DF2B74EAA7FA06C1E458FE1 /* Resources */,
+				9F38A30E570F585C87F986C5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CounterCheck;
+			packageProductDependencies = (
+				910A0863756D223D82F07C0B /* CCCore */,
+				50EEA265BCD4F73567DD57A7 /* CCDevice */,
+				55C40A5652CA0395AF5EB427 /* CCFirebase */,
+			);
+			productName = CounterCheck;
+			productReference = 8A2DC5F5824FEB8C3E7E3B62 /* CounterCheck.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AC58A2B1BCA730EC57CA247A /* CounterCheckTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2714AC3EFB7352554BBD901D /* Build configuration list for PBXNativeTarget "CounterCheckTests" */;
+			buildPhases = (
+				69880F06F0AF6EA66F0983E3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BED58D32F95EAAEB7540FFA2 /* PBXTargetDependency */,
+			);
+			name = CounterCheckTests;
+			packageProductDependencies = (
+			);
+			productName = CounterCheckTests;
+			productReference = 4894ED4C51E99EC1A14B8949 /* CounterCheckTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D8D571BBF47559347AA733C5 /* CounterCheckUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA7152EF389F2340A644329D /* Build configuration list for PBXNativeTarget "CounterCheckUITests" */;
+			buildPhases = (
+				967CDD113AD553B1DF1DFF1F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				27FAAAE32D59B51E8F910E79 /* PBXTargetDependency */,
+			);
+			name = CounterCheckUITests;
+			packageProductDependencies = (
+			);
+			productName = CounterCheckUITests;
+			productReference = F3D9504F8817E4321328C0C2 /* CounterCheckUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0AACCB8E34C4414FD5537CA3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3D3790F381C21087BA86CB0B = {
+						ProvisioningStyle = Automatic;
+					};
+					D8D571BBF47559347AA733C5 = {
+						TestTargetID = 3D3790F381C21087BA86CB0B;
+					};
+				};
+			};
+			buildConfigurationList = B2F82D1D25E3B1096EEE1FA0 /* Build configuration list for PBXProject "CounterCheck" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 789E59FBE498D56B5556A309;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4AEF6F951ACBE3841348111E /* XCLocalSwiftPackageReference "../CCFirebase" */,
+				02A40F27AF62B01B5D227A9C /* XCLocalSwiftPackageReference "../CounterCheckCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 4EB8C6C8ADABDF92E78D42E4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3D3790F381C21087BA86CB0B /* CounterCheck */,
+				AC58A2B1BCA730EC57CA247A /* CounterCheckTests */,
+				D8D571BBF47559347AA733C5 /* CounterCheckUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9DF2B74EAA7FA06C1E458FE1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BBD3019738AF79D82825785 /* card-lexus_rx-350_2024_20000.json in Resources */,
+				3CF00900E1C3B37EC5F28E5B /* sample-sheet-lexus-20k.jpg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		BAA360A2D936EEFAF47AAA04 /* Copy Firebase config from outside the repo */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Firebase config from outside the repo";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ -n \"<project-root>/docs/firebase/counter-check.GoogleService-Info.plist\" ] && [ -f \"<project-root>/docs/firebase/counter-check.GoogleService-Info.plist\" ]; then\n  cp \"<project-root>/docs/firebase/counter-check.GoogleService-Info.plist\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  echo \"Firebase config copied into the app bundle\"\nelse\n  rm -f \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  echo \"No Firebase config (CC_FIREBASE_PLIST not set): on-device only, sample card from the bundle\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		69880F06F0AF6EA66F0983E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96001A5DE922D2D2D02156A3 /* SheetScreenTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		967CDD113AD553B1DF1DFF1F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FB54D2E5895792276E5D839 /* WalkthroughUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB359614C9A20AEDA2A2A8AA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F47A8666BB37A1C5223AE88 /* AppBoot.swift in Sources */,
+				37F92AD39F7855D090FBA867 /* AppModel.swift in Sources */,
+				6802679AB6F3E0364D2EBD21 /* CardSource.swift in Sources */,
+				C0FCD97E505D17DBEC6D2E4D /* CloudSheet.swift in Sources */,
+				8A001C46C44CE8A43CAA0065 /* CounterCheckApp.swift in Sources */,
+				4C4C1A920ECD0FAD2CD6C941 /* Engine.swift in Sources */,
+				C049684A9067461936B170B1 /* ReadingView.swift in Sources */,
+				29F9CC9E5ED92F957EAE6DF8 /* ResultView.swift in Sources */,
+				68CBF3B932238247571D8258 /* RootView.swift in Sources */,
+				092DF319A195F0117E8C7782 /* SheetReader.swift in Sources */,
+				5D7A70C62C18F4A7622054F4 /* SheetScreen.swift in Sources */,
+				567E645D6C0F5242452AABE7 /* Theme.swift in Sources */,
+				A5005612F9997F94DBF0F8FA /* TouchIndicator.swift in Sources */,
+				E7B17AE378184857222652BC /* VehicleView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		27FAAAE32D59B51E8F910E79 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3D3790F381C21087BA86CB0B /* CounterCheck */;
+			targetProxy = D383294E641424CC153ECC66 /* PBXContainerItemProxy */;
+		};
+		BED58D32F95EAAEB7540FFA2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3D3790F381C21087BA86CB0B /* CounterCheck */;
+			targetProxy = 88CF304F57B49693361CAD10 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1A9AAC3CF54CD06A952712A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3D7EFBAF26EFC68904747C2F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.retailbox.countercheck.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CounterCheck.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CounterCheck";
+			};
+			name = Release;
+		};
+		5CB436A196CE05E26AFD5642 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.retailbox.countercheck.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CounterCheck;
+			};
+			name = Debug;
+		};
+		843D493260751DB829EE1CED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = CounterCheck/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.retailbox.countercheck;
+				PRODUCT_NAME = CounterCheck;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A3AE7468D7C4FAF00D3BEDE6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A476A69F5E065DDFC0CD0F3B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = CounterCheck/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.retailbox.countercheck;
+				PRODUCT_NAME = CounterCheck;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		ECE9A8C40661F4EC7C9E4838 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.retailbox.countercheck.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CounterCheck.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CounterCheck";
+			};
+			name = Debug;
+		};
+		F4EC109C83914A0407ED7AD5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.retailbox.countercheck.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CounterCheck;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2714AC3EFB7352554BBD901D /* Build configuration list for PBXNativeTarget "CounterCheckTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ECE9A8C40661F4EC7C9E4838 /* Debug */,
+				3D7EFBAF26EFC68904747C2F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		94AAFF166488592650C07C9E /* Build configuration list for PBXNativeTarget "CounterCheck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				843D493260751DB829EE1CED /* Debug */,
+				A476A69F5E065DDFC0CD0F3B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B2F82D1D25E3B1096EEE1FA0 /* Build configuration list for PBXProject "CounterCheck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A9AAC3CF54CD06A952712A5 /* Debug */,
+				A3AE7468D7C4FAF00D3BEDE6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CA7152EF389F2340A644329D /* Build configuration list for PBXNativeTarget "CounterCheckUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5CB436A196CE05E26AFD5642 /* Debug */,
+				F4EC109C83914A0407ED7AD5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		02A40F27AF62B01B5D227A9C /* XCLocalSwiftPackageReference "../CounterCheckCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../CounterCheckCore;
+		};
+		4AEF6F951ACBE3841348111E /* XCLocalSwiftPackageReference "../CCFirebase" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../CCFirebase;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		50EEA265BCD4F73567DD57A7 /* CCDevice */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CCDevice;
+		};
+		55C40A5652CA0395AF5EB427 /* CCFirebase */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CCFirebase;
+		};
+		910A0863756D223D82F07C0B /* CCCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CCCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0AACCB8E34C4414FD5537CA3 /* Project object */;
+}
