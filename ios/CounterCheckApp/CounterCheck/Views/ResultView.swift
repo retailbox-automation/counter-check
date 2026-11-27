@@ -110,12 +110,12 @@ struct ResultView: View {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(verbatim: r.priceText).font(.system(size: 16))
                     .foregroundStyle(r.priceNeedsCheck ? Theme.tint(.unknown).ink : Theme.ink)
-                Text(verbatim: "· \(SheetScreen.sourceText(r.source))").font(.system(size: 12)).foregroundStyle(Theme.inkSubSub)
-                    .lineLimit(1)
                 Spacer(minLength: 4)
                 Pill(label: r.label)
             }
-            if let n = r.note { Text(verbatim: n).font(.system(size: 12)).foregroundStyle(Theme.inkSubSub) }
+            Text(verbatim: ([SheetScreen.sourceText(r.source)] + (r.note.map { [$0] } ?? [])).joined(separator: " · "))
+                .font(.system(size: 12)).foregroundStyle(Theme.inkSubSub)
+                .fixedSize(horizontal: false, vertical: true)
             if r.priceNeedsCheck { Text(UIText.priceCheck).font(.system(size: 12)).foregroundStyle(Theme.tint(.unknown).ink) }
         }
         .padding(.vertical, 6)

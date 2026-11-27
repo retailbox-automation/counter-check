@@ -137,9 +137,9 @@ struct SheetScreen {
     /// Who decided, in the words of the screen.
     static func sourceText(_ s: Source) -> String {
         switch s {
-        case .code: "code on this iPhone"
-        case .device: "on-device model"
-        case .cloud: "cloud"
+        case .code: "strict code on this iPhone"
+        case .device: "Apple's on-device model"
+        case .cloud: "Gemini in the cloud"
         case .none: "not checked yet"
         }
     }

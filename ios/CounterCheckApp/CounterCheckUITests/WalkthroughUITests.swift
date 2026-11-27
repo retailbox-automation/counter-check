@@ -35,16 +35,16 @@ final class WalkthroughUITests: XCTestCase {
             app.buttons["vehicle.pickPhoto"].tap()
             beat(1.5)
             // the system photo picker: photos are images labelled "Photo, <date>"
-            // the newest photo (the sheet added for this run) is the last one in the grid
-            let photos = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo'"))
-            if !photos.firstMatch.waitForExistence(timeout: 15) {
+            // the sheet added for this run: a photo from this year (its label has no year: "Photo, November 26, 7:48 PM";
+            // the simulator's sample photos are labelled with older years)
+            let thisYear = NSPredicate(format: "label BEGINSWITH 'Photo, ' AND NOT (label MATCHES %@)", ".*, (19|20)[0-9]{2},.*")
+            let photo = app.images.matching(thisYear).firstMatch
+            if !photo.waitForExistence(timeout: 15) {
                 print("PICKER-HIERARCHY-BEGIN\n\(app.debugDescription)\nPICKER-HIERARCHY-END")
                 XCTFail("Photos picker did not show the sheet")
                 return
             }
-            let all = photos.allElementsBoundByIndex
-            let photo = all.max { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) } ?? photos.firstMatch
-            print("PICKER: \(all.count) photos, picking label=\(photo.label)")
+            print("PICKER: picking label=\(photo.label)")
             beat()
             photo.tap()
         }

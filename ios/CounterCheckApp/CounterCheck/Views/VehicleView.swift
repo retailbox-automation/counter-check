@@ -109,8 +109,11 @@ struct VehicleView: View {
     private var actions: some View {
         VStack(alignment: .leading, spacing: 12) {
             PhotosPicker(selection: $pick, matching: .images) {
-                SwiftUI.Label("Choose a photo of the sheet", systemImage: "photo.on.rectangle")
-                    .frame(maxWidth: .infinity)
+                HStack(spacing: 8) {
+                    Image(systemName: "photo.on.rectangle").accessibilityHidden(true)
+                    Text("Choose a photo of the sheet")
+                }
+                .frame(maxWidth: .infinity)
             }
             .buttonStyle(PrimaryButtonStyle(tint: Theme.tint(.onSchedule).ink))
             .disabled(model.card == nil || loadingPhoto)
