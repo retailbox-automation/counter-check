@@ -83,7 +83,7 @@ no prices and asks the advisor to price them. | Fast, offline, and the sheet (wi
 | Lines the phone could not decide | Cloud, Firebase AI Logic (`gemini-3.5-flash-lite`), when you tap **Ask the cloud** | The app first shows exactly what will be sent — the line texts, the size in bytes and the whole request — then one call for the sheet with the schedule card, the labelling rules and only the undecided lines. The cloud may label such a line "on the factory schedule". | The cloud reads unusual dealer wording better. Header lines (name, VIN, repair order, advisor, phone, e-mail, address) and lines without a price are never sent; a VIN, e-mail or phone number inside a line is masked; the request is checked again just before sending, and the app shows how many bytes left the phone. |
 
 Firebase in the app: AI Logic (both model steps above), App Check (debug provider in development builds; enforced for
-Firestore), Remote Config (model names and switches, defaults in code), Firestore (schedule cards only). Firestore never
+Firebase AI Logic and Firestore — a request without a token is refused), Remote Config (model names and switches, defaults in code), Firestore (schedule cards only). Firestore never
 stores sheet lines, prices, names or VINs.
 
 The TypeScript core (`web/core`) has the same logic for a Web build; the on-device step in Chrome is off
