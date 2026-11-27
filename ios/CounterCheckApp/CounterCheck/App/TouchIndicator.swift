@@ -25,7 +25,9 @@ final class PassthroughWindow: UIWindow {
     private var lastPoint = CGPoint(x: -100, y: -100)
 
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-        // hitTest runs on every touch-down (sometimes twice); draw once per touch, then let the touch pass through
+        // hitTest runs on every touch-down (sometimes twice); draw once per touch, then let the touch pass through.
+        // System menus may hit-test with a point that is not a number: no ring then (a NaN frame would abort the app).
+        guard point.x.isFinite, point.y.isFinite else { return nil }
         let now = Date()
         if now.timeIntervalSince(lastShown) > 0.25 || hypot(point.x - lastPoint.x, point.y - lastPoint.y) > 12 {
             lastShown = now
