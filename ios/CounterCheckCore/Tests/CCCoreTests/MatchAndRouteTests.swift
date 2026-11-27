@@ -58,7 +58,7 @@ struct StrictMatchTests {
         #expect(StrictMatch.match("Brake inspection", card: c) == nil)
         #expect(StrictMatch.match("Courtesy car wash", card: c) == nil)
         // an item named "Inspect brake linings" is one thing, not routine inspections: no MPI aliases for it
-        #expect(StrictMatch.kindAliases(CardItem(name: "Inspect Brake linings and drums", aliases: [], page: 1)).isEmpty)
+        #expect(StrictMatch.kindAliases(CardItem(name: "Inspect brake linings (inspections every 5,000 miles)", aliases: [], page: 1)).isEmpty)
         #expect(!StrictMatch.kindAliases(CardItem(name: "Routine inspections", aliases: [], page: 1)).isEmpty)
     }
 

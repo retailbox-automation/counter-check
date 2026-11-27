@@ -62,7 +62,7 @@ describe("strict card matcher with kind aliases (oil & filter, inspections)", ()
     expect(strictMatch("INSTALL Premium Engine Oil Conditioner", c)).toBeNull();
     expect(strictMatch("Courtesy inspection fee", c)).toBeNull();
     expect(strictMatch("Brake inspection", c)).toBeNull();
-    expect(kindAliases({ name: "Inspect Brake linings and drums" })).toEqual([]);
+    expect(kindAliases({ name: "Inspect brake linings (inspections every 5,000 miles)" })).toEqual([]);
   });
 });
 
