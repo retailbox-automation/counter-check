@@ -46,6 +46,7 @@ final class AppModel {
     var engine: any CheckEngine
     var firebaseConfigured: Bool
     var firestoreCheck = false
+    var debugTotals = false
 
     init(engine: any CheckEngine, firebaseConfigured: Bool) {
         self.engine = engine
@@ -124,6 +125,11 @@ final class AppModel {
     func rebuild() {
         guard let card else { return }
         screen = SheetScreen(lines: lines, verdicts: verdicts, card: card.card, printedTotal: printedTotal)
+        if let s = screen, debugTotals {
+            AppLog.line("CC-TOTAL", ["printed_token": printedTotal ?? "-", "printed_cents": s.totals.printedCents.map { "\($0)" } ?? "-",
+                                     "lines_cents": "\(s.totals.menuCents)", "diff_cents": s.totals.diffCents.map { "\($0)" } ?? "-",
+                                     "check": s.totals.check.rawValue])
+        }
         if let s = screen {
             AppLog.line("CC-SCREEN", Dictionary(uniqueKeysWithValues: SheetScreen.order.map { l in
                 (l.rawValue.lowercased(), "\(s.groups.first { $0.label == l }?.rows.count ?? 0)")

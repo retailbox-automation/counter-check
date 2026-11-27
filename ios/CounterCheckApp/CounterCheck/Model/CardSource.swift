@@ -28,7 +28,7 @@ enum CardOrigin: Equatable {
         switch self {
         case .firestore: "Firestore, with App Check"
         case .savedOnPhone: "saved on this iPhone (offline)"
-        case .bundledSample: "sample in the app (no Firebase config)"
+        case .bundledSample: "the sample card shipped with the app"
         }
     }
 }
@@ -57,9 +57,12 @@ struct CardSource: Sendable {
                 Self.save(c)
                 return (.ready(c, .firestore(ms: f.ms)), "status=\(f.status)")
             }
+            // a Firebase project of your own has no seeded cards: use the sample card shipped with the app, and say so
+            if let c = Self.bundled(v.key) { return (.ready(c, .bundledSample), "status=\(f.status) bundled") }
             return (.missing, "status=\(f.status)")
         case .failure(let e):
             if let c = Self.saved(v.key) { return (.ready(c, .savedOnPhone), "error=\(e)") }
+            if let c = Self.bundled(v.key) { return (.ready(c, .bundledSample), "error=\(e) bundled") }
             return (.failed("Could not read the schedule card (\(e))."), "error=\(e)")
         }
     }

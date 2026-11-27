@@ -2,78 +2,132 @@
 
 At the service counter you get a sheet of "recommended" work and about a minute to sign. Counter Check reads the
 sheet from a photo and checks every line against the manufacturer's maintenance schedule for your car's model year
-and mileage:
+and mileage. It runs on the iPhone with Apple Foundation Models through Firebase AI Logic; the lines the phone cannot
+decide go to Gemini in the cloud in one request that you see before it is sent.
 
-| Label | Means |
+| Group on the screen | Means |
 |---|---|
 | **On the factory schedule** | The line is exactly a service the schedule lists as due now (page number shown). |
-| **Not on the factory schedule at this mileage** | A product, treatment, flush, plan, or a service due at another mileage — or a due service bundled with one of those. |
-| **Repair or fee: ask the service advisor** | Wear-based repairs, diagnosis, fees. Only the technician knows if the pads are worn. |
-| **Not checked** | The phone could not decide; one tap sends these lines to the cloud. |
+| **Dealer add-ons** | A product, treatment, flush, plan, or a service due at another mileage — or a due service bundled with one of those (the app names the due part inside). |
+| **Repair or fee** | Wear-based repairs, diagnosis, fees. Only the technician knows if the pads are worn: ask the service advisor. |
+| **Unknown** | The phone could not decide; **Ask the cloud** sends these lines, and only these. |
 
-Sums are computed by code in integer cents, per label and for the whole sheet, and checked against the total printed
-on the sheet.
+Sums are computed by code in integer cents, per group and for the whole sheet, and checked against the total printed
+on the sheet. The price tower on the left of the results has one block per line, its height computed from the price.
+At the end the app lists questions for the service advisor, written by code from the labels.
 
 > **Not on the factory schedule does not mean not needed.** The schedule is a minimum, not a list of everything a car
 > may need. Ask the service advisor why a line is recommended.
+
+## Try it in the iOS Simulator
+
+We demo and test Counter Check in the iOS Simulator on a Mac. Apple Foundation Models then run on the Mac's Apple
+silicon; we have not measured the app on an iPhone.
+
+**You need:** a Mac with Apple silicon and Apple Intelligence turned on (System Settings → Apple Intelligence & Siri),
+macOS 27, Xcode 27.2 with the iOS 27.2 simulator runtime, and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+(`brew install xcodegen`). The app targets iOS 26 and uses Firebase Apple SDK 12.19.3 (Swift Package Manager fetches it).
+
+**1. Build and run without Firebase (fastest look).** The app then runs the strict code and Apple Foundation Models on
+the device only, with the sample schedule card shipped in the app; there is no cloud step.
+
+```bash
+cd ios/CounterCheckApp
+xcodegen generate
+open CounterCheck.xcodeproj        # choose an iPhone simulator (iOS 27.2) and Run
+```
+
+In the app tap **Try the sample sheet**, or put a photo of a sheet into the simulator's Photos
+(`xcrun simctl addmedia booted ios/CounterCheckApp/CounterCheck/Resources/sample-sheet-lexus-20k.jpg`) and tap
+**Choose a photo of the sheet**.
+
+**2. With your own Firebase project (the full hybrid, with the cloud step).** No Firebase config or key is in this
+repository; use your own project:
+
+1. Create a Firebase project. Add an iOS app with bundle id `com.retailbox.countercheck` (or change
+   `PRODUCT_BUNDLE_IDENTIFIER` in `ios/CounterCheckApp/project.yml`) and download its `GoogleService-Info.plist` to a
+   folder outside the repository.
+2. Firebase AI Logic → Get started → **Gemini Developer API**.
+3. App Check → register the iOS app with the **debug provider**. Debug builds print `App Check debug token: …` to the
+   Xcode console on first launch; add that token under App Check → Apps → Manage debug tokens. (Or create a token
+   there and pass it to the app as the `FIRAAppCheckDebugToken` environment variable in the scheme.)
+4. Optional: Firestore with `firestore.rules` from this repository. Schedule cards live in `cards/{key}`; your new
+   project has none, so the app uses the sample card shipped with it and says so on the first screen.
+5. Build with the plist path (copied into the app bundle at build time, never committed):
+
+```bash
+cd ios/CounterCheckApp
+xcodegen generate
+xcodebuild -project CounterCheck.xcodeproj -scheme CounterCheck \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=27.2' \
+  -derivedDataPath /tmp/cc-derived CC_FIREBASE_PLIST=/path/outside/repo/GoogleService-Info.plist build
+# or: CC_FIREBASE_PLIST=… scripts/run-sim.sh <simulator-udid>   (builds, installs and launches headless)
+```
+
+Tests: `cd ios/CounterCheckCore && swift test` (core), `cd web/core && npm ci && npm test` (TypeScript core),
+`xcodebuild … test -only-testing:CounterCheckTests` (screen model). `CounterCheckUITests` is the recorded walkthrough
+we use for the demo video (`scripts/walkthrough.sh`).
 
 ## How the hybrid works — what runs where, and why
 
 | Step | Where | What | Why there |
 |---|---|---|---|
-| Schedule card | Cloud, once per vehicle model | A strong cloud model (Remote Config `card_model`, default `gemini-4-hydrogen`) reads the public factory guide and builds a card: what is due at each mileage, with printed page numbers. Cards are cached in Firestore and shared by every owner of that model; the ones we publish are checked by eye against the PDF. | A 60-page PDF is beyond the on-device model. Card errors are the most dangerous ones, so they get the strongest model and a human check — once per model, not once per visit. |
-| Sheet → lines and prices | Phone | Apple Vision reads the text; code groups it into lines (estimates the photo's skew and aligns prices to names in reading order) and turns price tokens into integer cents. | Fast, offline, and the sheet (with the customer's name and VIN at the top) never leaves the phone. |
-| "On the factory schedule" | Phone, **code only** | A strict matcher: the line must be a due item of the card (its name or an alias) and nothing else besides neutral words (verbs, oil grade, quantity, op codes, "recommended"). | On the device, "on the factory schedule" is set only by this code — **never by a model**. Calling an add-on "scheduled" is the one mistake that costs the owner money. |
-| Add-ons, repairs and fees | Phone, Apple Foundation Models via Firebase AI Logic (`.systemModel()`) | The on-device model labels what the code did not match: add-on, or repair/fee. These lines stay on the phone. If the model says "on schedule" without the code agreeing, the line waits for the cloud. | Most of a sheet is decided without the network. |
-| Lines the phone could not decide | Cloud, Firebase AI Logic (`gemini-3.5-flash-lite`, `ONLY_IN_CLOUD`), when you tap **Ask the cloud** | One call per sheet with the schedule card, the labelling rules and only the undecided line texts. The cloud may label such a line "on the factory schedule". | The cloud reads unusual dealer wording better. Header lines (name, VIN, repair order, advisor, phone, e-mail, address) and lines without a price are never sent; a VIN, e-mail or phone number inside a line is masked; the request is checked again just before sending, and the app shows how many bytes it sent. |
+| Schedule card | Cloud, once per vehicle model | A strong cloud model built a card from the public factory guide: what is due at each mileage, with printed page numbers. Cards are cached in Firestore (`cards/{key}`, read with App Check) and shared by every owner of that model; the ones we publish are checked by eye against the PDF. | A 60-page PDF is beyond the on-device model. Card errors are the most dangerous ones, so they get the strongest model and a human check — once per model, not once per visit. |
+| Sheet → lines and prices | Phone | Apple Vision reads the text; code groups it into lines (estimates the photo's skew and aligns prices to names in reading order), drops what is printed below the total, and turns price tokens into integer cents. | Fast, offline, and the sheet (with the customer's name and VIN at the top) never leaves the phone. |
+| "On the factory schedule" | Phone, **code only** | A strict matcher: the line must be a due item of the card (its name or an alias, plus a short hand-written list of dealer wordings for oil & filter and routine inspections) and nothing else besides neutral words (verbs, oil grade, quantity, op codes, "recommended"). | On the device, "on the factory schedule" is set only by this code — **never by a model**. Calling an add-on "scheduled" is the one mistake that costs the owner money. |
+| Add-ons, repairs and fees | Phone, Apple Foundation Models via Firebase AI Logic (`.systemModel()`) | The on-device model labels what the code did not match: add-on, or repair/fee. These lines stay on the phone. If the model says "on schedule" without the code agreeing, the line waits for the cloud. A "due part inside" the model names is shown only if it is a due item of the card. | Most of a sheet is decided without the network. |
+| Lines the phone could not decide | Cloud, Firebase AI Logic (`gemini-3.5-flash-lite`), when you tap **Ask the cloud** | The app first shows exactly what will be sent — the line texts, the size in bytes and the whole request — then one call for the sheet with the schedule card, the labelling rules and only the undecided lines. The cloud may label such a line "on the factory schedule". | The cloud reads unusual dealer wording better. Header lines (name, VIN, repair order, advisor, phone, e-mail, address) and lines without a price are never sent; a VIN, e-mail or phone number inside a line is masked; the request is checked again just before sending, and the app shows how many bytes left the phone. |
 
-Web: the on-device step in Chrome has not been measured yet, so it is off (`web_device_enabled = false`); the Web
-build runs the strict code on the device and sends the rest to the cloud on request.
+Firebase in the app: AI Logic (both model steps above), App Check (debug provider in development builds; enforced for
+Firestore), Remote Config (model names and switches, defaults in code), Firestore (schedule cards only). Firestore never
+stores sheet lines, prices, names or VINs.
 
-Firebase: AI Logic (both steps above), App Check (debug provider in development; enforced for Firestore), Remote
-Config (model names and switches, defaults in code), Firestore (schedule cards only), anonymous Auth (a user's own
-cards). Firestore never stores sheet lines, prices, names or VINs.
+The TypeScript core (`web/core`) has the same logic for a Web build; the on-device step in Chrome is off
+(`web_device_enabled = false`) because we have not measured it. The submitted app is the iOS one.
 
 ## What we measured
 
-Core measurement before the build: 1 536 sheet lines (1 152 main + 384 held-out written before the results), 3
-public factory guides, 16 make × mileage contexts. All sheets are synthetic — rendered and degraded like phone photos;
-a single labeller marked the truth.
+All sheets in our tests are synthetic — rendered and degraded like phone photos; a single labeller marked the truth.
+In a synthetic test of 1,152 add-on and repair lines the app called none of them factory-scheduled (0 of 1,152, upper
+bound 0.33 %); the cloud step was replayed from recorded answers and spot-checked live. Of the lines that really were
+on the factory schedule, the app found 77 %.
 
-| Route | False "on the factory schedule" | "On schedule" found | Cloud |
+Not measured yet: real phone photos (glare, folds, handwriting); speed on an iPhone; the on-device route in Chrome; a
+second labeller.
+
+## How AI was used
+
+Every model call in the app goes through Firebase AI Logic:
+
+| Model | Where it runs | Call site | What it does |
 |---|---|---|---|
-| **This route (strict code + Apple Foundation Models + cloud for undecided lines)** | **1 of 1 152 = 0.09 %** [0.02–0.49 %] | 80.5 % | 19 % of lines; a call was needed on 120 of 128 sheets |
-| Strict code alone | 1 of 1 152 = 0.09 % | 51 % | — |
-| Cloud only (Gemini 3.5 Flash-Lite, whole sheet) | 4 of 1 152 = 0.35 % [0.14–0.89 %] | 99.5 % | every line |
-| Apple Foundation Models, cloud only for unclear lines | 4 of 1 152 = 0.35 % [0.14–0.89 %] | 64 % | 1.44 lines per sheet |
+| Apple Foundation Models (`.systemModel()`) | On the device | `ios/CCFirebase/Sources/CCFirebase/CCFirebase.swift:51` (greedy sampling, line 54; an answer that did not come from the on-device model is refused, line 55) | Labels the lines the strict code did not match as add-on or repair/fee, with a structured answer (`@Generable LineLabelAnswer`, `ios/CounterCheckCore/Sources/CCDevice/DeviceStep.swift`). |
+| Gemini 3.5 Flash-Lite (Remote Config `cloud_model`) | Cloud | `ios/CCFirebase/Sources/CCFirebase/CCFirebase.swift:37` (JSON response schema, temperature 0); client created at line 90 | One request per sheet for the undecided lines, built by `ios/CounterCheckCore/Sources/CCCore/Cloud.swift:59` and checked for personal data at line 67. |
+| Gemini 4 Hydrogen (Remote Config `card_model`) | Cloud, outside the app | — | Built the schedule cards from the public factory guides once per vehicle model; we checked the published cards by eye against the PDF. |
 
-Brackets: 95 % Wilson interval. Other numbers from the same measurement:
+The route between them — strict code first, then the on-device model, then the cloud only for what is left — is
+`ios/CounterCheckCore/Sources/CCCore/Route.swift:69` (on the phone) and `:102` (the cloud step).
 
-- Prices read by Apple Vision + code: 1 117 of 1 152 exact = 97.0 % [95.8–97.8 %]; every line found.
-- On-device model speed: about 0.9 s per line on a Mac (M5 Max). **Not measured on an iPhone.**
-- Schedule cards by `gemini-4-hydrogen`: 72 items right, 1 extra, 1 missing, page numbers 72 of 72. The extra one
-  (a Subaru 60k fluid listed as "replace" where the guide says "inspect") is the kind of error the eye check against
-  the PDF is for; every line in the app shows its page so the owner can check too.
+## Known limitations
 
-Not measured yet: the on-device route in Chrome; speed on an iPhone; real phone photos (glare, folds, handwriting);
-a second labeller; in the measurement the cloud saw the whole sheet, while the app sends only the undecided lines.
+- A price printed on the wrong line by OCR (shifted by one row) keeps the same sum, so the totals check cannot see it.
+- The strict code reads a sheet's wording literally; a dealer wording it does not know goes to the on-device model,
+  which keeps some due services as "repair or fee" (they still show up, just not as scheduled).
+- Header lines are recognised by labels ("Customer:", "VIN", "RO #" …); a name printed in the price column without a
+  label is not caught (lines without a price are never sent, which limits this).
+- Cards are published for one vehicle so far (2024 Lexus RX 350, 20,000 miles).
 
 ## Repository
 
 | Path | What |
 |---|---|
-| `web/core` | TypeScript core (Web and the cloud step): schemas, strict matcher, prices, totals, route, cloud request, card cache, Firebase wiring. `npm test` (vitest), `npm run typecheck`. |
-| `ios/CounterCheckCore` | Swift core without Firebase: the same logic as `web/core` plus Apple Vision line grouping (`CCCore`) and the on-device answer type (`CCDevice`). `swift test`. |
-| `ios/CCFirebase` | Firebase AI Logic for iOS (Firebase Apple SDK 12.19.3): Apple Foundation Models on the device, Gemini for the cloud step, App Check, Remote Config. `swift test`. |
+| `ios/CounterCheckApp` | The iOS app (SwiftUI): XcodeGen spec, screens, screen model tests, walkthrough UI test, scripts. |
+| `ios/CounterCheckCore` | Swift core without Firebase: strict matcher, prices, totals, route, cloud request, privacy, Apple Vision line grouping (`CCCore`) and the on-device answer type (`CCDevice`). `swift test`. |
+| `ios/CCFirebase` | Firebase AI Logic for iOS (Firebase Apple SDK 12.19.3): Apple Foundation Models on the device, Gemini for the cloud step, App Check, Remote Config, schedule cards from Firestore. |
+| `web/core` | TypeScript core with the same logic and tests. |
 | `shared/fixtures` | One set of test cases read by both cores (see its README). |
 | `firestore.rules`, `firebase/rules-test` | Security rules and their emulator tests. |
 | `remoteconfig.template.json` | Remote Config keys and defaults (same defaults in both cores). |
-
-Both cores are checked against the same fixtures, including the measured matcher's answers on all 1 536 lines and a
-replay of the measured route that must reproduce its false "on schedule" count, recall and cloud use exactly.
-
-Live checks (need a Firebase web config and an App Check debug token outside the repo):
-`CC_WEB_CONFIG=… CC_APPCHECK_DEBUG_TOKEN_FILE=… npm run live` (Firestore) and `npm run live:ai` (two AI Logic calls).
 
 ## Pre-existing work
 
@@ -87,8 +141,8 @@ This project builds on two of our earlier hackathon projects:
   this repository.
 
 New in this project: the comparison with the factory maintenance schedule (schedule cards, the strict matcher, the
-labels), the route between the phone and the cloud with Firebase AI Logic, the line grouping for skewed photos, the
-price and total checks, and all of the code here.
+labels), the route between the phone and the cloud with Firebase AI Logic, the iOS app, the line grouping for skewed
+photos, the price and total checks, and all of the code here.
 
 ## License
 

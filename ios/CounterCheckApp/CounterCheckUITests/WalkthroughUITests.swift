@@ -15,7 +15,7 @@ final class WalkthroughUITests: XCTestCase {
 
     func testWalkthrough() throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-CCShowTouches", "YES", "-CCFirestoreCheck", "YES"]
+        app.launchArguments += ["-CCShowTouches", "YES", "-CCFirestoreCheck", "YES", "-CCDebugTotals", "YES"]
         // App Check debug token for the simulator: given to the test runner as TEST_RUNNER_FIRAAppCheckDebugToken
         // (kept outside the repo), handed to the app process here.
         if let t = ProcessInfo.processInfo.environment["FIRAAppCheckDebugToken"], !t.isEmpty {

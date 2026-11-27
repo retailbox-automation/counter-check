@@ -9,10 +9,14 @@ struct LaunchOptions {
     /// Development: after the card loads, read it once more without the App Check header (must be refused while
     /// App Check is enforced for Firestore) and log both statuses.
     var firestoreCheck: Bool
+    /// Development: log the printed total as read and the difference from the lines (amounts of the sample sheet only;
+    /// off by default because the log otherwise carries counts only).
+    var debugTotals: Bool
 
     init(defaults: UserDefaults = .standard) {
         showTouches = defaults.bool(forKey: "CCShowTouches")
         firestoreCheck = defaults.bool(forKey: "CCFirestoreCheck")
+        debugTotals = defaults.bool(forKey: "CCDebugTotals")
     }
 }
 
@@ -45,6 +49,7 @@ enum AppBoot {
         let engine: any CheckEngine = useFirebase ? FirebaseEngine(config: .default) : DeviceOnlyEngine()
         let model = AppModel(engine: engine, firebaseConfigured: useFirebase)
         model.firestoreCheck = options.firestoreCheck
+        model.debugTotals = options.debugTotals
         AppLog.line("CC-BOOT", ["firebase": useFirebase ? "configured" : "absent", "device": engine.deviceName,
                                 "cloud_model": engine.cloudModel ?? "none"])
         if isUnitTest { return model }
