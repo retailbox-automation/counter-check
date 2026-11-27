@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { strictMatch, tokens } from "../src/strictMatch";
+import { kindAliases, strictMatch, tokens } from "../src/strictMatch";
 import { card, fixture, jsonl } from "./fixtures";
 
 interface Row {
@@ -16,7 +16,7 @@ const counts = fixture("expected-counts.json").strict_match_hydrogen_cards;
 
 describe("strict card matcher — same answers as the measured matcher on 1 536 sheet lines", () => {
   it("agrees on every line", () => {
-    const wrong = rows.filter((r) => strictMatch(r.text, card(r.card)) !== r.expect);
+    const wrong = rows.filter((r) => strictMatch(r.text, card(r.card), false) !== r.expect);
     expect(wrong.map((r) => r.id)).toEqual([]);
     expect(rows.length).toBe(1536);
   });
@@ -25,10 +25,44 @@ describe("strict card matcher — same answers as the measured matcher on 1 536 
     const rs = rows.filter((r) => r.id.startsWith(`${set}:`));
     const neg = rs.filter((r) => r.label !== "ON_SCHEDULE");
     const pos = rs.filter((r) => r.label === "ON_SCHEDULE");
-    const fo = neg.filter((r) => strictMatch(r.text, card(r.card)) !== null).length;
-    const rec = pos.filter((r) => strictMatch(r.text, card(r.card)) !== null).length;
+    const fo = neg.filter((r) => strictMatch(r.text, card(r.card), false) !== null).length;
+    const rec = pos.filter((r) => strictMatch(r.text, card(r.card), false) !== null).length;
     expect([fo, neg.length]).toEqual(counts[set].false_on_schedule);
     expect([rec, pos.length]).toEqual(counts[set].on_schedule_recall);
+  });
+});
+
+describe("strict card matcher with kind aliases (oil & filter, inspections)", () => {
+  const fx = fixture("strict-match-kind-aliases.json") as {
+    changed: Record<string, string>;
+    counts: Record<string, { false_on_schedule: number[]; on_schedule_recall: number[] }>;
+  };
+  it("changes only the listed lines, each to a DUE NOW item of a truly scheduled line", () => {
+    expect(Object.keys(fx.changed).length).toBe(45);
+    const wrong = rows.filter((r) => strictMatch(r.text, card(r.card)) !== (fx.changed[r.id] ?? r.expect));
+    expect(wrong.map((r) => r.id)).toEqual([]);
+    for (const r of rows) if (fx.changed[r.id]) expect(r.label).toBe("ON_SCHEDULE");
+  });
+  it.each(["main", "heldout"])("%s set: still no false on-schedule; recall as listed", (set) => {
+    const rs = rows.filter((r) => r.id.startsWith(`${set}:`));
+    const neg = rs.filter((r) => r.label !== "ON_SCHEDULE");
+    const pos = rs.filter((r) => r.label === "ON_SCHEDULE");
+    const fo = neg.filter((r) => strictMatch(r.text, card(r.card)) !== null).length;
+    const rec = pos.filter((r) => strictMatch(r.text, card(r.card)) !== null).length;
+    expect([fo, neg.length]).toEqual(fx.counts[set]!.false_on_schedule);
+    expect([rec, pos.length]).toEqual(fx.counts[set]!.on_schedule_recall);
+    expect(fo).toBe(0);
+  });
+  it("keeps the strict rule", () => {
+    const c = card("lexus_rx-350_2024_20000");
+    expect(strictMatch("Lube oil & filter svc (recommended)", c)).toBe("Replace Engine oil and oil filter");
+    expect(strictMatch("OP1214 Lube oil & filter svc", c)).toBeNull(); // a 4-digit op code is not stripped;
+    expect(strictMatch("MPI - courtesy", c)).toBe("Routine inspections");
+    expect(strictMatch("Engine oil flush", c)).toBeNull();
+    expect(strictMatch("INSTALL Premium Engine Oil Conditioner", c)).toBeNull();
+    expect(strictMatch("Courtesy inspection fee", c)).toBeNull();
+    expect(strictMatch("Brake inspection", c)).toBeNull();
+    expect(kindAliases({ name: "Inspect Brake linings and drums" })).toEqual([]);
   });
 });
 

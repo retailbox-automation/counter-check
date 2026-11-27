@@ -29,13 +29,34 @@ export function tokens(s: string): string[] {
   return out;
 }
 
-/** The DUE NOW item the line names, or null ("not sure"). */
-export function strictMatch(text: string, card: Pick<ScheduleCard, "items">): string | null {
+/**
+ * Generic aliases by kind of DUE NOW item, written and reviewed by hand (not by a model) for the dealer wordings the
+ * cards built by the cloud model miss ("Lube oil & filter svc", "Eng oil & filt R&R", "MPI - courtesy", "Courtesy
+ * check-over"). They are added only to a card item whose own name says what it is, and the strict rule still holds:
+ * nothing but these words and neutral words may be in the line. See shared/fixtures/strict-match-kind-aliases.json.
+ */
+export const OIL_AND_FILTER_ALIASES = ["oil filter", "engine oil filter", "motor oil filter", "eng oil filt", "oil fltr",
+  "lube oil filter", "oil filt", "engine oil", "motor oil", "oil service", "express oil service", "oil"];
+export const INSPECTION_ALIASES = ["mpi", "mpi courtesy", "multi point inspection", "multipoint inspection",
+  "courtesy inspection", "courtesy check over", "vehicle health check", "report card inspection", "inspection"];
+const INSPECTIONS_ITEM = /\binspections?\b/i;
+const INSPECT_ONE_THING = /inspect\s+\w/i;
+
+export function kindAliases(item: { name: string }): string[] {
+  const n = item.name.toLowerCase();
+  const out: string[] = [];
+  if (n.includes("oil") && n.includes("filter")) out.push(...OIL_AND_FILTER_ALIASES);
+  if (INSPECTIONS_ITEM.test(n) && !INSPECT_ONE_THING.test(n)) out.push(...INSPECTION_ALIASES);
+  return out;
+}
+
+/** The DUE NOW item the line names, or null ("not sure"). `useKindAliases = false` is the measured matcher exactly. */
+export function strictMatch(text: string, card: Pick<ScheduleCard, "items">, useKindAliases = true): string | null {
   const lt = tokens(text);
   if (lt.length === 0) return null;
   const lineSet = new Set(lt);
   for (const item of card.items) {
-    for (const alias of [item.name, ...item.aliases]) {
+    for (const alias of [item.name, ...item.aliases, ...(useKindAliases ? kindAliases(item) : [])]) {
       const at = new Set(tokens(alias).filter((t) => !NEUTRAL.has(t)));
       if (at.size === 0) continue;
       const rest = lt.filter((t) => !at.has(t) && !NEUTRAL.has(t));

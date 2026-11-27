@@ -9,10 +9,57 @@ struct StrictMatchTests {
         #expect(rows.count == 1536)
         var wrong: [String] = []
         for r in rows {
-            let got = StrictMatch.match(r["text"] as! String, card: try Fixtures.card(r["card"] as! String))
+            let got = StrictMatch.match(r["text"] as! String, card: try Fixtures.card(r["card"] as! String), kindAliases: false)
             if got != r["expect"] as? String { wrong.append(r["id"] as! String) }
         }
         #expect(wrong == [])
+    }
+
+    /// With the kind aliases only the listed lines change, each to a DUE NOW item, and each is truly ON_SCHEDULE.
+    @Test func kindAliasesChangeOnlyListedLines() throws {
+        let rows = try Fixtures.jsonl("strict-match.jsonl")
+        let fx = try Fixtures.json("strict-match-kind-aliases.json")
+        let changed = fx["changed"] as! [String: String]
+        #expect(changed.count == 45)
+        var wrong: [String] = []
+        for r in rows {
+            let id = r["id"] as! String
+            let got = StrictMatch.match(r["text"] as! String, card: try Fixtures.card(r["card"] as! String))
+            let want = changed[id] ?? (r["expect"] as? String)
+            if got != want { wrong.append(id) }
+            if changed[id] != nil { #expect(r["label"] as! String == "ON_SCHEDULE") }
+        }
+        #expect(wrong == [])
+        let counts = fx["counts"] as! [String: [String: [Int]]]
+        for set in ["main", "heldout"] {
+            var fo = 0, neg = 0, rec = 0, pos = 0
+            for r in rows where (r["id"] as! String).hasPrefix(set + ":") {
+                let on = StrictMatch.match(r["text"] as! String, card: try Fixtures.card(r["card"] as! String)) != nil
+                if (r["label"] as! String) == "ON_SCHEDULE" { pos += 1; rec += on ? 1 : 0 } else { neg += 1; fo += on ? 1 : 0 }
+            }
+            #expect([fo, neg] == counts[set]!["false_on_schedule"])
+            #expect([rec, pos] == counts[set]!["on_schedule_recall"])
+            #expect(fo == 0)
+        }
+    }
+
+    @Test func kindAliasesKeepTheStrictRule() throws {
+        let c = try Fixtures.card("lexus_rx-350_2024_20000")
+        #expect(StrictMatch.match("Lube oil & filter svc (recommended)", card: c) == "Replace Engine oil and oil filter")
+        #expect(StrictMatch.match("OP1214 Lube oil & filter svc", card: c) == nil) // a 4-digit op code is not stripped
+        #expect(StrictMatch.match("Replace motor oil & filter *due now*", card: c) == "Replace Engine oil and oil filter")
+        #expect(StrictMatch.match("MPI - courtesy", card: c) == "Routine inspections")
+        #expect(StrictMatch.match("Courtesy check-over", card: c) == "Routine inspections")
+        // any extra word still sends the line on
+        #expect(StrictMatch.match("Engine oil flush", card: c) == nil)
+        #expect(StrictMatch.match("INSTALL Premium Engine Oil Conditioner", card: c) == nil)
+        #expect(StrictMatch.match("Oil additive", card: c) == nil)
+        #expect(StrictMatch.match("Courtesy inspection fee", card: c) == nil)
+        #expect(StrictMatch.match("Brake inspection", card: c) == nil)
+        #expect(StrictMatch.match("Courtesy car wash", card: c) == nil)
+        // an item named "Inspect brake linings" is one thing, not routine inspections: no MPI aliases for it
+        #expect(StrictMatch.kindAliases(CardItem(name: "Inspect Brake linings and drums", aliases: [], page: 1)).isEmpty)
+        #expect(!StrictMatch.kindAliases(CardItem(name: "Routine inspections", aliases: [], page: 1)).isEmpty)
     }
 
     @Test(arguments: ["main", "heldout"]) func countsEqualTheMeasurement(set: String) throws {
@@ -20,7 +67,7 @@ struct StrictMatchTests {
         let e = (try Fixtures.json("expected-counts.json")["strict_match_hydrogen_cards"] as! [String: [String: [Int]]])[set]!
         var fo = 0, neg = 0, rec = 0, pos = 0
         for r in rows {
-            let on = StrictMatch.match(r["text"] as! String, card: try Fixtures.card(r["card"] as! String)) != nil
+            let on = StrictMatch.match(r["text"] as! String, card: try Fixtures.card(r["card"] as! String), kindAliases: false) != nil
             if (r["label"] as! String) == "ON_SCHEDULE" { pos += 1; rec += on ? 1 : 0 } else { neg += 1; fo += on ? 1 : 0 }
         }
         #expect([fo, neg] == e["false_on_schedule"])

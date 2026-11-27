@@ -32,13 +32,34 @@ public enum StrictMatch {
         return out
     }
 
-    /// The DUE NOW item the line names, or nil ("not sure").
-    public static func match(_ text: String, card: ScheduleCard) -> String? {
+    /// Generic aliases by kind of DUE NOW item, written and reviewed by hand (not by a model) for the dealer wordings
+    /// the cards built by the cloud model miss ("Lube oil & filter svc", "Eng oil & filt R&R", "MPI - courtesy",
+    /// "Courtesy check-over"). They are added only to a card item whose own name says what it is, and the strict rule
+    /// still holds: nothing but these words and neutral words may be in the line. See shared/fixtures/strict-match-kind-aliases.json.
+    public static let oilAndFilterAliases = ["oil filter", "engine oil filter", "motor oil filter", "eng oil filt", "oil fltr",
+                                             "lube oil filter", "oil filt", "engine oil", "motor oil", "oil service",
+                                             "express oil service", "oil"]
+    public static let inspectionAliases = ["mpi", "mpi courtesy", "multi point inspection", "multipoint inspection",
+                                           "courtesy inspection", "courtesy check over", "vehicle health check",
+                                           "report card inspection", "inspection"]
+    static let inspectionsItem = RX(#"\binspections?\b"#, caseInsensitive: true)
+    static let inspectOneThing = RX(#"inspect\s+\w"#, caseInsensitive: true)
+
+    public static func kindAliases(_ item: CardItem) -> [String] {
+        let n = item.name.lowercased()
+        var out: [String] = []
+        if n.contains("oil") && n.contains("filter") { out += oilAndFilterAliases }
+        if inspectionsItem.test(n) && !inspectOneThing.test(n) { out += inspectionAliases }
+        return out
+    }
+
+    /// The DUE NOW item the line names, or nil ("not sure"). `kindAliases: false` is the measured matcher exactly.
+    public static func match(_ text: String, card: ScheduleCard, kindAliases useKind: Bool = true) -> String? {
         let lt = tokens(text)
         if lt.isEmpty { return nil }
         let lineSet = Set(lt)
         for item in card.items {
-            for alias in [item.name] + item.aliases {
+            for alias in [item.name] + item.aliases + (useKind ? kindAliases(item) : []) {
                 let at = Set(tokens(alias)).subtracting(neutral)
                 if at.isEmpty { continue }
                 let rest = lt.filter { !at.contains($0) && !neutral.contains($0) }

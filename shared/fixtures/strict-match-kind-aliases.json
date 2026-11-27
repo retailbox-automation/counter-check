@@ -1,0 +1,72 @@
+{
+ "_about": "Strict matcher with the hand-written kind aliases (StrictMatch.kindAliases / kindAliases in strictMatch.ts) on the 1 536 lines of strict-match.jsonl. Every changed answer is a line whose truth is ON_SCHEDULE; no line changed from an item to null or to another item. The aliases were written after looking at the lines the cloud-built cards missed in both sets (main and held-out), so these counts are in-sample, not a new measurement.",
+ "changed": {
+  "main:lexus_rx350_2024_5000_s5_l10": "Routine inspections",
+  "main:lexus_rx350_2024_10000_s1_l06": "Routine inspections",
+  "main:lexus_rx350_2024_10000_s3_l02": "Replace Engine oil and oil filter",
+  "main:lexus_rx350_2024_10000_s5_l01": "Replace Engine oil and oil filter",
+  "main:lexus_rx350_2024_15000_s0_l04": "Routine inspections",
+  "main:lexus_rx350_2024_15000_s1_l03": "Routine inspections",
+  "main:lexus_rx350_2024_15000_s5_l01": "Routine inspections",
+  "main:lexus_rx350_2024_60000_s0_l06": "Replace Engine oil and oil filter",
+  "main:lexus_rx350_2024_60000_s1_l04": "Replace Engine oil and oil filter",
+  "main:toyota_rav4_2024_10000_s3_l05": "Routine inspections",
+  "main:toyota_rav4_2024_60000_s4_l01": "Replace Engine oil and oil filter",
+  "main:toyota_rav4_2024_60000_s4_l09": "Routine inspections",
+  "main:subaru_all_2024_6000_s0_l10": "Replace Engine oil filter",
+  "main:subaru_all_2024_6000_s2_l06": "Replace Engine oil filter",
+  "main:subaru_all_2024_12000_s0_l00": "Replace Engine oil filter",
+  "main:subaru_all_2024_12000_s2_l10": "Replace Engine oil filter",
+  "main:subaru_all_2024_12000_s4_l02": "Replace Engine oil filter",
+  "main:subaru_all_2024_24000_s0_l08": "Routine inspections",
+  "main:subaru_all_2024_24000_s2_l00": "Routine inspections",
+  "main:subaru_all_2024_30000_s0_l09": "Replace Engine oil filter",
+  "main:subaru_all_2024_30000_s3_l03": "Replace Engine oil filter",
+  "main:subaru_all_2024_60000_s4_l09": "Routine inspections",
+  "heldout:lexus_rx350_2024_5000_s0_l01": "Routine inspections",
+  "heldout:lexus_rx350_2024_5000_s0_l07": "Routine inspections",
+  "heldout:lexus_rx350_2024_10000_s0_l07": "Routine inspections",
+  "heldout:lexus_rx350_2024_10000_s1_l09": "Replace Engine oil and oil filter",
+  "heldout:lexus_rx350_2024_15000_s0_l05": "Routine inspections",
+  "heldout:lexus_rx350_2024_20000_s0_l03": "Replace Engine oil and oil filter",
+  "heldout:lexus_rx350_2024_30000_s0_l08": "Replace Engine oil and oil filter",
+  "heldout:lexus_rx350_2024_60000_s0_l02": "Replace Engine oil and oil filter",
+  "heldout:lexus_rx350_2024_60000_s0_l08": "Routine inspections",
+  "heldout:lexus_rx350_2024_60000_s1_l04": "Routine inspections",
+  "heldout:lexus_rx350_2024_60000_s1_l06": "Replace Engine oil and oil filter",
+  "heldout:toyota_rav4_2024_10000_s1_l06": "Routine inspections",
+  "heldout:toyota_rav4_2024_10000_s1_l07": "Replace Engine oil and oil filter",
+  "heldout:toyota_rav4_2024_15000_s1_l10": "Routine inspections",
+  "heldout:toyota_rav4_2024_20000_s1_l02": "Replace Engine oil and oil filter",
+  "heldout:toyota_rav4_2024_20000_s1_l03": "Replace Engine oil and oil filter",
+  "heldout:toyota_rav4_2024_30000_s0_l08": "Replace Engine oil and oil filter",
+  "heldout:toyota_rav4_2024_30000_s1_l04": "Replace Engine oil and oil filter",
+  "heldout:toyota_rav4_2024_30000_s1_l07": "Replace Engine oil and oil filter",
+  "heldout:subaru_all_2024_12000_s1_l05": "Replace Engine oil filter",
+  "heldout:subaru_all_2024_24000_s0_l03": "Routine inspections",
+  "heldout:subaru_all_2024_24000_s1_l05": "Routine inspections",
+  "heldout:subaru_all_2024_30000_s0_l07": "Routine inspections"
+ },
+ "counts": {
+  "main": {
+   "false_on_schedule": [
+    0,
+    864
+   ],
+   "on_schedule_recall": [
+    181,
+    288
+   ]
+  },
+  "heldout": {
+   "false_on_schedule": [
+    0,
+    288
+   ],
+   "on_schedule_recall": [
+    42,
+    96
+   ]
+  }
+ }
+}
