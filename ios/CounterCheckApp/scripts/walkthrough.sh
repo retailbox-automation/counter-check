@@ -12,6 +12,7 @@
 #   CC_UI_PAUSE=<s>          pause between steps for the recording (default 0.8)
 #   CC_SHEET_IMAGE           image to put into the simulator's Photos first (default: the sample sheet)
 #   CC_BUILD=1               build for testing first
+#   CC_UI_TEST=<name>        test method (default testWalkthrough; testUnpricedSheet for a sheet without line prices)
 set -euo pipefail
 UDID="${1:?simulator udid}"; OUT="${2:?output dir}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,7 +40,7 @@ RECPID=$!
 sleep 2
 set +e
 xcodebuild test-without-building -xctestrun "$XCTESTRUN" -destination "id=$UDID" \
-  -only-testing:CounterCheckUITests/WalkthroughUITests/testWalkthrough -resultBundlePath "$OUT/result.xcresult" > "$OUT/xcodebuild.txt" 2>&1
+  -only-testing:CounterCheckUITests/WalkthroughUITests/${CC_UI_TEST:-testWalkthrough} -resultBundlePath "$OUT/result.xcresult" > "$OUT/xcodebuild.txt" 2>&1
 RC=$?
 set -e
 sleep 1

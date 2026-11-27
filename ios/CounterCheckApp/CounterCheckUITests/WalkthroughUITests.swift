@@ -96,4 +96,42 @@ final class WalkthroughUITests: XCTestCase {
         app.buttons["questions.done"].tap()
         beat()
     }
+
+    /// A sheet that prints no price on each line (synthetic, made-up customer and example VIN): checked line by line on
+    /// the phone, "no per-line prices" said on the screen, charges kept apart, the advisor asked to price each line.
+    /// Put the sheet into Photos first (walkthrough.sh with CC_SHEET_IMAGE=…/sample-unpriced-sheet.jpg, ERASE=1).
+    func testUnpricedSheet() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-CCShowTouches", "YES", "-CCDebugTotals", "YES"]
+        if let t = ProcessInfo.processInfo.environment["FIRAAppCheckDebugToken"], !t.isEmpty {
+            app.launchEnvironment["FIRAAppCheckDebugToken"] = t
+        }
+        app.launch()
+        XCTAssertTrue(app.descendants(matching: .any)["card.ready"].waitForExistence(timeout: 30), "schedule card did not load")
+        beat(2)
+        app.buttons["vehicle.pickPhoto"].tap()
+        beat(1.5)
+        let thisYear = NSPredicate(format: "label BEGINSWITH 'Photo, ' AND NOT (label MATCHES %@)", ".*, (19|20)[0-9]{2},.*")
+        let photo = app.images.matching(thisYear).firstMatch
+        XCTAssertTrue(photo.waitForExistence(timeout: 15), "Photos picker did not show the sheet")
+        beat()
+        photo.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["result.screen"].waitForExistence(timeout: 180), "sheet was not checked")
+        XCTAssertTrue(app.staticTexts["result.unpriced"].waitForExistence(timeout: 5), "no 'no per-line prices' note")
+        beat(3)
+        let scroll = app.scrollViews.firstMatch
+        scroll.swipeUp(velocity: .slow)
+        beat(2)
+        scroll.swipeUp(velocity: .slow)
+        beat(2)
+        let q = app.buttons["result.questions"]
+        for _ in 0..<4 where !q.isHittable { scroll.swipeUp(velocity: .slow) }
+        q.tap()
+        let first = app.staticTexts.matching(identifier: "question.0").firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        XCTAssertTrue(first.label.hasPrefix("The sheet has no price for each line"), first.label)
+        beat(3)
+        app.buttons["questions.done"].tap()
+        beat()
+    }
 }
