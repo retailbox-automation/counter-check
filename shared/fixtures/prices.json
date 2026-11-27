@@ -246,6 +246,21 @@
    "in": "1234567890.00",
    "cents": null,
    "flag": "unreadable"
+  },
+  {
+   "in": "S1,144.80",
+   "cents": 114480,
+   "flag": "repaired"
+  },
+  {
+   "in": "S 39.95",
+   "cents": 3995,
+   "flag": "repaired"
+  },
+  {
+   "in": "s129.00",
+   "cents": 12900,
+   "flag": "repaired"
   }
  ]
 }

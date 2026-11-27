@@ -51,6 +51,7 @@ export function parsePrice(raw: string): ParsedPrice {
   }
   t = t.replace(/[.,:;'`·]+$/, ""); // trailing punctuation ("$19.95.")
   t = t.replace(/^[.,:;'`·]+/, ""); // leading punctuation (".272.00")
+  t = t.replace(/^[Ss]\s?(?=[0-9])/, ""); // a dollar sign read as the letter S ("S1,144.80"): "$", not "5"
   if (/[0-9]/.test(t) && /^[0-9OoIl|!SsBZ.,\s]+$/.test(t)) t = t.replace(/[OoIl|!SsBZ]/g, (c) => LOOKALIKE[c] ?? c);
   t = t.replace(/^([0-9]+),([0-9]{2})$/, "$1.$2"); // decimal comma ("19,95")
   t = t.replace(/^([0-9]{1,4}) ([0-9]{2})$/, "$1.$2"); // space for the decimal point ("19 95")

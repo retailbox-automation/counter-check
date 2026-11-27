@@ -24,6 +24,8 @@ public enum Price {
     static let trailingPunct = RX(#"[.,:;'`·]+$"#)
     static let leadingPunct = RX(#"^[.,:;'`·]+"#)
     static let lookalikeToken = RX(#"^[0-9OoIl|!SsBZ.,\s]+$"#)
+    /// A dollar sign read as the letter S ("S1,144.80"): in a price column a leading S before a digit is "$", not "5".
+    static let dollarAsS = RX(#"^[Ss]\s?(?=[0-9])"#)
     static let digit = RX(#"[0-9]"#)
     static let decimalComma = RX(#"^([0-9]+),([0-9]{2})$"#)
     static let spaceDecimal = RX(#"^([0-9]{1,4}) ([0-9]{2})$"#)
@@ -56,6 +58,7 @@ public enum Price {
         }
         t = trailingPunct.replace(t, with: "")
         t = leadingPunct.replace(t, with: "")
+        t = dollarAsS.replace(t, with: "")
         if digit.test(t) && lookalikeToken.test(t) { t = String(t.map { lookalike[$0] ?? $0 }) }
         t = decimalComma.replace(t, with: "$1.$2", template: true)
         t = spaceDecimal.replace(t, with: "$1.$2", template: true)
