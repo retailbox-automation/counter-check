@@ -20,6 +20,8 @@ struct SheetScreen {
         var notDue: NotDueItem?
         var page: Int?
         var note: String?
+        /// A charge printed under the services (shop charges, tax, fees), grouped as a fee by code.
+        var isCharge = false
     }
 
     struct Group: Equatable, Identifiable {
@@ -45,16 +47,24 @@ struct SheetScreen {
     /// One price may have slid onto the next line (see Rows.priceShiftSuspected): warn, and do not fill the line
     /// without a price from the printed total (under a shift that would give it a neighbour's price).
     var shiftSuspected: Bool
+    /// Most service lines have no price on the sheet (only a total is printed): no tower, no sums, ask for prices.
+    var unpricedSheet: Bool
+    /// The printed total as read (shown when lines have no prices).
+    var printedTotalCents: Int?
 
     static let order: [Label] = [.onSchedule, .addOn, .repairOrFee, .unknown]
 
-    init(lines: [SheetLine], verdicts: [LineVerdict], card: ScheduleCard, printedTotal: String?) {
+    init(lines: [SheetLine], verdicts: [LineVerdict], card: ScheduleCard, printedTotal: String?, chargeIds: Set<String> = []) {
         let byId = Dictionary(verdicts.map { ($0.lineId, $0) }, uniquingKeysWith: { a, _ in a })
         // header lines (name, VIN, RO …) have no verdict: they are not service lines and are not shown
         let shown = lines.filter { byId[$0.lineId] != nil }
         let summary = SheetSummary(lines: shown, verdicts: verdicts, printedTotal: printedTotal)
         totals = summary.totals
-        let shift = Rows.priceShiftSuspected(shown)
+        let service = shown.filter { !chargeIds.contains($0.lineId) }
+        let unpriced = Rows.unpricedSheet(service)
+        unpricedSheet = unpriced
+        printedTotalCents = Totals.printedCents(printedTotal)
+        let shift = !unpriced && Rows.priceShiftSuspected(service)
         shiftSuspected = shift
         let fixes = Dictionary(summary.totals.fixes.filter { !(shift && $0.reason == .filledFromTotal) }.map { ($0.lineId, $0) },
                                uniquingKeysWith: { a, _ in a })
@@ -73,7 +83,9 @@ struct SheetScreen {
             let notDue = due == nil ? Self.notDueItem(card, v.matchedItem) : nil
             rows.append(Row(id: l.lineId, text: l.text, priceText: Self.priceText(l, cents: cents), cents: cents,
                             priceNeedsCheck: needsCheck, label: v.label, source: v.source, matchedItem: v.matchedItem,
-                            dueItem: due?.name, notDue: notDue, page: v.page ?? due?.page, note: Self.note(v, card: card)))
+                            dueItem: due?.name, notDue: notDue, page: v.page ?? due?.page,
+                            note: chargeIds.contains(l.lineId) ? "Printed on the sheet under the services" : Self.note(v, card: card),
+                            isCharge: chargeIds.contains(l.lineId)))
         }
         groups = Self.order.compactMap { label in
             let r = rows.filter { $0.label == label }
@@ -154,8 +166,11 @@ struct SheetScreen {
     func advisorQuestions(mileage: Int) -> [String] {
         let miles = Self.miles(mileage)
         var out: [String] = []
+        if unpricedSheet {
+            out.append("The sheet has no price for each line. Can you price each line before I decide?")
+        }
         for g in groups {
-            for r in g.rows {
+            for r in g.rows where !r.isCharge {
                 switch r.label {
                 case .onSchedule:
                     continue

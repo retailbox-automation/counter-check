@@ -24,6 +24,8 @@ public enum Rows {
         /// The raw price token as read (nil if the line has none).
         public var priceToken: String?
         public var y: Double
+        /// The printed line starts with a round bullet ("• REPLACE …").
+        public var bulleted: Bool = false
     }
 
     /// Which right-hand observations count as prices.
@@ -40,6 +42,7 @@ public enum Rows {
     static let leadersOnly = RX(#"^[.·…\s]+$"#)
     static let leaderTail = RX(#"\s*(?:[.·…]\s*){3,}.*$"#)
     static let bullet = RX(#"^[•\-–]\s*"#)
+    static let roundBullet = RX(#"^[•·]"#)
     static let gluedPrice = RX(#"[\s.](\$?\s?[0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2}|N/C|INCL|NO CHARGE)$"#)
 
     static func isPrice(_ text: String, _ mode: PriceTokens) -> Bool {
@@ -123,6 +126,7 @@ public enum Rows {
             let parts = stableOrder(n.parts.count) { n.parts[$0].x }.map { n.parts[$0] }
             var name = parts.map(\.text).joined(separator: " ")
             name = leaderTail.replace(name, with: "")
+            let bulleted = roundBullet.test(name.trimmingCharacters(in: .whitespaces))
             name = bullet.replace(name, with: "").trimmingCharacters(in: .whitespacesAndNewlines)
             var token = assign[ni].map { $0.text.trimmingCharacters(in: .whitespacesAndNewlines) }
             if token == nil, let g = gluedPrice.groups(name), let r = gluedPrice.firstRange(name), let price = g[1] {
@@ -131,7 +135,7 @@ public enum Rows {
                 while let last = name.last, last == " " || last == "." { name.removeLast() }
             }
             if skip.test(name) || name.unicodeScalars.count < 3 { continue }
-            out.append(Row(text: name, priceToken: token, y: n.y))
+            out.append(Row(text: name, priceToken: token, y: n.y, bulleted: bulleted))
         }
         return out
     }

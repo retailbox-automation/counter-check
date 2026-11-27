@@ -28,6 +28,7 @@ final class AppModel {
     var sheetImage: UIImage?
     var sheetName = ""
     var lines: [SheetLine] = []
+    var charges: [SheetLine] = []
     var printedTotal: String?
     var route: Route.OnDevice?
     var verdicts: [LineVerdict] = []
@@ -94,8 +95,10 @@ final class AppModel {
         do {
             let r = try await SheetReader.read(image)
             lines = r.lines
+            charges = r.charges
             printedTotal = r.printedTotal
             AppLog.line("CC-OCR", ["observations": "\(r.observations)", "lines": "\(r.lines.count)", "ms": "\(r.ms)",
+                                   "charges": "\(r.charges.count)", "dropped": "\(r.dropped)",
                                    "printed_total": r.printedTotal == nil ? "absent" : "read"])
         } catch {
             self.error = "Could not read text on this photo. Try a sharper, straight photo of the sheet."
@@ -116,15 +119,19 @@ final class AppModel {
         })
         AppLog.line("CC-DEVICE", ["ms": "\(Int(Date().timeIntervalSince(t0) * 1000))", "device": engine.deviceName])
         route = r
-        verdicts = r.verdicts
+        verdicts = r.verdicts + chargeVerdicts
         rebuild()
         readStep = 4
         stage = .result
     }
 
+    /// Charges printed on the sheet go to the fees group by code: no model, never sent anywhere.
+    var chargeVerdicts: [LineVerdict] { charges.map { LineVerdict(lineId: $0.lineId, label: .repairOrFee, source: .code) } }
+
     func rebuild() {
         guard let card else { return }
-        screen = SheetScreen(lines: lines, verdicts: verdicts, card: card.card, printedTotal: printedTotal)
+        screen = SheetScreen(lines: lines + charges, verdicts: verdicts, card: card.card, printedTotal: printedTotal,
+                             chargeIds: Set(charges.map(\.lineId)))
         if let s = screen, debugTotals {
             AppLog.line("CC-TOTAL", ["printed_token": printedTotal ?? "-", "printed_cents": s.totals.printedCents.map { "\($0)" } ?? "-",
                                      "lines_cents": "\(s.totals.menuCents)", "diff_cents": s.totals.diffCents.map { "\($0)" } ?? "-",
@@ -163,7 +170,7 @@ final class AppModel {
         if let e = r.cloud.error, r.cloud.called {
             error = "The cloud did not answer (\(e)). The lines stay unknown; you can try again."
         }
-        verdicts = r.verdicts
+        verdicts = r.verdicts + chargeVerdicts
         // lines the cloud has answered are no longer pending
         let answered = Set(r.verdicts.filter { $0.source == .cloud }.map(\.lineId))
         self.route?.verdicts = r.verdicts
@@ -174,6 +181,7 @@ final class AppModel {
     func startOver() {
         stage = .vehicle
         lines = []
+        charges = []
         route = nil
         verdicts = []
         screen = nil

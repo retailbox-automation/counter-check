@@ -10,6 +10,10 @@ import Vision
 enum SheetReader {
     struct Result: Sendable {
         var lines: [SheetLine]
+        /// Shop charges, tax, fees printed under the services.
+        var charges: [SheetLine]
+        /// Form text dropped on a bulleted sheet (labels, headings).
+        var dropped: Int
         var printedTotal: String?
         var observations: Int
         var ms: Int
@@ -35,8 +39,9 @@ enum SheetReader {
             guard !obs.isEmpty else { throw Failure.noText }
             let ordered = Rows.measurementOrder(obs)
             let total = Rows.printedTotalLine(ordered)
-            let lines = Rows.sheetLines(Rows.dropBelowTotal(Rows.rows(ordered, prices: .lenient), total: total))
-            return Result(lines: lines, printedTotal: total?.token, observations: obs.count, ms: Int(Date().timeIntervalSince(t0) * 1000))
+            let layout = Rows.layout(Rows.dropBelowTotal(Rows.rows(ordered, prices: .lenient), total: total))
+            return Result(lines: Rows.sheetLines(layout.service), charges: Rows.chargeLines(layout.charges), dropped: layout.dropped,
+                          printedTotal: total?.token, observations: obs.count, ms: Int(Date().timeIntervalSince(t0) * 1000))
         }.value
     }
 

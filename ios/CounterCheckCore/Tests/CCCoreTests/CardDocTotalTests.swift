@@ -103,6 +103,46 @@ import Testing
         #expect(!Rows.priceShiftSuspected(few))
     }
 
+    /// A sheet that prints only a total (no price on each line), bullets for services, and charges between the totals.
+    @Test func bulletSheetWithoutLinePricesAndCharges() throws {
+        func o(_ t: String, _ x: Double, _ y: Double) -> Rows.Observation { Rows.Observation(text: t, x: x, y: y, conf: 1) }
+        let obs = [o("Customer:", 0.20, 0.90), o("Model: RX 350", 0.22, 0.88), o("PREFERRED SERVICE", 0.20, 0.82),
+                   o("• REPLACE Engine Oil and Oil Filter", 0.22, 0.80), o("• INSTALL Premium Engine Oil Conditioner", 0.22, 0.78),
+                   o("• REPLACE Cabin Filter, Incl.", 0.22, 0.76), o("Sanitizer (EPA Registered)", 0.24, 0.745),
+                   o("• PERFORM Tire Rotation", 0.22, 0.72),
+                   o("Menu Total:", 0.72, 0.42), o("$ 672.00", 0.83, 0.42), o("Shop Charges:", 0.70, 0.40), o("$ 78.29", 0.84, 0.40),
+                   o("Tax:", 0.76, 0.385), o("$ 48.77", 0.84, 0.385), o("Fees:", 0.75, 0.37), o("$ 1.99", 0.84, 0.37),
+                   o("TOTAL:", 0.71, 0.35), o("$ 801.05", 0.83, 0.35), o("ACCEPTED", 0.09, 0.25)]
+        let ordered = Rows.measurementOrder(obs)
+        let total = Rows.printedTotalLine(ordered)
+        #expect(total?.token == "$ 801.05")                     // the lowest total label wins (TOTAL, not Menu Total)
+        let lay = Rows.layout(Rows.dropBelowTotal(Rows.rows(ordered), total: total))
+        #expect(lay.service.map(\.text) == ["REPLACE Engine Oil and Oil Filter", "INSTALL Premium Engine Oil Conditioner",
+                                            "REPLACE Cabin Filter, Incl. Sanitizer (EPA Registered)", "PERFORM Tire Rotation"])
+        #expect(lay.charges.map(\.text) == ["Shop Charges:", "Tax:", "Fees:"])
+        #expect(lay.dropped == 3)                                 // Customer:, Model: RX 350, PREFERRED SERVICE
+        let service = Rows.sheetLines(lay.service)
+        #expect(Rows.unpricedSheet(service))
+        let charges = Rows.chargeLines(lay.charges)
+        #expect(charges.map(\.lineId) == ["c00", "c01", "c02"])
+        #expect(charges.compactMap(\.priceCents) == [7829, 4877, 199])
+        #expect(!Rows.priceShiftSuspected(service))               // nothing priced, so no shift to suspect
+    }
+
+    @Test func sheetsWithoutBulletsAreLeftAsTheyAre() throws {
+        for name in ["main-lexus_rx350_2024_20000_s0", "main-toyota_rav4_2024_30000_s2", "heldout-subaru_all_2024_30000_s1"] {
+            let rows = Rows.rows(Rows.measurementOrder(try observations(name)))
+            let lay = Rows.layout(rows)
+            #expect(lay.service == rows, "\(name)")
+            #expect(lay.charges.isEmpty && lay.dropped == 0, "\(name)")
+            #expect(!Rows.unpricedSheet(Rows.sheetLines(rows)), "\(name)")
+        }
+        #expect(!Rows.isCharge("Admin & processing fee"))
+        #expect(!Rows.isCharge("Digital service fee"))
+        #expect(Rows.isCharge("Shop Supplies:"))
+        #expect(Rows.isCharge("SALES TAX"))
+    }
+
     @Test func measurementOrderIsLeftToRightAndStable() {
         let obs = [Rows.Observation(text: "b", x: 0.5, y: 0.1, conf: 1), Rows.Observation(text: "a", x: 0.1, y: 0.2, conf: 1),
                    Rows.Observation(text: "c", x: 0.5, y: 0.3, conf: 1)]

@@ -76,6 +76,27 @@ private func line(_ id: String, _ text: String, _ price: String) -> SheetLine { 
         #expect(s.totalCents == 33200)
     }
 
+    @Test func sheetWithoutLinePricesSaysSoAndAsksForPrices() throws {
+        let c = try card()
+        let lines = [line("l00", "REPLACE Engine Oil and Oil Filter", ""), line("l01", "INSTALL Premium Engine Oil Conditioner", ""),
+                     line("l02", "PERFORM Wheel Alignment", ""), line("c00", "Shop Charges:", "$ 78.29"), line("c01", "Tax:", "$ 48.77")]
+        let v = [LineVerdict(lineId: "l00", label: .onSchedule, source: .code, matchedItem: "Replace Engine oil and oil filter"),
+                 LineVerdict(lineId: "l01", label: .addOn, source: .device),
+                 LineVerdict(lineId: "l02", label: .repairOrFee, source: .device),
+                 LineVerdict(lineId: "c00", label: .repairOrFee, source: .code), LineVerdict(lineId: "c01", label: .repairOrFee, source: .code)]
+        let s = SheetScreen(lines: lines, verdicts: v, card: c, printedTotal: "$ 801.05", chargeIds: ["c00", "c01"])
+        #expect(s.unpricedSheet)
+        #expect(!s.shiftSuspected)
+        #expect(s.printedTotalCents == 80105)
+        let fees = try #require(s.groups.first { $0.label == .repairOrFee })
+        #expect(fees.rows.filter(\.isCharge).map(\.text) == ["Shop Charges:", "Tax:"])
+        #expect(fees.rows.first { $0.isCharge }?.note == "Printed on the sheet under the services")
+        let q = s.advisorQuestions(mileage: 20000)
+        #expect(q.first == "The sheet has no price for each line. Can you price each line before I decide?")
+        #expect(!q.contains { $0.contains("Shop Charges") || $0.contains("Tax:") })   // no repair question about a tax
+        #expect(q.contains { $0.contains("PERFORM Wheel Alignment") })
+    }
+
     @Test func questionsSkipScheduledLinesAndFlagMismatch() throws {
         let c = try card()
         let lines = [line("l00", "Tire rotation", "$39.95"), line("l01", "Engine air treatment", "$89.95"),

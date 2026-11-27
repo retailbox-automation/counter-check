@@ -15,9 +15,18 @@ struct ResultView: View {
                     Rule()
                     totals(s)
                     Rule()
+                    if s.unpricedSheet {
+                        Text("This sheet shows no per-line prices")
+                            .font(.system(size: 17, weight: .semibold)).foregroundStyle(Theme.tint(.unknown).ink)
+                            .accessibilityIdentifier("result.unpriced")
+                        Text("Each line is still checked against the schedule. Ask the service advisor to price each line before you decide.")
+                            .font(.system(size: 13)).foregroundStyle(Theme.inkSub)
+                    }
                     HStack(alignment: .top, spacing: 12) {
-                        Tower(blocks: s.blocks, height: max(120, listHeight))
-                            .frame(width: 66)
+                        if !s.unpricedSheet {
+                            Tower(blocks: s.blocks, height: max(120, listHeight))
+                                .frame(width: 66)
+                        }
                         VStack(alignment: .leading, spacing: 14) {
                             ForEach(s.groups) { g in group(g) }
                         }
@@ -52,10 +61,12 @@ struct ResultView: View {
     private func totals(_ s: SheetScreen) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text("Sheet total").font(.system(size: 22, weight: .bold))
-                Text(Price.format(s.totalCents)).font(.system(size: 22, weight: .bold)).accessibilityIdentifier("total.sheet")
+                Text(s.unpricedSheet ? "Printed total" : "Sheet total").font(.system(size: 22, weight: .bold))
+                Text(s.unpricedSheet ? (s.printedTotalCents.map(Price.format) ?? "not printed") : Price.format(s.totalCents))
+                    .font(.system(size: 22, weight: .bold)).accessibilityIdentifier("total.sheet")
             }
-            Text(s.shiftSuspected ? "A price may have moved to the next line on this photo. Check each price against the sheet."
+            Text(s.unpricedSheet ? "The lines on this sheet have no prices, so there are no sums per group."
+                 : s.shiftSuspected ? "A price may have moved to the next line on this photo. Check each price against the sheet."
                  : totalCheckText(s.totals))
                 .font(.system(size: 13))
                 .foregroundStyle(s.totals.check == .mismatch || s.shiftSuspected ? Theme.tint(.unknown).ink : Theme.inkSubSub)
@@ -69,7 +80,8 @@ struct ResultView: View {
                     Spacer(minLength: 4)
                     Text("\(g.rows.count) line\(g.rows.count == 1 ? "" : "s")").font(.system(size: 15, weight: .medium)).foregroundStyle(Theme.inkSub)
                         .lineLimit(1).frame(width: 56, alignment: .leading)
-                    Text(Price.format(g.cents)).font(.system(size: 17, weight: .bold)).foregroundStyle(t.ink)
+                    Text(g.rows.contains { $0.cents != nil } ? Price.format(g.cents) : "—")
+                        .font(.system(size: 17, weight: .bold)).foregroundStyle(t.ink)
                         .lineLimit(1).minimumScaleFactor(0.8).frame(width: 90, alignment: .trailing)
                 }
                 .accessibilityElement(children: .combine)
@@ -91,7 +103,7 @@ struct ResultView: View {
     private func group(_ g: SheetScreen.Group) -> some View {
         let t = Theme.tint(g.label)
         return VStack(alignment: .leading, spacing: 0) {
-            Text("\(GroupText.title(g.label)) · \(g.rows.count) line\(g.rows.count == 1 ? "" : "s") · \(Price.format(g.cents))")
+            Text("\(GroupText.title(g.label)) · \(g.rows.count) line\(g.rows.count == 1 ? "" : "s")" + (g.rows.contains { $0.cents != nil } ? " · \(Price.format(g.cents))" : ""))
                 .font(.system(size: 16, weight: .semibold)).foregroundStyle(t.head)
                 .padding(.bottom, 6)
                 .accessibilityIdentifier("group.\(g.label.rawValue)")
@@ -116,10 +128,10 @@ struct ResultView: View {
                 Spacer(minLength: 4)
                 Pill(label: r.label)
             }
-            Text(verbatim: ([SheetScreen.sourceText(r.source)] + (r.note.map { [$0] } ?? [])).joined(separator: " · "))
+            Text(verbatim: ([r.isCharge ? "printed charge" : SheetScreen.sourceText(r.source)] + (r.note.map { [$0] } ?? [])).joined(separator: " · "))
                 .font(.system(size: 12)).foregroundStyle(Theme.inkSubSub)
                 .fixedSize(horizontal: false, vertical: true)
-            if r.priceNeedsCheck { Text(UIText.priceCheck).font(.system(size: 12)).foregroundStyle(Theme.tint(.unknown).ink) }
+            if r.priceNeedsCheck && !(r.priceText == "No price" && model.screen?.unpricedSheet == true) { Text(UIText.priceCheck).font(.system(size: 12)).foregroundStyle(Theme.tint(.unknown).ink) }
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
@@ -127,7 +139,7 @@ struct ResultView: View {
     }
 
     @ViewBuilder private var askCloud: some View {
-        if model.engine.cloudModel != nil && model.pendingCount > 0 {
+        if model.engine.cloudModel != nil, let req = model.cloudPreview, !req.sent.isEmpty {
             HStack(alignment: .top, spacing: 12) {
                 Button("Ask the cloud") { model.showCloudSheet = true }
                     .buttonStyle(PrimaryButtonStyle())
@@ -139,6 +151,10 @@ struct ResultView: View {
             .padding(.top, 8)
         } else if model.engine.cloudModel == nil && model.pendingCount > 0 {
             Text("This build has no cloud step: these lines stay unknown.").font(.system(size: 12)).foregroundStyle(Theme.inkSubSub)
+        } else if model.pendingCount > 0 {
+            Text("Lines without a price stay on this iPhone — they are never sent. Ask the service advisor about them.")
+                .font(.system(size: 12)).foregroundStyle(Theme.inkSubSub)
+                .accessibilityIdentifier("result.unpricedStay")
         }
     }
 
