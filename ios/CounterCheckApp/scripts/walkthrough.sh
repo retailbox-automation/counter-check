@@ -27,7 +27,7 @@ xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl ui "$UDID" appearance dark || true
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
-xcrun simctl addmedia "$UDID" "${CC_SHEET_IMAGE:-$HERE/CounterCheck/Resources/sample-sheet-lexus-20k.jpg}"
+xcrun simctl addmedia "$UDID" "${CC_SHEET_IMAGE:-$HERE/CounterCheck/Resources/sample-sheet-lexus_rx-350_2024_20000.jpg}"
 XCTESTRUN=$(ls "$DD"/Build/Products/CounterCheck_*.xctestrun | head -1)
 export TEST_RUNNER_CC_UI_CLOUD="${CC_UI_CLOUD:-0}" TEST_RUNNER_CC_UI_SAMPLE="${CC_UI_SAMPLE:-0}" TEST_RUNNER_CC_UI_PAUSE="${CC_UI_PAUSE:-0.8}"
 if [ -n "${CC_APPCHECK_TOKEN_FILE:-}" ]; then export TEST_RUNNER_FIRAAppCheckDebugToken="$(cat "$CC_APPCHECK_TOKEN_FILE")"; fi

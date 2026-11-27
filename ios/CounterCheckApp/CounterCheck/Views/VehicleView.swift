@@ -119,13 +119,13 @@ struct VehicleView: View {
             .disabled(model.card == nil || loadingPhoto)
             .accessibilityIdentifier("vehicle.pickPhoto")
             Button {
-                guard let img = SampleSheet.image else { return }
+                guard let img = SampleSheet.image(for: model.vehicle) else { return }
                 Task { await model.check(image: img, name: "Sample sheet") }
             } label: {
                 Text("Try the sample sheet").frame(maxWidth: .infinity)
             }
             .buttonStyle(PrimaryButtonStyle(tint: Theme.inkSub))
-            .disabled(model.card == nil || SampleSheet.image == nil)
+            .disabled(model.card == nil || SampleSheet.image(for: model.vehicle) == nil)
             .accessibilityIdentifier("vehicle.sample")
         }
     }
@@ -133,8 +133,8 @@ struct VehicleView: View {
 
 /// A synthetic sheet shipped with the app (rendered for the core measurement; no real dealer, customer or VIN).
 enum SampleSheet {
-    static var image: UIImage? {
-        guard let url = Bundle.main.url(forResource: "sample-sheet-lexus-20k", withExtension: "jpg"),
+    static func image(for v: Vehicle) -> UIImage? {
+        guard let url = Bundle.main.url(forResource: "sample-sheet-\(v.key)", withExtension: "jpg"),
               let data = try? Data(contentsOf: url) else { return nil }
         return UIImage(data: data)
     }

@@ -38,7 +38,7 @@ open CounterCheck.xcodeproj        # choose an iPhone simulator (iOS 27.2) and R
 ```
 
 In the app tap **Try the sample sheet**, or put a photo of a sheet into the simulator's Photos
-(`xcrun simctl addmedia booted ios/CounterCheckApp/CounterCheck/Resources/sample-sheet-lexus-20k.jpg`) and tap
+(`xcrun simctl addmedia booted ios/CounterCheckApp/CounterCheck/Resources/sample-sheet-lexus_rx-350_2024_20000.jpg`) and tap
 **Choose a photo of the sheet**.
 
 **2. With your own Firebase project (the full hybrid, with the cloud step).** No Firebase config or key is in this
@@ -120,7 +120,7 @@ The route between them — strict code first, then the on-device model, then the
   which keeps some due services as "repair or fee" (they still show up, just not as scheduled).
 - Header lines are recognised by labels ("Customer:", "VIN", "RO #" …); a name printed in the price column without a
   label is not caught (lines without a price are never sent, which limits this).
-- Cards are published for one vehicle so far (2024 Lexus RX 350, 20,000 miles).
+- Cards are published for two vehicles so far (2024 Lexus RX 350 at 20,000 miles, 2024 Toyota RAV4 at 30,000 miles).
 
 ## Repository
 

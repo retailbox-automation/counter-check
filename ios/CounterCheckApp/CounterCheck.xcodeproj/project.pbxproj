@@ -14,8 +14,8 @@
 		29F9CC9E5ED92F957EAE6DF8 /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F292E62FC245AD5EBAACA236 /* ResultView.swift */; };
 		37F92AD39F7855D090FBA867 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66FD45580DB229198F3B10AB /* AppModel.swift */; };
 		3BCE774AA0AF31F7FF4FF841 /* CCFirebase in Frameworks */ = {isa = PBXBuildFile; productRef = 55C40A5652CA0395AF5EB427 /* CCFirebase */; };
-		3CF00900E1C3B37EC5F28E5B /* sample-sheet-lexus-20k.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 751ED1E69A9CE4F6E13121A0 /* sample-sheet-lexus-20k.jpg */; };
 		4C4C1A920ECD0FAD2CD6C941 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05C42436B11F67AA750691EE /* Engine.swift */; };
+		5442A65DA057A8852EF9EEE5 /* sample-sheet-toyota_rav4_2024_30000.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1EEC8269D84FE98D1163B471 /* sample-sheet-toyota_rav4_2024_30000.jpg */; };
 		567E645D6C0F5242452AABE7 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D406EB41AD38F0FA21245E /* Theme.swift */; };
 		5D7A70C62C18F4A7622054F4 /* SheetScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7562EE305DAFE2BAFB89B05 /* SheetScreen.swift */; };
 		6802679AB6F3E0364D2EBD21 /* CardSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27EB11DCC044E8AC93A95187 /* CardSource.swift */; };
@@ -24,9 +24,11 @@
 		8A001C46C44CE8A43CAA0065 /* CounterCheckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7692B0C317EAC34CB11BD9FB /* CounterCheckApp.swift */; };
 		96001A5DE922D2D2D02156A3 /* SheetScreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B3079DA7326B4A830AA1EBA /* SheetScreenTests.swift */; };
 		A5005612F9997F94DBF0F8FA /* TouchIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B14A416C86D784A53AF23A /* TouchIndicator.swift */; };
+		B2A92B7B514FDE3BBB0545BC /* card-toyota_rav4_2024_30000.json in Resources */ = {isa = PBXBuildFile; fileRef = 37E307AB52BDC5FEFD3D1AC9 /* card-toyota_rav4_2024_30000.json */; };
 		C049684A9067461936B170B1 /* ReadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB539ED4B4AE6ABBDBF68474 /* ReadingView.swift */; };
 		C0FCD97E505D17DBEC6D2E4D /* CloudSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A4D41691A0B725B0E3E7B59 /* CloudSheet.swift */; };
 		C18EFA2FC321E423CC95E56F /* CCCore in Frameworks */ = {isa = PBXBuildFile; productRef = 910A0863756D223D82F07C0B /* CCCore */; };
+		C848762397149520BA20CDF1 /* sample-sheet-lexus_rx-350_2024_20000.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 174B58D25B54C7F07834647C /* sample-sheet-lexus_rx-350_2024_20000.jpg */; };
 		E7B17AE378184857222652BC /* VehicleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BE1404492C0389A73A8331 /* VehicleView.swift */; };
 /* End PBXBuildFile section */
 
@@ -52,12 +54,14 @@
 		05C42436B11F67AA750691EE /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
 		0A4D41691A0B725B0E3E7B59 /* CloudSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSheet.swift; sourceTree = "<group>"; };
 		110D48C23908A109DC85F829 /* WalkthroughUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkthroughUITests.swift; sourceTree = "<group>"; };
+		174B58D25B54C7F07834647C /* sample-sheet-lexus_rx-350_2024_20000.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "sample-sheet-lexus_rx-350_2024_20000.jpg"; sourceTree = "<group>"; };
+		1EEC8269D84FE98D1163B471 /* sample-sheet-toyota_rav4_2024_30000.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "sample-sheet-toyota_rav4_2024_30000.jpg"; sourceTree = "<group>"; };
 		27EB11DCC044E8AC93A95187 /* CardSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSource.swift; sourceTree = "<group>"; };
+		37E307AB52BDC5FEFD3D1AC9 /* card-toyota_rav4_2024_30000.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "card-toyota_rav4_2024_30000.json"; sourceTree = "<group>"; };
 		468408B54ADDCEA4711830F0 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		4894ED4C51E99EC1A14B8949 /* CounterCheckTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CounterCheckTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		56F1348514A546923B565829 /* AppBoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBoot.swift; sourceTree = "<group>"; };
 		66FD45580DB229198F3B10AB /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
-		751ED1E69A9CE4F6E13121A0 /* sample-sheet-lexus-20k.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "sample-sheet-lexus-20k.jpg"; sourceTree = "<group>"; };
 		7692B0C317EAC34CB11BD9FB /* CounterCheckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CounterCheckApp.swift; sourceTree = "<group>"; };
 		83B14A416C86D784A53AF23A /* TouchIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchIndicator.swift; sourceTree = "<group>"; };
 		84BE1404492C0389A73A8331 /* VehicleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleView.swift; sourceTree = "<group>"; };
@@ -173,7 +177,9 @@
 			isa = PBXGroup;
 			children = (
 				0388853CC79D87B41CF6473A /* card-lexus_rx-350_2024_20000.json */,
-				751ED1E69A9CE4F6E13121A0 /* sample-sheet-lexus-20k.jpg */,
+				37E307AB52BDC5FEFD3D1AC9 /* card-toyota_rav4_2024_30000.json */,
+				174B58D25B54C7F07834647C /* sample-sheet-lexus_rx-350_2024_20000.jpg */,
+				1EEC8269D84FE98D1163B471 /* sample-sheet-toyota_rav4_2024_30000.jpg */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -300,7 +306,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				0BBD3019738AF79D82825785 /* card-lexus_rx-350_2024_20000.json in Resources */,
-				3CF00900E1C3B37EC5F28E5B /* sample-sheet-lexus-20k.jpg in Resources */,
+				B2A92B7B514FDE3BBB0545BC /* card-toyota_rav4_2024_30000.json in Resources */,
+				C848762397149520BA20CDF1 /* sample-sheet-lexus_rx-350_2024_20000.jpg in Resources */,
+				5442A65DA057A8852EF9EEE5 /* sample-sheet-toyota_rav4_2024_30000.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -324,7 +332,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ -n \"<project-root>/docs/firebase/counter-check.GoogleService-Info.plist\" ] && [ -f \"<project-root>/docs/firebase/counter-check.GoogleService-Info.plist\" ]; then\n  cp \"<project-root>/docs/firebase/counter-check.GoogleService-Info.plist\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  echo \"Firebase config copied into the app bundle\"\nelse\n  rm -f \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  echo \"No Firebase config (CC_FIREBASE_PLIST not set): on-device only, sample card from the bundle\"\nfi\n";
+			shellScript = "if [ -n \"${CC_FIREBASE_PLIST}\" ] && [ -f \"${CC_FIREBASE_PLIST}\" ]; then\n  cp \"${CC_FIREBASE_PLIST}\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  echo \"Firebase config copied into the app bundle\"\nelse\n  rm -f \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  echo \"No Firebase config (CC_FIREBASE_PLIST not set): on-device only, sample card from the bundle\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

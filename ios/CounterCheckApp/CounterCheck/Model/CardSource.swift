@@ -15,6 +15,7 @@ struct Vehicle: Hashable, Identifiable {
     /// Cards seeded to Firestore `cards/` after an eye check against the PDF (see the repository README).
     static let catalog: [Vehicle] = [
         Vehicle(make: "Lexus", model: "RX 350", year: 2024, mileage: 20000),
+        Vehicle(make: "Toyota", model: "RAV4", year: 2024, mileage: 30000),
     ]
 }
 
