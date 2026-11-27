@@ -83,6 +83,20 @@ import Testing
         #expect(Rows.printedTotal(obs) == nil)
     }
 
+    /// A damaged amount on the lowest total line still marks where the services end, but gives nothing to check against.
+    @Test func damagedTotalStillEndsTheServices() {
+        let obs = [Rows.Observation(text: "Menu Total:", x: 0.69, y: 0.373, conf: 1), Rows.Observation(text: "$ 672.00", x: 0.84, y: 0.375, conf: 1),
+                   Rows.Observation(text: "Shop Charges:", x: 0.665, y: 0.352, conf: 1), Rows.Observation(text: "$ 78.29", x: 0.85, y: 0.355, conf: 1),
+                   Rows.Observation(text: "TOTAL:", x: 0.716, y: 0.274, conf: 1), Rows.Observation(text: "$ 801.0û", x: 0.834, y: 0.277, conf: 1)]
+        let ordered = Rows.measurementOrder(obs)
+        let total = Rows.printedTotalLine(ordered)
+        #expect(total?.y == 0.274)
+        #expect(total?.token == nil)
+        #expect(Rows.printedTotal(ordered) == nil)
+        let lay = Rows.layout(Rows.dropBelowTotal(Rows.rows(ordered), total: total))
+        #expect(lay.charges.map(\.text) == ["Shop Charges:"])
+    }
+
     @Test func theLowestTotalLabelWins() {
         let obs = [Rows.Observation(text: "Subtotal", x: 0.5, y: 0.30, conf: 1), Rows.Observation(text: "$100.00", x: 0.86, y: 0.30, conf: 1),
                    Rows.Observation(text: "TOTAL", x: 0.5, y: 0.20, conf: 1), Rows.Observation(text: "$107.00", x: 0.86, y: 0.20, conf: 1)]

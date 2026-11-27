@@ -47,9 +47,10 @@ struct Rule: View {
 
 struct Pill: View {
     let label: LineLabel
+    var text: String? = nil
     var body: some View {
         let t = Theme.tint(label)
-        Text(GroupText.pill(label))
+        Text(text ?? GroupText.pill(label))
             .font(.system(size: 12, weight: .medium))
             .foregroundStyle(t.pillInk)
             .padding(.horizontal, 8)

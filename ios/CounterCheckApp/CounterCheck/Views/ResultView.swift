@@ -62,7 +62,7 @@ struct ResultView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(s.unpricedSheet ? "Printed total" : "Sheet total").font(.system(size: 22, weight: .bold))
-                Text(s.unpricedSheet ? (s.printedTotalCents.map(Price.format) ?? "not printed") : Price.format(s.totalCents))
+                Text(s.unpricedSheet ? (s.printedTotalCents.map(Price.format) ?? "not readable") : Price.format(s.totalCents))
                     .font(.system(size: 22, weight: .bold)).accessibilityIdentifier("total.sheet")
             }
             Text(s.unpricedSheet ? "The lines on this sheet have no prices, so there are no sums per group."
@@ -126,7 +126,7 @@ struct ResultView: View {
                 Text(verbatim: r.priceText).font(.system(size: 16))
                     .foregroundStyle(r.priceNeedsCheck ? Theme.tint(.unknown).ink : Theme.ink)
                 Spacer(minLength: 4)
-                Pill(label: r.label)
+                Pill(label: r.label, text: r.isCharge ? "Printed charge" : nil)
             }
             Text(verbatim: ([r.isCharge ? "printed charge" : SheetScreen.sourceText(r.source)] + (r.note.map { [$0] } ?? [])).joined(separator: " · "))
                 .font(.system(size: 12)).foregroundStyle(Theme.inkSubSub)

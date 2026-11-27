@@ -41,7 +41,7 @@ enum SheetReader {
             let total = Rows.printedTotalLine(ordered)
             let layout = Rows.layout(Rows.dropBelowTotal(Rows.rows(ordered, prices: .lenient), total: total))
             return Result(lines: Rows.sheetLines(layout.service), charges: Rows.chargeLines(layout.charges), dropped: layout.dropped,
-                          printedTotal: total?.token, observations: obs.count, ms: Int(Date().timeIntervalSince(t0) * 1000))
+                          printedTotal: total?.token ?? nil, observations: obs.count, ms: Int(Date().timeIntervalSince(t0) * 1000))
         }.value
     }
 

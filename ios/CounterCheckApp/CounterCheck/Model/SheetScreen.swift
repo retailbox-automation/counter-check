@@ -98,7 +98,7 @@ struct SheetScreen {
                 return Block(id: r.id, label: r.label, share: Double(c) / Double(pricedTotal))
             }
         }
-        lineCount = rows.count
+        lineCount = rows.filter { !$0.isCharge }.count   // service lines; printed charges are shown apart
         totalCents = pricedTotal
         unknownCount = rows.filter { $0.label == .unknown }.count
     }

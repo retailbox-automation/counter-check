@@ -86,6 +86,7 @@ private func line(_ id: String, _ text: String, _ price: String) -> SheetLine { 
                  LineVerdict(lineId: "c00", label: .repairOrFee, source: .code), LineVerdict(lineId: "c01", label: .repairOrFee, source: .code)]
         let s = SheetScreen(lines: lines, verdicts: v, card: c, printedTotal: "$ 801.05", chargeIds: ["c00", "c01"])
         #expect(s.unpricedSheet)
+        #expect(s.lineCount == 3)   // charges are not counted as service lines
         #expect(!s.shiftSuspected)
         #expect(s.printedTotalCents == 80105)
         let fees = try #require(s.groups.first { $0.label == .repairOrFee })
