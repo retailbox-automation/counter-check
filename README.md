@@ -1,9 +1,35 @@
 # Counter Check
 
+**Demo video (2:37):** https://youtu.be/uFscoRneWP8
+
 At the service counter you get a sheet of "recommended" work and about a minute to sign. Counter Check reads the
 sheet from a photo and checks every line against the manufacturer's maintenance schedule for your car's model year
 and mileage. It runs on the iPhone with Apple Foundation Models through Firebase AI Logic; the lines the phone cannot
 decide go to Gemini in the cloud in one request that you see before it is sent.
+
+## Judge it in 90 seconds
+
+The video is a recorded walkthrough in the iOS Simulator on a synthetic sample sheet (no real dealer, customer or VIN):
+
+1. **The car and its schedule card.** 2024 Lexus RX 350, 20,000-mile service. The card lists what the factory schedule
+   says is due, with page numbers; it comes from Firestore, read with App Check.
+2. **A photo of the service sheet, read on the phone.** Apple Vision reads the text, code turns it into lines with
+   prices in integer cents, then every line is checked: strict code first, then Apple Foundation Models through
+   Firebase AI Logic for what the code did not match. Nothing has left the phone yet ("0 bytes sent").
+3. **The results.** The sheet total is added up by code and checked against the printed total; four groups with their
+   sums; the price tower on the left has one block per line. A line on the factory schedule shows its page.
+4. **Ask the cloud.** One line is still unknown. Before anything is sent, the app shows what goes out (that line, the
+   schedule card and the labelling rules), the size in bytes and the whole request byte for byte. Only after
+   **Send 1 line** does Gemini 3.5 Flash-Lite label it through Firebase AI Logic.
+5. **Questions for the service advisor**, written by code from the labels.
+
+Run it yourself: [Try it in the iOS Simulator](#try-it-in-the-ios-simulator). The first look needs no Firebase project:
+build, run, tap **Try the sample sheet**. Measured on synthetic sheets: of 1,152 add-on and repair lines, none was
+called factory-scheduled (upper bound 0.33 %); 77 % of the truly scheduled lines were found ([details](#what-we-measured)).
+
+| <img src="docs/media/1-reading-on-device.jpg" width="260" alt="Counter Check reading a synthetic service sheet photo on the phone: Apple Vision done, 12 lines with prices in cents by code, checking each line 7 of 12, 0 bytes sent"> | <img src="docs/media/2-results-groups-and-tower.jpg" width="260" alt="Results: Sheet total $1,144.80, totals added up by code match the printed total; On the factory schedule 2 lines $39.95, Dealer add-ons 8 lines $995.35, Repair or fee 1 line $98.50, Unknown 1 line $11.00; price tower on the left; scheduled lines show schedule page 50"> | <img src="docs/media/3-ask-the-cloud.jpg" width="260" alt="Ask the cloud sheet: one request to gemini-3.5-flash-lite through Firebase AI Logic; what is sent, its size in bytes, what is never sent, the one line that will be sent, the whole request byte for byte, and the Send 1 line button"> |
+|:---:|:---:|:---:|
+| The photo is read on the phone: Apple Vision, then lines and prices by code, then each line is checked. | "Sheet total $1,144.80 · match the printed total", the four groups and the price tower. Scheduled lines carry their schedule page. | Before the cloud step: exactly what will be sent, and what never leaves the phone. |
 
 | Group on the screen | Means |
 |---|---|
@@ -97,6 +123,22 @@ bound 0.33 %); the cloud step was replayed from recorded answers and spot-checke
 on the factory schedule, the app found 77 %.
 
 Not measured yet: real phone photos (glare, folds, handwriting); speed on an iPhone; a second labeller.
+
+## Platform findings
+
+- **Apple Vision read "$" as "S" in the printed total.** In the Simulator, Vision returned the sheet total as
+  "S1,144.80". A plain look-alike table (S → 5) turns that into $51,144.80 and the totals check fails. The price parser
+  now reads a leading S before a digit as "$" (`ios/CounterCheckCore/Sources/CCCore/Price.swift`), and the demo sheet's
+  total matches.
+- **App Check for Firebase AI Logic is the App Check service `firebaseml.googleapis.com`** (the name
+  `firebasevertexai` is refused as not supported). Enforcement took about 15 minutes to take effect: a request without a
+  token was still answered a few minutes after the switch and was refused with 401 at about 15 minutes. Firestore
+  enforcement applied at once. Test "no token → refused" only after that wait.
+- **Firebase Apple SDK 12.19.3, not 13.x.** 12.19.3 has the on-device Apple Foundation Models path for an app that
+  targets iOS 26; 13.x requires iOS 27.
+- **Apple Foundation Models run in the iOS 27.2 Simulator** on an Apple silicon Mac with Apple Intelligence on, through
+  the same `.systemModel()` call, so the whole hybrid can be tried without an iPhone. We do not quote speed from the
+  Simulator.
 
 ## How AI was used
 
