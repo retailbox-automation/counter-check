@@ -78,8 +78,8 @@ struct ResultView: View {
                     Text(GroupText.title(g.label)).font(.system(size: 16, weight: .semibold))
                         .lineLimit(1).minimumScaleFactor(0.8)
                     Spacer(minLength: 4)
-                    Text("\(g.rows.count) line\(g.rows.count == 1 ? "" : "s")").font(.system(size: 15, weight: .medium)).foregroundStyle(Theme.inkSub)
-                        .lineLimit(1).frame(width: 56, alignment: .leading)
+                    Text(g.countText(short: true)).font(.system(size: 15, weight: .medium)).foregroundStyle(Theme.inkSub)
+                        .lineLimit(1).minimumScaleFactor(0.7).frame(width: 56, alignment: .leading)
                     Text(g.rows.contains { $0.cents != nil } ? Price.format(g.cents) : "—")
                         .font(.system(size: 17, weight: .bold)).foregroundStyle(t.ink)
                         .lineLimit(1).minimumScaleFactor(0.8).frame(width: 90, alignment: .trailing)
@@ -103,8 +103,9 @@ struct ResultView: View {
     private func group(_ g: SheetScreen.Group) -> some View {
         let t = Theme.tint(g.label)
         return VStack(alignment: .leading, spacing: 0) {
-            Text("\(GroupText.title(g.label)) · \(g.rows.count) line\(g.rows.count == 1 ? "" : "s")" + (g.rows.contains { $0.cents != nil } ? " · \(Price.format(g.cents))" : ""))
+            Text("\(GroupText.title(g.label)) · \(g.countText())" + (g.rows.contains { $0.cents != nil } ? " · \(Price.format(g.cents))" : ""))
                 .font(.system(size: 16, weight: .semibold)).foregroundStyle(t.head)
+                .fixedSize(horizontal: false, vertical: true)   // wrap, never cut the group sum ("… + 1 charge · $1,112.93")
                 .padding(.bottom, 6)
                 .accessibilityIdentifier("group.\(g.label.rawValue)")
             ForEach(Array(g.rows.enumerated()), id: \.element.id) { i, r in

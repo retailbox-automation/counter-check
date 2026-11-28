@@ -98,6 +98,41 @@ private func line(_ id: String, _ text: String, _ price: String) -> SheetLine { 
         #expect(q.contains { $0.contains("PERFORM Wheel Alignment") })
     }
 
+    @Test func groupCountsWithoutChargesAreUnchanged() throws {
+        let c = try card()
+        let lines = [line("l00", "Tire rotation", "$39.95"), line("l01", "Engine air treatment", "$89.95"),
+                     line("l02", "Fuel injector service", "$149.95")]
+        let v = [LineVerdict(lineId: "l00", label: .onSchedule, source: .code, matchedItem: "Rotate Tires"),
+                 LineVerdict(lineId: "l01", label: .addOn, source: .device), LineVerdict(lineId: "l02", label: .addOn, source: .device)]
+        let s = SheetScreen(lines: lines, verdicts: v, card: c, printedTotal: nil)
+        #expect(s.groups.map { $0.countText() } == ["1 line", "2 lines"])
+        #expect(s.groups.map { $0.countText(short: true) } == ["1 line", "2 lines"])
+        #expect(s.groups.allSatisfy { $0.chargeCount == 0 })
+    }
+
+    @Test func groupWithAPrintedChargeCountsItApart() throws {
+        let c = try card()
+        // like the RAV4 sample sheet: 11 service lines, SHOP SUPPLIES printed under them, in Repair or fee
+        var lines = (0..<11).map { line(String(format: "l%02d", $0), "Service \($0)", "$10.00") }
+        lines.append(line("c00", "SHOP SUPPLIES", "$18.88"))
+        var v = (0..<2).map { LineVerdict(lineId: String(format: "l%02d", $0), label: .onSchedule, source: .code) }
+        v += (2..<6).map { LineVerdict(lineId: String(format: "l%02d", $0), label: .addOn, source: .device) }
+        v += (6..<11).map { LineVerdict(lineId: String(format: "l%02d", $0), label: .repairOrFee, source: .device) }
+        v.append(LineVerdict(lineId: "c00", label: .repairOrFee, source: .code))
+        let s = SheetScreen(lines: lines, verdicts: v, card: c, printedTotal: nil, chargeIds: ["c00"])
+        #expect(s.lineCount == 11)
+        #expect(s.groups.map { $0.countText() } == ["2 lines", "4 lines", "5 lines + 1 charge"])
+        #expect(s.groups.map { $0.countText(short: true) } == ["2 lines", "4 lines", "5 + 1 fee"])
+        #expect(s.groups.reduce(0) { $0 + $1.serviceCount } == s.lineCount)   // the group counts add up to the header
+        // a group of charges only, and plurals
+        let only = SheetScreen(lines: [line("c00", "Shop Charges:", "$78.29"), line("c01", "Tax:", "$48.77")],
+                               verdicts: [LineVerdict(lineId: "c00", label: .repairOrFee, source: .code),
+                                          LineVerdict(lineId: "c01", label: .repairOrFee, source: .code)],
+                               card: c, printedTotal: nil, chargeIds: ["c00", "c01"])
+        #expect(only.groups.first?.countText() == "2 charges")
+        #expect(only.groups.first?.countText(short: true) == "2 fees")
+    }
+
     @Test func questionsSkipScheduledLinesAndFlagMismatch() throws {
         let c = try card()
         let lines = [line("l00", "Tire rotation", "$39.95"), line("l01", "Engine air treatment", "$89.95"),

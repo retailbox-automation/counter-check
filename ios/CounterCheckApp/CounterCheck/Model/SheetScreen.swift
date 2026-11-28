@@ -29,6 +29,20 @@ struct SheetScreen {
         var rows: [Row]
         var cents: Int
         var id: String { label.rawValue }
+        /// Service lines of the group (the header's line count adds these up) and printed charges kept apart.
+        var serviceCount: Int { rows.filter { !$0.isCharge }.count }
+        var chargeCount: Int { rows.filter(\.isCharge).count }
+
+        /// "5 lines" without charges; "5 lines + 1 charge" with them (short: "5 + 1 fee"), so the group counts add up
+        /// to the header's line count and the printed charge is named apart.
+        func countText(short: Bool = false) -> String {
+            let n = serviceCount, m = chargeCount
+            let lines = "\(n) line\(n == 1 ? "" : "s")"
+            guard m > 0 else { return lines }
+            let charges = short ? "\(m) fee\(m == 1 ? "" : "s")" : "\(m) charge\(m == 1 ? "" : "s")"
+            if n == 0 { return charges }
+            return short ? "\(n) + \(charges)" : "\(lines) + \(charges)"
+        }
     }
 
     struct Block: Equatable, Identifiable {

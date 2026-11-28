@@ -15,6 +15,23 @@ final class WalkthroughUITests: XCTestCase {
 
     func beat(_ k: Double = 1) { Thread.sleep(forTimeInterval: pause * k) }
 
+    /// CC_UI_CHARGES=<n>: the sheet prints n charges under the services. n > 0 → the Repair or fee group title counts
+    /// them apart ("… lines + n charge"); 0 → no group title mentions a charge (counts as before). Unset → not checked.
+    func checkGroupCounts(_ app: XCUIApplication) {
+        guard let n = ProcessInfo.processInfo.environment["CC_UI_CHARGES"].flatMap({ Int($0) }) else { return }
+        let titles = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH 'group.'")).allElementsBoundByIndex.map(\.label)
+        print("CC-UI-GROUPS \(titles)")
+        XCTAssertFalse(titles.isEmpty, "no group titles on screen B")
+        if n == 0 {
+            XCTAssertFalse(titles.contains { $0.contains("charge") }, "a group title mentions a charge: \(titles)")
+        } else {
+            // read from the same snapshot as `titles` (a second lookup by identifier failed to snapshot on 28.11)
+            let fee = titles.first { $0.hasPrefix("Repair or fee ·") }
+            XCTAssertNotNil(fee, "no Repair or fee group: \(titles)")
+            XCTAssertTrue(fee?.contains("+ \(n) charge") == true, fee ?? "")
+        }
+    }
+
     func testWalkthrough() throws {
         let app = XCUIApplication()
         app.launchArguments += ["-CCShowTouches", "YES", "-CCFirestoreCheck", "YES", "-CCDebugTotals", "YES"]
@@ -68,6 +85,7 @@ final class WalkthroughUITests: XCTestCase {
             return
         }
         XCTAssertTrue(app.descendants(matching: .any)["total.sheet"].exists)
+        checkGroupCounts(app)
         beat(3)
         let scroll = app.scrollViews.firstMatch
         scroll.swipeUp(velocity: .slow)
