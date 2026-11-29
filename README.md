@@ -118,12 +118,14 @@ The TypeScript core (`web/core`) has the same logic for a Web build; the on-devi
 
 ## What we measured
 
-All sheets in our tests are synthetic — rendered and degraded like phone photos; a single labeller marked the truth.
+The 1,152-line test below uses synthetic sheets — rendered and degraded like phone photos; a single labeller marked the truth.
 In a synthetic test of 1,152 add-on and repair lines the app called none of them factory-scheduled (0 of 1,152, upper
 bound 0.33 %); the cloud step was replayed from recorded answers and spot-checked live. Of the lines that really were
 on the factory schedule, the app found 77 %.
 
-Not measured yet: real phone photos (glare, folds, handwriting); speed on an iPhone; a second labeller.
+**Real dealer menus (November 29, 2026).** We ran the app's own path (Apple Vision, the strict code, Apple Foundation Models on the device; no cloud call, because menu lines carry no price of their own) on six mileage blocks from two real dealer maintenance menus posted online (Toyota and Subaru; 137 service lines, each labelled against the page of the factory guide by one labeller — a model looking at the page image, not a person). It marked none of the 87 off-schedule lines as on schedule (0 of 87, 95 % CI 0–4.2 %) and flagged 51 of them for a question, including 25 of 27 paid extras (for example a brake-fluid flush sold at 12,000–15,000 miles, which the guide schedules at 30,000). It confirmed only 2 of the 43 due items: menus word the same service differently from the guide. We tried tuning the line matcher on the Toyota menu (due items confirmed there: 0 of 12 → 5 of 12); on the held-out Subaru menu it confirmed no more (2 of 31 before and after), so it is not shipped. Two dealers, and lines within a menu are not independent, so the real uncertainty is wider than the interval.
+
+Not measured yet: real phone photos of sheets (glare, folds, handwriting); speed on an iPhone; a second labeller.
 
 ## Platform findings
 
