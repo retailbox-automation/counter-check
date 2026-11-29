@@ -95,7 +95,7 @@ struct VehicleView: View {
                         if let p = it.page { Text("p. \(p)").font(.system(size: 13)).foregroundStyle(Theme.inkSubSub) }
                     }
                 }
-                Text(c.verified ? "Checked by a person against the factory guide · from \(origin.text)"
+                Text(c.verified ? "Checked against the factory guide page · from \(origin.text)"
                      : UIText.cardUnverified)
                     .font(.system(size: 12)).foregroundStyle(Theme.inkSubSub)
                     .accessibilityIdentifier("card.ready")

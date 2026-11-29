@@ -5,7 +5,7 @@ import Foundation
 public struct StoredCard: Sendable, Equatable {
     public var card: ScheduleCard
     public var key: String
-    /// Checked by a person against the factory guide (only cards we seed); a card built for the user is never verified.
+    /// Checked against the factory guide page (only cards we seed); a card built for the user is never verified.
     public var verified: Bool
     public var cardModel: String
 
