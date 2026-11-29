@@ -154,6 +154,11 @@ Every model call in the app goes through Firebase AI Logic:
 The route between them — strict code first, then the on-device model, then the cloud only for what is left — is
 `ios/CounterCheckCore/Sources/CCCore/Route.swift:69` (on the phone) and `:102` (the cloud step).
 
+## Known deviations from the guide
+
+- RAV4, 30,000 miles: the card item reads "Perform Propeller shaft bolt (4WD)"; the guide (page 41) says "Re-torque propeller shaft bolt (4WD)". Same item and page, different verb.
+- RAV4, 30,000 miles: the card's list of items not due at this mileage leaves out the vacuum pump vane replacement that the guide lists at 120,000 miles (page 53, note 8). No demo sheet has such a line.
+
 ## Known limitations
 
 - A price read onto the wrong line (every price shifted by one row) keeps the same sum, so the totals check cannot see
