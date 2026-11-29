@@ -156,6 +156,8 @@ Every model call in the app goes through Firebase AI Logic:
 The route between them — strict code first, then the on-device model, then the cloud only for what is left — is
 `ios/CounterCheckCore/Sources/CCCore/Route.swift:69` (on the phone) and `:102` (the cloud step).
 
+**Without the on-device model** (Apple Intelligence off, or an iOS 26 simulator): the app does not crash, but on the sample sheet 11 of 12 lines stay "Unknown · not checked yet"; only lines the strict code matches get a group.
+
 ## Known deviations from the guide
 
 - RAV4, 30,000 miles: the card item reads "Perform Propeller shaft bolt (4WD)"; the guide (page 41) says "Re-torque propeller shaft bolt (4WD)". Same item and page, different verb.
