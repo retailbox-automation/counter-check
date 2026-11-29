@@ -1,6 +1,6 @@
 # Counter Check
 
-**Demo video (2:37):** https://youtu.be/J6HBlsScPt8
+**Demo video (2:37):** https://youtu.be/Amht7W9blaU
 
 At the service counter you get a sheet of "recommended" work and about a minute to sign. Counter Check reads the
 sheet from a photo and checks every line against the manufacturer's maintenance schedule for your car's model year
