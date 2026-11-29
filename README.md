@@ -1,6 +1,6 @@
 # Counter Check
 
-**Demo video (2:37):** https://youtu.be/uFscoRneWP8
+**Demo video (2:37):** https://youtu.be/J6HBlsScPt8
 
 At the service counter you get a sheet of "recommended" work and about a minute to sign. Counter Check reads the
 sheet from a photo and checks every line against the manufacturer's maintenance schedule for your car's model year
@@ -9,7 +9,7 @@ decide go to Gemini in the cloud in one request that you see before it is sent. 
 
 ## Judge it in 90 seconds
 
-The video is a recorded walkthrough in the iOS Simulator on a synthetic sample sheet (no real dealer, customer or VIN):
+The video is a recorded walkthrough in the iOS Simulator on sample sheets made for this demo (no real dealer, customer or VIN appears on them):
 
 1. **The car and its schedule card.** 2024 Lexus RX 350, 20,000-mile service. The card lists what the factory schedule
    says is due, with page numbers; it comes from Firestore, read with App Check.
