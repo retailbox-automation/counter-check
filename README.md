@@ -7,6 +7,8 @@ sheet from a photo and checks every line against the manufacturer's maintenance 
 and mileage. It is an iOS app that runs Apple Foundation Models through Firebase AI Logic (we demo and test it in the iOS Simulator on a Mac); the lines the phone cannot
 decide go to Gemini in the cloud in one request that you see before it is sent. (In a 2016 AAA survey, 63% of US drivers said they don't trust repair shops; 76% of them cited unnecessary service recommendations.)
 
+A flagged line is a question for the service advisor before you pay — the app writes the questions for you — not a verdict that the work is unnecessary: the factory schedule is a minimum.
+
 ## Judge it in 90 seconds
 
 The video is a recorded walkthrough in the iOS Simulator on sample sheets made for this demo (no real dealer, customer or VIN appears on them):
