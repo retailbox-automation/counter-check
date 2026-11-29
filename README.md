@@ -99,7 +99,7 @@ we use for the demo video (`scripts/walkthrough.sh`).
 
 | Step | Where | What | Why there |
 |---|---|---|---|
-| Schedule card | Cloud, once per vehicle model | A strong cloud model built a card from the public factory guide: what is due at each mileage, with printed page numbers. Cards are cached in Firestore (`cards/{key}`, read with App Check) and shared by every owner of that model; the ones we publish are checked by eye against the PDF. | A 66–82-page PDF is beyond the on-device model. Card errors are the most dangerous ones, so they get the strongest model and a human check — once per model, not once per visit. |
+| Schedule card | Cloud, once per vehicle model | A strong cloud model built a card from the public factory guide: what is due at each mileage, with printed page numbers. Cards are cached in Firestore (`cards/{key}`, read with App Check) and shared by every owner of that model; the ones we publish are checked against the PDF page. | A 66–82-page PDF is beyond the on-device model. Card errors are the most dangerous ones, so they get the strongest model and a human check — once per model, not once per visit. |
 | Sheet → lines and prices | Phone | Apple Vision reads the text; code groups it into lines (estimates the photo's skew and aligns prices to names in reading order), drops what is printed below the total, keeps shop charges, tax and fees apart from the services, and turns price
 tokens into integer cents. A sheet that prints only a total is still checked line by line; the app says the lines have
 no prices and asks the advisor to price them. | Fast, offline, and the sheet (with the customer's name and VIN at the top) never leaves the phone. |
@@ -147,7 +147,7 @@ Every model call in the app goes through Firebase AI Logic:
 |---|---|---|---|
 | Apple Foundation Models (`.systemModel()`) | On the device | `ios/CCFirebase/Sources/CCFirebase/CCFirebase.swift:51` (greedy sampling, line 54; an answer that did not come from the on-device model is refused, line 55) | Labels the lines the strict code did not match as add-on or repair/fee, with a structured answer (`@Generable LineLabelAnswer`, `ios/CounterCheckCore/Sources/CCDevice/DeviceStep.swift`). |
 | Gemini 3.5 Flash-Lite (Remote Config `cloud_model`) | Cloud | `ios/CCFirebase/Sources/CCFirebase/CCFirebase.swift:37` (JSON response schema, temperature 0); client created at line 90 | One request per sheet for the undecided lines, built by `ios/CounterCheckCore/Sources/CCCore/Cloud.swift:59` and checked for personal data at line 67. |
-| Gemini 4 Hydrogen (Remote Config `card_model`) | Cloud, outside the app | — | Built the schedule cards from the public factory guides once per vehicle model; we checked the published cards by eye against the PDF. |
+| Gemini 4 Hydrogen (Remote Config `card_model`) | Cloud, outside the app | — | Built the schedule cards from the public factory guides once per vehicle model; we checked the published cards against the PDF page. |
 
 The route between them — strict code first, then the on-device model, then the cloud only for what is left — is
 `ios/CounterCheckCore/Sources/CCCore/Route.swift:69` (on the phone) and `:102` (the cloud step).
