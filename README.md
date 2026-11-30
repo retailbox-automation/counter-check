@@ -2,6 +2,8 @@
 
 **Demo video (2:37):** https://youtu.be/Amht7W9blaU
 
+The demo video was recorded with an earlier build whose card footer reads "Checked by a person against the factory guide". That was wrong: the two cards were checked against the guide pages by a model reviewer, not by a person, and the current build says "Checked against the factory guide page".
+
 At the service counter you get a sheet of "recommended" work and about a minute to sign. Counter Check reads the
 sheet from a photo and checks every line against the manufacturer's maintenance schedule for your car's model year
 and mileage. It is an iOS app that runs Apple Foundation Models through Firebase AI Logic (we demo and test it in the iOS Simulator on a Mac); the lines the phone cannot
