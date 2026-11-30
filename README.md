@@ -9,6 +9,10 @@ decide go to Gemini in the cloud in one request that you see before it is sent. 
 
 A flagged line is a question for the service advisor before you pay — the app writes the questions for you — not a verdict that the work is unnecessary: the factory schedule is a minimum.
 
+## No Mac? See a full run
+
+You do not need a Mac to judge Counter Check. The demo video (https://youtu.be/Amht7W9blaU, 2:37) is recorded in the iOS Simulator and shows the whole path, from the schedule card to the questions for the service advisor. The steps in [Judge it in 90 seconds](#judge-it-in-90-seconds) follow it in order, and the screenshots there come from our recorded Simulator runs on the sample sheets. It is a recording, not a hosted app.
+
 ## Judge it in 90 seconds
 
 The video is a recorded walkthrough in the iOS Simulator on sample sheets made for this demo (no real dealer, customer or VIN appears on them):
